@@ -365,11 +365,12 @@ body.sysmax{overflow:hidden}body.sysmax #butler,body.sysmax #bchat{display:none!
 .carthint{font-size:14px;color:#6b5536;margin:10px 0 0}.carthint b{color:#7a1e2c}
 @media(max-width:860px){.sysfull{width:100%}.sysbox{border-radius:0;border-left:0;border-right:0}.sysbox iframe{height:max(560px,calc(100dvh - 120px))}}
 
-/* 襯線內文統一描邊：深色底用深色描邊、紙色底用淡金描邊 */
-:root{--tol:0 0 1px rgba(0,0,0,.95),1px 1px 0 rgba(0,0,0,.8),-1px -1px 0 rgba(0,0,0,.8),1px -1px 0 rgba(0,0,0,.8),-1px 1px 0 rgba(0,0,0,.8),0 2px 4px rgba(0,0,0,.45)}
-#menu,.cart,#bchat,.item,dialog .zv,#butler .tip{--tol:0 0 1px rgba(255,248,226,.95),1px 1px 0 rgba(255,250,236,.9),-1px -1px 0 rgba(255,250,236,.9),1px -1px 0 rgba(255,250,236,.9),-1px 1px 0 rgba(255,250,236,.9),0 0 3px rgba(212,173,91,.45)}
+/* 襯線內文：統一粗體＋清晰細描邊（只用上下左右 1px、不加模糊，避免糊字） */
+:root{--tol:1px 0 0 rgba(0,0,0,.72),-1px 0 0 rgba(0,0,0,.72),0 1px 0 rgba(0,0,0,.72),0 -1px 0 rgba(0,0,0,.72)}
+#menu,.cart,#bchat,.item,dialog .zv,#butler .tip{--tol:1px 0 0 rgba(255,251,240,.9),-1px 0 0 rgba(255,251,240,.9),0 1px 0 rgba(255,251,240,.9),0 -1px 0 rgba(255,251,240,.9)}
+:is(p,li,dd,dt,small,label,figcaption,blockquote,td,th,a,.line,.total,span:not(.en),button:not(.btn)):not(h1 *,h2 *,h3 *,h4 *,b *,strong *,.metal *,.ptitle *){font-weight:600!important}
+:where(p,li,dd,dt,small,label,figcaption,blockquote,td,a,span:not(.en),button){letter-spacing:.02em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 :where(p,li,dd,dt,small,label,figcaption,blockquote,td,th,span,b,strong,em,i,a,h3,h4,h5,button,.en,.line,.total){text-shadow:var(--tol)}
-#menu :where(p,li,dd,dt,small,span,em,.en,.line),.cart :where(p,small,span,div,.en),.item :where(p,small,span,em,.en){-webkit-text-stroke:.15px currentColor}
 .metal,.hero h1,h2,.tonight h3,.sec .banner h3,.fsec h3,.brand b,.ptitle,:is(.metal,.hero h1,h2,.tonight h3,.sec .banner h3,.fsec h3,.brand b,.ptitle) *{text-shadow:none}
 .btn.gold,.btn.gold *,.cartbtn span,#cartCount2,.ftags span,.zhint,input,textarea,select,#menu button,#menu button *,.tag,.chips button{text-shadow:none}
 </style>
