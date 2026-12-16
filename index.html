@@ -654,7 +654,16 @@ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==
 rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')$('#prev').click();if(e.key==='ArrowRight')$('#next').click()});
 
 renderTonight();renderWeek();renderMenu();renderCart();renderSessions();
+window.PE={ITEMS,byId,STYLES,styleOn,DAYNAME,SESS,WD,
+  add(k){if(!byId[k])return;cart[k]=(cart[k]||0)+1;saveCart();toast('已加入：'+byId[k].zh)},
+  vol(n){const b=document.querySelector('[data-vol="'+n+'"]');if(b)b.click()},
+  search(q,v){this.vol(v);const i=$(v===2?'#q2':'#q');i.value=q;i.dispatchEvent(new Event('input'))},
+  chapter2(k){this.vol(2);const b=document.querySelector('#chapters2 [data-ch="'+k+'"]');if(b)b.click()},
+  go(id){const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}};
+document.dispatchEvent(new Event('pe-ready'));
 }
 </script>
+<script src="three.min.js"></script>
+<script src="butler.js"></script>
 </body>
 </html>

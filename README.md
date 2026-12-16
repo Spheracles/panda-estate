@@ -5,6 +5,8 @@ The Panda Estate 的線上網站：每日音樂排程、第一冊《世界美酒
 - `index.html`：網站本體
 - `data.js`：第一冊酒單資料（名稱、材料、價格）
 - `data2.js`：第二冊餐點資料與餐搭指南
+- `butler.js`：3D 熊貓管家寶伯（動畫、拖曳、對話導覽）
+- `three.min.js`：three.js r128（3D 繪圖函式庫）
 - `img/`：首頁圖、菜單頁面與各單元圖片
 
 純靜態網站，透過 GitHub Pages 發佈。
