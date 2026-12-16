@@ -189,3 +189,44 @@ function testOwnerNotify() {
   console.log(JSON.stringify(r));
   return r;
 }
+
+/* ---------- 診斷：店家 LINE 收不到時執行 ---------- */
+
+/**
+ * 在編輯器選擇 diagnoseOwnerLine 並按「執行」，再到下方「執行記錄」看結果。
+ * 會依序檢查：指令碼屬性 → Token 是否有效（是哪個官方帳號）→ 本月訊息額度 → 實際推播一則測試訊息。
+ */
+function diagnoseOwnerLine() {
+  const props = PropertiesService.getScriptProperties();
+  const token = (props.getProperty('LINE_CHANNEL_TOKEN') || '').trim();
+  const to = (props.getProperty('LINE_OWNER_TO') || '').trim();
+  const say = m => console.log(m);
+  if (!token) return say('❌ 找不到指令碼屬性 LINE_CHANNEL_TOKEN（名稱要完全一樣，全大寫）。');
+  if (!to) return say('❌ 找不到指令碼屬性 LINE_OWNER_TO。');
+  if (!/^[UCR][0-9a-f]{32}$/.test(to)) say('⚠️ LINE_OWNER_TO 格式看起來不對：應為 U 開頭＋32 個英數字（共 33 字），目前是「' + to + '」。請確認沒有多貼空白或少字。');
+  const get = url => UrlFetchApp.fetch(url, { headers: { Authorization: 'Bearer ' + token }, muteHttpExceptions: true });
+
+  const info = get('https://api.line.me/v2/bot/info');
+  if (info.getResponseCode() === 401) return say('❌ Token 無效（401）。請到 LINE Developers →「Messaging API」頻道 → Messaging API 分頁 → Channel access token (long-lived) 重新 Issue 並貼上。注意不要拿 LINE Login 頻道的資料。');
+  if (info.getResponseCode() !== 200) return say('❌ 讀取官方帳號資訊失敗：' + info.getResponseCode() + ' ' + info.getContentText());
+  const bot = JSON.parse(info.getContentText());
+  say('✅ Token 有效，對應的官方帳號：' + bot.displayName + '（' + (bot.basicId || '') + '）。請確認這就是你要用的官方帳號。');
+
+  const quota = get('https://api.line.me/v2/bot/message/quota');
+  const used = get('https://api.line.me/v2/bot/message/quota/consumption');
+  if (quota.getResponseCode() === 200 && used.getResponseCode() === 200) {
+    const q = JSON.parse(quota.getContentText()), u = JSON.parse(used.getContentText());
+    say('ℹ️ 本月訊息額度：' + (q.type === 'limited' ? q.value + ' 則' : '不限') + '，已使用 ' + u.totalUsage + ' 則。' + (q.type === 'limited' && u.totalUsage >= q.value ? ' ❌ 額度已用完，本月推播會失敗。' : ''));
+  }
+
+  const res = UrlFetchApp.fetch('https://api.line.me/v2/bot/message/push', {
+    method: 'post', contentType: 'application/json', headers: { Authorization: 'Bearer ' + token },
+    payload: JSON.stringify({ to: to, messages: [{ type: 'text', text: '🐼 熊貓的釀酒莊園：店家通知測試成功！' }] }), muteHttpExceptions: true
+  });
+  const code = res.getResponseCode(), body = res.getContentText();
+  if (code === 200) return say('✅ 測試推播已送出。若手機仍沒收到：請確認你的 LINE 已加「' + bot.displayName + '」為好友且沒有封鎖。若這裡成功、但實際下單仍沒通知，代表 submitOrder 還沒有呼叫 pandaAfterOrder_，請請 Antigravity 檢查。');
+  if (code === 400 && /to/i.test(body)) return say('❌ 收件人 ID 不屬於這個官方帳號（400）。User ID 依「Provider」而不同：請到 LINE Developers，打開「' + bot.displayName + '」所在 Provider 底下的 Messaging API 頻道 → Basic settings →「Your user ID」重新複製。LINE Login 頻道若在另一個 Provider，那裡的 User ID 不能用。原始回應：' + body);
+  if (code === 403) return say('❌ 沒有推播權限（403）：請到 LINE 官方帳號管理後台 → 設定 → Messaging API，確認已啟用 Messaging API，且 Token 來自同一個官方帳號的頻道。原始回應：' + body);
+  if (code === 429) return say('❌ 本月訊息額度已用完或發送過於頻繁（429）。原始回應：' + body);
+  say('❌ 推播失敗：' + code + ' ' + body);
+}

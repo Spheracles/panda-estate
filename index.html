@@ -366,9 +366,9 @@ body.sysmax{overflow:hidden}body.sysmax #butler,body.sysmax #bchat{display:none!
 @media(max-width:860px){.sysfull{width:100%}.sysbox{border-radius:0;border-left:0;border-right:0}.sysbox iframe{height:max(560px,calc(100dvh - 120px))}}
 
 /* 襯線內文：統一粗體＋清晰細描邊（只用上下左右 1px、不加模糊，避免糊字） */
-:root{--tol:1px 0 0 rgba(0,0,0,.72),-1px 0 0 rgba(0,0,0,.72),0 1px 0 rgba(0,0,0,.72),0 -1px 0 rgba(0,0,0,.72)}
+:root{--tol:1px 0 0 rgba(0,0,0,.88),-1px 0 0 rgba(0,0,0,.88),0 1px 0 rgba(0,0,0,.88),0 -1px 0 rgba(0,0,0,.88)}
 #menu,.cart,#bchat,.item,dialog .zv,#butler .tip{--tol:1px 0 0 rgba(255,251,240,.9),-1px 0 0 rgba(255,251,240,.9),0 1px 0 rgba(255,251,240,.9),0 -1px 0 rgba(255,251,240,.9)}
-:is(p,li,dd,dt,small,label,figcaption,blockquote,td,th,a,.line,.total,span:not(.en),button:not(.btn)):not(h1 *,h2 *,h3 *,h4 *,b *,strong *,.metal *,.ptitle *){font-weight:600!important}
+:is(p,li,dd,dt,small,label,figcaption,blockquote,td,th,a,.line,.total,span:not(.en),button:not(.btn),input,select,textarea,option,div.m):not(h1 *,h2 *,h3 *,h4 *,b *,strong *,.metal *,.ptitle *){font-weight:600!important}
 :where(p,li,dd,dt,small,label,figcaption,blockquote,td,a,span:not(.en),button){letter-spacing:.02em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 :where(p,li,dd,dt,small,label,figcaption,blockquote,td,th,span,b,strong,em,i,a,h3,h4,h5,button,.en,.line,.total){text-shadow:var(--tol)}
 .metal,.hero h1,h2,.tonight h3,.sec .banner h3,.fsec h3,.brand b,.ptitle,:is(.metal,.hero h1,h2,.tonight h3,.sec .banner h3,.fsec h3,.brand b,.ptitle) *{text-shadow:none}
