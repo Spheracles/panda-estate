@@ -28,6 +28,10 @@
 
 ---
 
+## 2026-12-17 00:38 ・ 店家通知改為包住 submitInternal_
+- 依系統實際結構（submitOrder 與 doPost 都呼叫 submitInternal_），`OwnerNotify.gs` 新增 `pandaSubmitWithOwnerNotify_()`：先執行原本的 submitInternal_，成功後通知店家；以訂單編號＋快取鎖避免重試時重複通知，失敗不通知。
+- 安裝改為只換兩處函式名稱；更新檔頭說明與 `三方都收到訂單-給Antigravity.md`。已模擬測試：一般送單、同編號重試、官網 POST、失敗訂單四種情況。
+
 ## 2026-12-17 00:21 ・ 店家通知安裝位置說明
 - `apps-script/OwnerNotify.gs` 更新檔頭安裝說明（標明本檔不用改、要改的是 submitOrder），並新增品項欄位轉換，可直接使用網頁送出的 `itemName`／`quantity`／`specialRequest`／`category`。
 - `apps-script/三方都收到訂單-給Antigravity.md` 加入「要加在哪裡」：以 `success: true` 的 return 為定位點，附改前／改後範例；已用系統實際的訂單資料格式模擬測試通知內容。

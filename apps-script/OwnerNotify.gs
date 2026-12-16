@@ -12,18 +12,13 @@
  *   2. 在「專案設定 → 指令碼屬性」新增：
  *        LINE_CHANNEL_TOKEN  ＝ Messaging API 頻道的 Channel access token（長期）
  *        LINE_OWNER_TO       ＝ 要收通知的對象：店家自己的 User ID（U 開頭）
- *   3. ⚠️ 本檔不用改任何東西。要改的是「另一個檔案」裡的 function submitOrder(payload)：
- *      找到 submitOrder 裡每一個回傳 success: true 的 return，在它「前一行」加上店家通知，例如：
- *
- *        // 原本：
- *        return { success: true, orderId: orderId, date: date, time: time, ... };
- *
- *        // 改成：
- *        const result = { success: true, orderId: orderId, date: date, time: time, ... };  // 內容照舊
- *        result.ownerNotify = pandaNotifyOwnerOnly_(Object.assign({}, payload, result), result.pdfUrl);
- *        return result;
- *
- *      不論客人有沒有連結 LINE，每一條成功的 return 都要加。
+ *   3. ⚠️ 本檔不用改任何東西。要改的是「另一個檔案」裡呼叫 submitInternal_ 的兩個地方（各改一個字）：
+ *        submitOrder 裡： return submitInternal_(orderData,false);
+ *                   改成 return pandaSubmitWithOwnerNotify_(orderData,false);
+ *        doPost 裡：      var result=submitInternal_(payload,true);
+ *                   改成 var result=pandaSubmitWithOwnerNotify_(payload,true);
+ *      submitInternal_ 本身不要改。這樣不論客人有沒有連結 LINE、從網頁或官網送單，店家都會收到；
+ *      同一筆訂單重試也只通知一次。
  *   4. 執行一次 diagnoseOwnerLine()（或 testOwnerNotify()），確認店家 LINE 收得到。
  *   5. 「部署 → 管理部署作業 → 編輯 → 新版本 → 部署」，再實際下一筆不連結 LINE 的訂單驗收。
  *
@@ -143,7 +138,7 @@ function pandaOrderHtml_(o, id, now) {
       <tr><td>訂單類型</td><td>${pandaEsc_(o.orderMode || (items.length ? '訂位與點餐' : '僅訂位'))}</td></tr>
       <tr><td>預約日期時間</td><td>${pandaEsc_(o.date)} ${pandaEsc_(o.time)}</td></tr>
       <tr><td>人數／座位</td><td>${pandaEsc_(o.pax)} 位｜${pandaEsc_(o.seating || '不指定')}</td></tr>
-      <tr><td>訂購人</td><td>${pandaEsc_(o.customerName)}（${pandaEsc_(o.phone)}）</td></tr>
+      <tr><td>訂購人</td><td>${pandaEsc_(o.customerName || o.name)}（${pandaEsc_(o.phone)}）</td></tr>
       <tr><td>LINE 通知</td><td>${pandaEsc_(o.lineStatus || '客人未連結（不影響訂單）')}</td></tr>
       ${o.note ? `<tr><td>備註</td><td>${pandaEsc_(o.note)}</td></tr>` : ''}
     </table></div>
@@ -162,7 +157,7 @@ function pandaOwnerText_(o, pdfUrl) {
     '編號：' + (o.orderId || ''),
     '時間：' + (o.date || '') + ' ' + (o.time || ''),
     '人數：' + (o.pax || '') + ' 位｜' + (o.seating || '不指定'),
-    '訂購人：' + (o.customerName || '') + '（' + (o.phone || '') + '）'
+    '訂購人：' + (o.customerName || o.name || '') + '（' + (o.phone || '') + '）'
   ];
   if (items.length) {
     lines.push('—— 品項 ——');
@@ -272,4 +267,31 @@ function pandaNotifyOwnerOnly_(order, pdfUrl) {
     console.error('店家 LINE 通知失敗', order && order.orderId, err);
     return '通知失敗';
   }
+}
+
+/* ---------- 接在 submitInternal_ 外面：兩個入口（submitOrder、doPost）一次搞定 ---------- */
+
+/**
+ * 取代原本對 submitInternal_ 的呼叫：先照常送單，成功後通知店家 LINE。
+ *   submitOrder 裡：return pandaSubmitWithOwnerNotify_(orderData, false);
+ *   doPost 裡：    var result = pandaSubmitWithOwnerNotify_(payload, true);
+ * 同一筆訂單（相同訂單編號）重試時只會通知一次（6 小時內）。
+ */
+function pandaSubmitWithOwnerNotify_(data, external) {
+  const result = submitInternal_(data, external);   // 原本的送單流程完全不變
+  try {
+    if (result && result.success && result.orderId) {
+      const cache = CacheService.getScriptCache(), key = 'pe_owner_' + result.orderId;
+      const lock = LockService.getScriptLock();
+      let first = false;
+      if (lock.tryLock(5000)) {
+        try { if (!cache.get(key)) { cache.put(key, '1', 21600); first = true; } } finally { lock.releaseLock(); }
+      }
+      if (first) result.ownerNotify = pandaNotifyOwnerOnly_(Object.assign({}, data || {}, result), result.pdfUrl || '');
+      else result.ownerNotify = '已通知過';
+    }
+  } catch (err) {
+    console.error('店家通知包裝失敗', err);   // 任何錯誤都不影響訂單
+  }
+  return result;
 }
