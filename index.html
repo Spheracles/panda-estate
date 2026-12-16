@@ -195,7 +195,8 @@ textarea{min-height:84px;resize:vertical}
 /* order */
 #order{background:var(--wine);background:linear-gradient(160deg,#5a1420,#2a0a10)}
 #order .shead p{color:#e8cfa8}
-.ogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.ogrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:28px;align-items:start}
+.ogrid .cart{position:sticky;top:84px}@media(max-width:860px){.ogrid .cart{position:static}}
 @media(max-width:860px){.ogrid{grid-template-columns:minmax(0,1fr)}}
 .cart{background:var(--paper);color:var(--ink);border-radius:6px;padding:20px;border:2px solid var(--gold)}
 .cart h3{color:var(--green2);font-size:24px;margin-bottom:10px}
@@ -325,6 +326,16 @@ body.entering .hero>img{transform:scale(1.12);transition:none}
 body.entered .hero>img{transform:scale(1);transition:transform 2.6s cubic-bezier(.2,.6,.2,1)}
 @media(max-width:600px){#doors .door{padding:6vh 6vw;gap:2.5vh}#doors .dcrest img{width:190px}#doors .dcrest b{font-size:clamp(20px,6.6vw,30px);letter-spacing:.06em;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){#doors .door{transition:none}#doors.open .door{opacity:0}}
+.sys{display:flex;flex-direction:column;gap:10px;padding:18px}
+.syshd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}.syshd h3{font-size:22px;margin:0}.syshd span{color:var(--mute);font-size:14px}
+.sysbox{position:relative;border-radius:8px;overflow:hidden;border:1px solid #cdb27a;background:#fff;box-shadow:inset 0 0 0 3px #fffaf0}
+.sysbox iframe{display:block;width:100%;height:min(1100px,max(760px,88vh));border:0;background:#fff}
+.sysload{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fffaf0;color:#6b5536;transition:opacity .5s}
+.sysload i{width:34px;height:34px;border-radius:50%;border:3px solid #e3cf9e;border-top-color:#b8862f;animation:spin 1s linear infinite}
+.sysload.done{opacity:0;pointer-events:none}@keyframes spin{to{transform:rotate(360deg)}}
+.sysalt{margin:0;font-size:13px;color:var(--mute);text-align:right}.sysalt a{color:var(--gold2)}
+.carthint{font-size:14px;color:#6b5536;margin:10px 0 0}.carthint b{color:#7a1e2c}
+@media(max-width:600px){.sys{padding:12px}.sysbox iframe{height:82vh}}
 </style>
 </head>
 <body>
@@ -411,7 +422,7 @@ body.entered .hero>img{transform:scale(1);transition:transform 2.6s cubic-bezier
           <div class="fld"><label>當天樂章</label><div id="rMusic" style="min-height:46px;display:flex;align-items:center;color:var(--gold2);font-weight:600"></div></div>
         </div>
         <div class="sessions" id="sessions"></div>
-        <a class="btn gold" href="#checkout" style="width:100%;margin-top:18px">下一步：填寫訂位資料</a>
+        <a class="btn gold" href="#order" style="width:100%;margin-top:18px">下一步：前往預約系統</a>
       </div>
       <div class="aside">
         <h3>訂位須知</h3>
@@ -419,7 +430,7 @@ body.entered .hero>img{transform:scale(1);transition:transform 2.6s cubic-bezier
           <dt>午茶場</dt><dd>14:30 入座</dd>
           <dt>晚宴場</dt><dd>18:30 入座</dd>
           <dt>酒廊場</dt><dd>22:00 入座</dd>
-          <dt>預約方式</dt><dd>在本頁填寫日期、場次與姓名，送出即完成</dd>
+          <dt>預約方式</dt><dd>在本頁的莊園預約系統選擇日期、場次與人數，送出即完成</dd>
           <dt>特殊需求</dt><dd>慶生蠟燭、過敏食材、熟度、侍酒師推薦搭酒，可寫在備註</dd>
         </dl>
       </div>
@@ -429,28 +440,19 @@ body.entered .hero>img{transform:scale(1);transition:transform 2.6s cubic-bezier
 
 <section id="order">
   <div class="wrap">
-    <div class="shead"><h2>訂位與點餐</h2><div class="orn" style="color:var(--gold2)">Reserve &amp; Order</div><p>確認點餐清單，填好訂位資料，一次送出。清單是空的也可以送出，就是只訂位。</p></div>
+    <div class="shead"><h2>訂位與點餐</h2><div class="orn" style="color:var(--gold2)">Reserve &amp; Order</div><p>您在菜單挑好的清單會列在這裡，可以一鍵複製；莊園預約系統就在本頁，直接選日期、場次、人數並點餐，不必另開分頁。</p></div>
     <div class="ogrid">
       <div class="cart"><h3>我的點餐清單</h3><div id="lines"></div><div class="total"><span>合計</span><span id="sum">NT$ 0</span></div>
+        <p class="carthint" id="pickInfo"></p>
+        <p class="carthint">在莊園預約系統點餐時可對照這份清單；需要的話按「複製清單」貼到備註。</p>
         <div class="cta" style="margin-top:16px"><button class="btn" id="copyList" type="button" style="color:var(--green2);border-color:var(--green2)">複製清單</button><button class="btn" id="clearList" type="button" style="color:#7a6446;border-color:#cdb27a">清空</button></div>
       </div>
-      <form class="card" id="checkout" novalidate>
-        <h3 style="font-size:22px;margin-bottom:12px" class="metal">訂位資料</h3>
-        <div class="f2">
-          <div class="fld"><label for="cDate">日期</label><input id="cDate" type="date" required></div>
-          <div class="fld"><label for="cPax">人數</label><select id="cPax"></select></div>
-        </div>
-        <div class="fld"><label>場次</label><div class="slots" id="cSlots" role="group" aria-label="場次"></div></div>
-        <div class="f2">
-          <div class="fld"><label for="cName">姓名</label><input id="cName" autocomplete="name" placeholder="例：林小姐、王先生"></div>
-          <div class="fld"><label for="cPhone">聯絡電話</label><input id="cPhone" type="tel" inputmode="tel" autocomplete="tel"></div>
-        </div>
-        <div class="fld"><label for="cNote">備註（選填）</label><textarea id="cNote" placeholder="例：慶生蠟燭、牛排五分熟、少冰、堅果過敏"></textarea></div>
-        <div class="fld"><label class="chk"><input type="checkbox" id="cAge"> 我已年滿 18 歲，飲酒後不開車。</label></div>
-        <p class="err" id="cErr" role="alert"></p>
-        <button class="btn gold" type="submit" id="cSubmit" style="width:100%">送出訂位與點餐</button>
-        <div class="msg" id="cMsg" aria-live="polite"></div>
-      </form>
+      <div class="card sys" id="checkout">
+        <div class="syshd"><h3 class="metal">莊園預約系統</h3><span>訂位與點餐，在這裡一次完成</span></div>
+        <div class="sysbox"><iframe id="sysFrame" title="熊貓的釀酒莊園 訂位與點餐系統" data-src="https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec" loading="lazy" allow="clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="sysload" id="sysLoad"><i></i>正在開啟莊園預約系統…</div></div>
+        <p class="sysalt">系統沒有出現？<a href="https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec" target="_blank" rel="noopener">點這裡在新分頁開啟</a></p>
+      </div>
     </div>
   </div>
 </section>
@@ -468,7 +470,7 @@ body.entered .hero>img{transform:scale(1);transition:transform 2.6s cubic-bezier
     <div class="fgrid">
       <div><img src="img/logo/panda-estate-logo-512.webp" alt="熊貓的釀酒莊園 Logo" style="width:150px;height:auto;display:block;margin-bottom:6px"><h4>熊貓的釀酒莊園</h4><div class="en" style="font-size:17px">The Panda Estate</div><p>讓每一杯酒，成為今晚的目的地。</p></div>
       <div><h4>每日場次</h4><p>午茶 14:30 ｜ 晚宴 18:30 ｜ 酒廊 22:00<br>每天換上不同的音樂</p></div>
-      <div><h4>快速連結</h4><p><a href="#reserve">線上訂位</a> · <a href="#order">線上點餐</a> · <a href="#book">菜單畫冊</a> · <a href="https://script.google.com/macros/s/AKfycbyZ5w8V6ns2Ytmq96_t2FRlh6Q8CVMMHOxc3N7QtRk7NxgUG4miMS4LDydUSuYuCkHSOg/exec" target="_blank" rel="noopener">莊園訂購單</a></p></div>
+      <div><h4>快速連結</h4><p><a href="#reserve">線上訂位</a> · <a href="#order">線上點餐</a> · <a href="#book">菜單畫冊</a> · <a href="https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec" target="_blank" rel="noopener">莊園預約系統</a></p></div>
     </div>
     <div class="warn">禁止酒駕 ｜ 飲酒過量，有害健康 ｜ 未滿 18 歲請勿飲酒</div>
   </div>
@@ -651,43 +653,26 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(
   const d=e.target.closest('[data-dec]');if(d){const k=d.dataset.dec;if(--cart[k]<=0)delete cart[k];saveCart()}});
 
 /* ---------- sessions & checkout ---------- */
-const ORDER_URL='https://script.google.com/macros/s/AKfycbyZ5w8V6ns2Ytmq96_t2FRlh6Q8CVMMHOxc3N7QtRk7NxgUG4miMS4LDydUSuYuCkHSOg/exec';
+const ORDER_URL='https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec';
 const SESS=[['14:30','午茶場','Afternoon Tea'],['18:30','晚宴場','Grand Dinner'],['22:00','酒廊場','Late Lounge']];
 const today=new Date();let cTime='';
-for(const id of ['#rDate','#cDate']){$(id).min=ymd(today);$(id).value=ymd(today)}
-$('#cPax').innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1} 位</option>`).join('');$('#cPax').value='2';
+$('#rDate').min=ymd(today);$('#rDate').value=ymd(today);
 function renderSessions(){
   const v=$('#rDate').value;const dt=v?parseYmd(v):new Date(),k=styleOn(dt),st=STYLES[k],th=DAYTHEME[dt.getDay()];
   $('#rMusic').textContent=`${dt.getMonth()+1}月${dt.getDate()}日 ${WD[dt.getDay()]}｜${st.zh}`;
   $('#sessions').innerHTML=SESS.map(([t,n,e],i)=>`<button type="button" class="sess" data-t="${t}" aria-pressed="${t===cTime}"><b>${t}</b><span>${n} · ${e}</span><p>${th[i]}</p></button>`).join('');
-  $('#cSlots').innerHTML=SESS.map(([t,n])=>`<button type="button" data-t="${t}" aria-pressed="${t===cTime}">${t} ${n}</button>`).join('');
+  const s=SESS.find(x=>x[0]===cTime);$('#pickInfo').innerHTML=`想來的時間：<b>${dt.getMonth()+1}月${dt.getDate()}日 ${WD[dt.getDay()]}${s?` ${s[0]} ${s[1]}`:''}</b>，當天樂章「${esc(st.zh)}」`;
 }
-const setDate=v=>{$('#rDate').value=v;$('#cDate').value=v;renderSessions()};
+const setDate=v=>{$('#rDate').value=v;renderSessions()};
 $('#rDate').addEventListener('change',e=>setDate(e.target.value));
-$('#cDate').addEventListener('change',e=>setDate(e.target.value));
-document.addEventListener('click',e=>{const b=e.target.closest('#sessions [data-t],#cSlots [data-t]');if(!b)return;cTime=b.dataset.t;renderSessions()});
-$('#checkout').addEventListener('submit',async e=>{
-  e.preventDefault();const err=$('#cErr'),msg=$('#cMsg');err.textContent='';msg.classList.remove('show');
-  const v={date:$('#cDate').value,time:cTime,pax:+$('#cPax').value,name:$('#cName').value.trim(),phone:$('#cPhone').value.trim(),note:$('#cNote').value.trim()};
-  if(!v.date)return err.textContent='請選擇日期';
-  if(!v.time)return err.textContent='請選擇場次';
-  if(!v.name)return err.textContent='請填寫姓名';
-  if(!/^[0-9+\-\s()]{8,}$/.test(v.phone))return err.textContent='請填寫正確的聯絡電話';
-  const ks=Object.keys(cart);
-  if(ks.length&&!$('#cAge').checked)return err.textContent='點酒前請確認已年滿 18 歲';
-  const items=ks.map(k=>({name:byId[k].zh,en:byId[k].en,category:byId[k].food?'餐點':'酒品',price:byId[k].price,qty:cart[k],subtotal:byId[k].price*cart[k]}));
-  const payload={source:'website',type:items.length?'訂位與點餐':'僅訂位',...v,session:(SESS.find(x=>x[0]===v.time)||[])[1]||'',music:STYLES[styleOn(parseYmd(v.date))].zh,items,total:items.reduce((a,x)=>a+x.subtotal,0),submittedAt:new Date().toISOString()};
-  const btn=$('#cSubmit');btn.disabled=true;btn.textContent='送出中…';
-  let ok=false,id='';
-  try{const r=await fetch(ORDER_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
-    const j=await r.json().catch(()=>({}));ok=r.ok&&j.ok!==false;id=j.id||'';if(j.ok===false)err.textContent=j.error||'送出失敗，請稍後再試';}
-  catch(x){try{await fetch(ORDER_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});ok=true}catch(y){ok=false}}
-  btn.disabled=false;btn.textContent='送出訂位與點餐';
-  if(!ok){if(!err.textContent)err.innerHTML=`目前無法連線送出。請改用<a href="${ORDER_URL}" target="_blank" rel="noopener">莊園線上訂購單</a>完成預約。`;return}
-  const dt=parseYmd(v.date);
-  msg.innerHTML=`<b>已送出，感謝您的預約</b>${id?'　編號 '+esc(id):''}<br>${dt.getMonth()+1}月${dt.getDate()}日 ${WD[dt.getDay()]} ${esc(v.time)} ${esc(payload.session)}，${v.pax} 位，${esc(v.name)}。<br>當天樂章：${esc(payload.music)}${items.length?`<br>預點 ${items.length} 項，合計 NT$ ${payload.total.toLocaleString()}`:''}`;
-  msg.classList.add('show');cart={};saveCart();$('#cNote').value='';
-});
+document.addEventListener('click',e=>{const b=e.target.closest('#sessions [data-t]');if(!b)return;cTime=b.dataset.t;renderSessions()});
+/* embedded reservation & ordering system: load when the section comes near */
+(()=>{const f=$('#sysFrame'),ld=$('#sysLoad');let on=false;
+  const go=()=>{if(on)return;on=true;f.src=f.dataset.src};
+  f.addEventListener('load',()=>{if(f.src)ld.classList.add('done')});
+  if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){go();o.disconnect()}},{rootMargin:'900px 0px'});o.observe(f)}else go();
+  addEventListener('hashchange',()=>{if(location.hash==='#order'||location.hash==='#checkout')go()});
+})();
 $('#copyList').addEventListener('click',async()=>{const ks=Object.keys(cart);if(!ks.length)return toast('清單是空的');
   const txt=ks.map(k=>`${byId[k].zh} ${byId[k].en} ×${cart[k]}`).join('\n')+`\n合計 NT$ ${ks.reduce((a,k)=>a+byId[k].price*cart[k],0)}`;
   try{await navigator.clipboard.writeText(txt);toast('已複製清單')}catch(e){toast('無法自動複製，請手動選取')}});

@@ -6,7 +6,8 @@
 - 線上預覽（Claude Artifact）：https://claude.ai/artifact/HKL9gAixdnMUU3yw2atnMq
 - GitHub 原始碼：https://github.com/Spheracles/panda-estate
 - GitHub Pages 網址（開啟 Pages 後生效）：https://spheracles.github.io/panda-estate/
-- 莊園訂購單（Google Apps Script）：https://script.google.com/macros/s/AKfycbyZ5w8V6ns2Ytmq96_t2FRlh6Q8CVMMHOxc3N7QtRk7NxgUG4miMS4LDydUSuYuCkHSOg/exec
+- 莊園預約系統（Google Apps Script，官網內嵌）：https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec
+- 舊版莊園訂購單：https://script.google.com/macros/s/AKfycbyZ5w8V6ns2Ytmq96_t2FRlh6Q8CVMMHOxc3N7QtRk7NxgUG4miMS4LDydUSuYuCkHSOg/exec
 
 ## 標準更新流程
 
@@ -26,6 +27,14 @@
 | `CHANGELOG.md` | 本更新紀錄 |
 
 ---
+
+## 2026-12-16 20:25 ・ 官網內嵌莊園預約系統
+- 「訂位與點餐」區改為直接內嵌店主提供、已測試的新版莊園預約系統（Apps Script），客人不必另開分頁就能訂位與點餐：
+  https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec
+- 原本官網自製的訂位表單移除，改由預約系統統一處理；左側保留「我的點餐清單」、所選日期場次與當天樂章，可一鍵複製清單。
+- 系統在捲動接近時才載入，載入中顯示提示；若無法顯示，提供在新分頁開啟的備用連結。
+- 訂位區「下一步」、頁尾快速連結與熊貓管家的訂位／結帳回答都改為導向新系統。
+- 新增 `apps-script/嵌入官網設定.md`：Apps Script 需設定「誰可以存取：所有人」並允許嵌入（XFrameOptionsMode.ALLOWALL），內嵌才會顯示。
 
 ## 2026-12-16 18:20 ・ 管家對話框可拖曳、可拉伸，換上正式 Logo
 - 管家對話框：電腦版可按住深綠色標題列拖曳到任意位置；四邊與四角都能用滑鼠拉伸調整大小（右下角有握把）。位置與大小會被記住，雙擊標題列可恢復預設。

@@ -463,9 +463,9 @@
     if (has('你好', '嗨', 'hello', 'hi', '哈囉', '您好')) return greeting();
     if (has('謝謝', '感謝', 'thank')) return { text: '這是我的榮幸。祝您有個美好的夜晚。', act: 'bow' };
     if (has('你是誰', '名字', '管家')) return { text: '我是莊園管家寶伯，戴著單邊眼鏡、留著八字鬍，負責為每位客人帶路。', act: 'mustache' };
-    if (has('訂位', '預約', '位子', '座位', '訂桌', '幾位', '包廂')) return { text: '莊園每日有三個場次：14:30 午茶、18:30 晚宴、22:00 酒廊。我帶您到訂位處，選好日期和場次就能送出。', act: 'watch', go: [['前往訂位', 'go:reserve']], then: 'go:reserve' };
+    if (has('訂位', '預約', '位子', '座位', '訂桌', '幾位', '包廂')) return { text: '莊園每日有三個場次：14:30 午茶、18:30 晚宴、22:00 酒廊。我帶您到訂位處，選好日期和場次後，在本頁的莊園預約系統送出即可。', act: 'watch', go: [['前往訂位', 'go:reserve'], ['開啟預約系統', 'go:order']], then: 'go:reserve' };
     if (has('營業', '幾點', '時間', '場次', '開門', '打烊')) return { text: '莊園每日三個場次：\n14:30 午茶場\n18:30 晚宴場\n22:00 酒廊場（深夜限定餐點 22:00 後供應）', act: 'watch', go: [['看場次與訂位', 'go:reserve']] };
-    if (has('結帳', '點餐清單', '購物車', '送出', '我點的')) return { text: '您的點餐清單在這裡，確認後填好訂位資料就能一起送出。', act: 'note', go: [['查看點餐清單', 'go:order']], then: 'go:order' };
+    if (has('結帳', '點餐清單', '購物車', '送出', '我點的')) return { text: '您的點餐清單在這裡，旁邊就是莊園預約系統，可以對照清單直接訂位點餐。', act: 'note', go: [['查看點餐清單', 'go:order']], then: 'go:order' };
     if (has('音樂', '今晚', '樂章', '爵士', '巴洛克', '洛可可', '古典', '輕音樂', '演奏', '表演')) {
       const td = today();
       return { text: td ? `今天是「${td.name}」，演奏${td.s.zh}。\n${td.s.desc}\n${td.s.pair}` : '每天的音樂都不同，有爵士、巴洛克與洛可可、輕音樂。', act: 'conduct', go: [['看本週樂章', 'go:music']], then: 'go:music' };
