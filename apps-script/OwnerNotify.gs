@@ -230,3 +230,24 @@ function diagnoseOwnerLine() {
   if (code === 429) return say('❌ 本月訊息額度已用完或發送過於頻繁（429）。原始回應：' + body);
   say('❌ 推播失敗：' + code + ' ' + body);
 }
+
+/* ---------- 只通知店家（已有自己的 PDF／試算表流程時使用） ---------- */
+
+/**
+ * 已經有自己的試算表寫入與 PDF 產生程式時，用這個函式「只補上店家 LINE 通知」，不會重複產生 PDF。
+ * 在 submitOrder 寫入試算表、產生 PDF 之後、return 之前呼叫（不論客人有沒有連結 LINE）：
+ *   const ownerLine = pandaNotifyOwnerOnly_(order, pdfUrl);
+ * @param {Object} order 與 pandaAfterOrder_ 相同的訂單欄位
+ * @param {string=} pdfUrl 已產生的 PDF 網址（沒有可省略）
+ * @return {string} 已通知店家／未設定／通知失敗（代碼）
+ */
+function pandaNotifyOwnerOnly_(order, pdfUrl) {
+  try {
+    const r = pandaPushOwner_(pandaOwnerText_(order || {}, pdfUrl || ''));
+    console.log('店家 LINE 通知：', (order && order.orderId) || '', r);
+    return r;
+  } catch (err) {
+    console.error('店家 LINE 通知失敗', order && order.orderId, err);
+    return '通知失敗';
+  }
+}
