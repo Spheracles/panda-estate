@@ -7,18 +7,40 @@
  *         2. 用 LINE 官方帳號（Messaging API）推播給「店家自己」，內含訂單摘要與 PDF 連結
  *       兩件事都失敗也不會擋住訂單，訂單照常成立。
  *
- * 安裝：
- *   1. 在 Apps Script 新增檔案 OwnerNotify.gs，貼上本檔全部內容。
+ * 安裝（目前的系統已經有自己的試算表與 PDF，只需要補上店家 LINE 通知）：
+ *   1. 在 Apps Script 新增檔案 OwnerNotify.gs，貼上本檔全部內容（已有舊版就整份覆蓋）。
  *   2. 在「專案設定 → 指令碼屬性」新增：
  *        LINE_CHANNEL_TOKEN  ＝ Messaging API 頻道的 Channel access token（長期）
- *        LINE_OWNER_TO       ＝ 要收通知的對象：店家自己的 User ID（U 開頭），或群組 ID（C 開頭）
- *        PDF_FOLDER_ID       ＝（選填）放 PDF 的雲端資料夾 ID；不填會自動建立「熊貓的釀酒莊園｜訂單PDF」
- *   3. 在 submitOrder() 裡「訂單寫入試算表成功之後」加一行：
- *        const notify = pandaAfterOrder_(order);   // order 物件欄位見下方 pandaAfterOrder_ 說明
- *      並把 notify.pdfUrl / notify.pdfStatus / notify.ownerLine 一起放進回傳結果。
- *   4. 執行一次 testOwnerNotify()，授權雲端硬碟與外部連線權限，確認店家 LINE 收到測試通知、雲端出現測試 PDF。
- *   5. 「部署 → 管理部署作業 → 編輯 → 新版本 → 部署」。
+ *        LINE_OWNER_TO       ＝ 要收通知的對象：店家自己的 User ID（U 開頭）
+ *   3. ⚠️ 本檔不用改任何東西。要改的是「另一個檔案」裡的 function submitOrder(payload)：
+ *      找到 submitOrder 裡每一個回傳 success: true 的 return，在它「前一行」加上店家通知，例如：
+ *
+ *        // 原本：
+ *        return { success: true, orderId: orderId, date: date, time: time, ... };
+ *
+ *        // 改成：
+ *        const result = { success: true, orderId: orderId, date: date, time: time, ... };  // 內容照舊
+ *        result.ownerNotify = pandaNotifyOwnerOnly_(Object.assign({}, payload, result), result.pdfUrl);
+ *        return result;
+ *
+ *      不論客人有沒有連結 LINE，每一條成功的 return 都要加。
+ *   4. 執行一次 diagnoseOwnerLine()（或 testOwnerNotify()），確認店家 LINE 收得到。
+ *   5. 「部署 → 管理部署作業 → 編輯 → 新版本 → 部署」，再實際下一筆不連結 LINE 的訂單驗收。
+ *
+ *   （若系統沒有自己的 PDF，才改用 pandaAfterOrder_(order)，它會同時產生 PDF 並通知店家。）
  */
+
+function pandaItems_(o) {
+  const list = Array.isArray(o && o.items) ? o.items : [];
+  return list.map(it => {
+    const qty = Number(it.qty || it.quantity || 1), price = Number(it.price || it.unitPrice || 0);
+    return {
+      name: it.name || it.itemName || '', en: it.en || '', type: it.type || it.category || '',
+      qty: qty, price: price, subtotal: it.subtotal != null ? Number(it.subtotal) : price * qty,
+      spec: it.spec || it.specialRequest || ''
+    };
+  });
+}
 
 const PANDA_NOTIFY = {
   shopName: '熊貓的釀酒莊園 The Panda Estate',
@@ -92,7 +114,7 @@ function pandaMoney_(n) {
 }
 
 function pandaOrderHtml_(o, id, now) {
-  const items = Array.isArray(o.items) ? o.items : [];
+  const items = pandaItems_(o);
   const rows = items.map(it => `<tr>
       <td>${pandaEsc_(it.name)}${it.en ? `<br><small>${pandaEsc_(it.en)}</small>` : ''}${it.spec ? `<br><small>${pandaEsc_(it.spec)}</small>` : ''}</td>
       <td class="c">${pandaEsc_(it.type || '')}</td>
@@ -134,7 +156,7 @@ function pandaOrderHtml_(o, id, now) {
 /* ---------- 店家 LINE 推播 ---------- */
 
 function pandaOwnerText_(o, pdfUrl) {
-  const items = Array.isArray(o.items) ? o.items : [];
+  const items = pandaItems_(o);
   const lines = [
     '🐼 新訂單｜' + (o.orderMode || (items.length ? '訂位與點餐' : '僅訂位')),
     '編號：' + (o.orderId || ''),
@@ -146,8 +168,8 @@ function pandaOwnerText_(o, pdfUrl) {
     lines.push('—— 品項 ——');
     items.slice(0, 30).forEach(it => lines.push('・' + it.name + (it.spec ? '（' + it.spec + '）' : '') + ' ×' + (it.qty || 1)));
     if (items.length > 30) lines.push('…其餘 ' + (items.length - 30) + ' 項見 PDF');
-    lines.push('合計：' + pandaMoney_(o.totalAmount != null ? o.totalAmount
-      : items.reduce((a, it) => a + Number(it.subtotal != null ? it.subtotal : (it.price || 0) * (it.qty || 1)), 0)));
+    const sum = o.totalAmount != null ? o.totalAmount : items.reduce((a, it) => a + Number(it.subtotal || 0), 0);
+    if (sum) lines.push('合計：' + pandaMoney_(sum));
   }
   if (o.note) lines.push('備註：' + o.note);
   lines.push('客人 LINE：' + (o.lineStatus || '未連結（不影響訂單）'));

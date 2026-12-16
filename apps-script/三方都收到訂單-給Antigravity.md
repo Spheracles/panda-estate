@@ -9,24 +9,39 @@
 
 所以 LINE 設定沒問題，只差 `submitOrder` 裡少了一行，讓**每一筆**訂單都通知店家。
 
+## 要加在哪裡（重點）
+
+**不是**加在 OwnerNotify.gs 檔頭的那段說明文字裡，那段只是註解，OwnerNotify.gs 本身不用改。
+要改的是系統裡**另一個檔案**（通常是 `Code.gs` 或 `程式碼.gs`）裡的 `function submitOrder(payload)`。
+
+1. 在 Apps Script 編輯器按 `Ctrl + F`，搜尋 `function submitOrder`，找到這個函式。
+2. 在這個函式裡，找每一個回傳 `success: true` 的 `return`。網頁端就是靠 `success: true` 判斷訂單成功，所以每一條成功的路徑都會有一個。
+3. 把每一個這樣的 `return` 改成下面的樣子：
+
+```javascript
+// ── 改之前（範例，大括號裡的內容以你的程式為準）──
+return { success: true, orderId: orderId, date: date, time: time, totalAmount: total, lineStatus: lineStatus, pdfStatus: pdfStatus };
+
+// ── 改之後 ──
+const result = { success: true, orderId: orderId, date: date, time: time, totalAmount: total, lineStatus: lineStatus, pdfStatus: pdfStatus };  // ← 大括號內容完全照舊
+result.ownerNotify = pandaNotifyOwnerOnly_(Object.assign({}, payload, result), result.pdfUrl);   // ← 新增這一行
+return result;
+```
+
+- `payload` 就是網頁送來的訂單（姓名、電話、人數、品項…），`result` 是你原本要回傳的結果（訂單編號、金額…）。兩個合在一起，通知內容就完整了，不用一個一個對欄位。
+- 如果原本的回傳寫成 `return out;` 這種已經是變數的形式，只要在它前一行加：
+  `out.ownerNotify = pandaNotifyOwnerOnly_(Object.assign({}, payload, out), out.pdfUrl);`
+- **每一個** `success: true` 的 return 都要加，包含「客人沒連結 LINE」那條路徑。
+- `success: false`（失敗、資料錯誤）的 return 不要加。
+
 ## 給 Antigravity 的指令（整段複製貼上）
 
-> 請修改 `submitOrder(payload)`，讓每一筆訂單都通知店家 LINE：
->
-> 1. 先用我提供的新版 `OwnerNotify.gs` 整份覆蓋原本的 OwnerNotify.gs（新增了 `pandaNotifyOwnerOnly_`）。
-> 2. 在 `submitOrder` 中，找到「訂單已寫入試算表、PDF 已產生（取得 pdfUrl）」之後、`return` 之前的位置，加入：
->    ```javascript
->    const ownerLine = pandaNotifyOwnerOnly_({
->      orderId, orderMode, date, time, pax, seating, customerName, phone, note, lineStatus,
->      items,        // 每項 { name, en, type, qty, price, subtotal, spec }
->      totalAmount
->    }, pdfUrl);
->    ```
->    變數名稱請對應到 submitOrder 裡實際使用的名稱。
-> 3. 這一行**必須在任何「客人是否連結 LINE」的判斷之外**，不論 lineStatus 是「未綁定」、「LINE 已受理」或失敗，都要執行。若 submitOrder 中有提早 `return` 的成功路徑（例如未綁定 LINE 就直接回傳），每一條成功路徑都要先呼叫它。
-> 4. 系統原本已經在產生 PDF，請**不要**改用 `pandaAfterOrder_`（避免同一筆訂單產生兩份 PDF），只加 `pandaNotifyOwnerOnly_`。若找不到原本的 pdfUrl，第二個參數可以省略。
-> 5. 把 `ownerLine` 加進回傳結果（例如 `ownerNotify: ownerLine`），也可以寫進試算表的備註欄方便查詢。
-> 6. `pandaNotifyOwnerOnly_` 內已處理錯誤，不會讓 submitOrder 失敗。
+> 1. 用我提供的新版 `OwnerNotify.gs` 整份覆蓋原本的 OwnerNotify.gs。
+> 2. 在 `submitOrder(payload)` 中，每一個回傳 `success: true` 的 return 前，都把回傳物件存成變數 `result`，加上
+>    `result.ownerNotify = pandaNotifyOwnerOnly_(Object.assign({}, payload, result), result.pdfUrl);`
+>    再 `return result;`。不論客人是否連結 LINE 都要執行；`success: false` 的 return 不要加。
+> 3. 不要改用 `pandaAfterOrder_`（系統已有自己的 PDF，避免重複產生），也不要修改其他邏輯。
+> 4. 用「新版本」重新部署，網址不變。
 
 ## 驗收
 
