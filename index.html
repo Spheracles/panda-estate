@@ -326,16 +326,25 @@ body.entering .hero>img{transform:scale(1.12);transition:none}
 body.entered .hero>img{transform:scale(1);transition:transform 2.6s cubic-bezier(.2,.6,.2,1)}
 @media(max-width:600px){#doors .door{padding:6vh 6vw;gap:2.5vh}#doors .dcrest img{width:190px}#doors .dcrest b{font-size:clamp(20px,6.6vw,30px);letter-spacing:.06em;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){#doors .door{transition:none}#doors.open .door{opacity:0}}
-.sys{display:flex;flex-direction:column;gap:10px;padding:18px}
-.syshd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}.syshd h3{font-size:22px;margin:0}.syshd span{color:var(--mute);font-size:14px}
-.sysbox{position:relative;border-radius:8px;overflow:hidden;border:1px solid #cdb27a;background:#fff;box-shadow:inset 0 0 0 3px #fffaf0}
-.sysbox iframe{display:block;width:100%;height:min(1100px,max(760px,88vh));border:0;background:#fff}
-.sysload{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fffaf0;color:#6b5536;transition:opacity .5s}
-.sysload i{width:34px;height:34px;border-radius:50%;border:3px solid #e3cf9e;border-top-color:#b8862f;animation:spin 1s linear infinite}
+.systool{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:-6px 0 14px}
+.systool .carthint{margin:0;color:var(--text);font-size:15px}.systool .carthint b{color:var(--gold2)}
+.systbtn{display:flex;flex-wrap:wrap;gap:10px}.systbtn #cartToggle b{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-left:6px;border-radius:12px;background:var(--gold);color:#1d1206;font-size:13px}
+.cart.drawer{margin:0 0 16px}.cart.drawer[hidden]{display:none}
+.sysfull{width:min(1480px,calc(100vw - 24px));margin:0 auto;scroll-margin-top:70px}
+.sysbox{position:relative;border-radius:12px;overflow:hidden;border:2px solid transparent;background:linear-gradient(#0d2219,#0d2219) padding-box,var(--metalbar,linear-gradient(#e9c877,#8f6420)) border-box;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.sysbox iframe{display:block;width:100%;height:max(640px,calc(100dvh - 84px));border:0;background:#0d2219}
+.sysbar{display:none;align-items:center;justify-content:space-between;gap:10px;height:48px;padding:0 10px 0 16px;background:linear-gradient(180deg,#14321f,#0a1b13);color:var(--gold2);border-bottom:1px solid rgba(212,173,91,.5)}
+.sysbar b{font-weight:600;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sysbar button{flex:none;min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font:inherit;font-size:14px;cursor:pointer}
+.sysbox.max{position:fixed;inset:0;z-index:95;border-radius:0;border:0}
+.sysbox.max .sysbar{display:flex}.sysbox.max iframe{height:calc(100dvh - 48px)}
+body.sysmax{overflow:hidden}body.sysmax #butler,body.sysmax #bchat{display:none!important}
+.sysload{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#0d2219;color:var(--gold2);transition:opacity .5s}
+.sysload i{width:34px;height:34px;border-radius:50%;border:3px solid rgba(212,173,91,.3);border-top-color:var(--gold);animation:spin 1s linear infinite}
 .sysload.done{opacity:0;pointer-events:none}@keyframes spin{to{transform:rotate(360deg)}}
-.sysalt{margin:0;font-size:13px;color:var(--mute);text-align:right}.sysalt a{color:var(--gold2)}
+.sysalt{margin:8px 4px 0;font-size:13px;color:var(--mute);text-align:right}.sysalt a{color:var(--gold2)}
 .carthint{font-size:14px;color:#6b5536;margin:10px 0 0}.carthint b{color:#7a1e2c}
-@media(max-width:600px){.sys{padding:12px}.sysbox iframe{height:82vh}}
+@media(max-width:860px){.sysfull{width:100%}.sysbox{border-radius:0;border-left:0;border-right:0}.sysbox iframe{height:max(560px,calc(100dvh - 120px))}}
 </style>
 </head>
 <body>
@@ -422,7 +431,7 @@ body.entered .hero>img{transform:scale(1);transition:transform 2.6s cubic-bezier
           <div class="fld"><label>當天樂章</label><div id="rMusic" style="min-height:46px;display:flex;align-items:center;color:var(--gold2);font-weight:600"></div></div>
         </div>
         <div class="sessions" id="sessions"></div>
-        <a class="btn gold" href="#order" style="width:100%;margin-top:18px">下一步：前往預約系統</a>
+        <a class="btn gold" href="#checkout" style="width:100%;margin-top:18px">下一步：前往預約系統</a>
       </div>
       <div class="aside">
         <h3>訂位須知</h3>
@@ -440,20 +449,23 @@ body.entered .hero>img{transform:scale(1);transition:transform 2.6s cubic-bezier
 
 <section id="order">
   <div class="wrap">
-    <div class="shead"><h2>訂位與點餐</h2><div class="orn" style="color:var(--gold2)">Reserve &amp; Order</div><p>您在菜單挑好的清單會列在這裡，可以一鍵複製；莊園預約系統就在本頁，直接選日期、場次、人數並點餐，不必另開分頁。</p></div>
-    <div class="ogrid">
-      <div class="cart"><h3>我的點餐清單</h3><div id="lines"></div><div class="total"><span>合計</span><span id="sum">NT$ 0</span></div>
-        <p class="carthint" id="pickInfo"></p>
-        <p class="carthint">在莊園預約系統點餐時可對照這份清單；需要的話按「複製清單」貼到備註。</p>
-        <div class="cta" style="margin-top:16px"><button class="btn" id="copyList" type="button" style="color:var(--green2);border-color:var(--green2)">複製清單</button><button class="btn" id="clearList" type="button" style="color:#7a6446;border-color:#cdb27a">清空</button></div>
-      </div>
-      <div class="card sys" id="checkout">
-        <div class="syshd"><h3 class="metal">莊園預約系統</h3><span>訂位與點餐，在這裡一次完成</span></div>
-        <div class="sysbox"><iframe id="sysFrame" title="熊貓的釀酒莊園 訂位與點餐系統" data-src="https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec" loading="lazy" allow="clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe>
-          <div class="sysload" id="sysLoad"><i></i>正在開啟莊園預約系統…</div></div>
-        <p class="sysalt">系統沒有出現？<a href="https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec" target="_blank" rel="noopener">點這裡在新分頁開啟</a></p>
-      </div>
+    <div class="shead"><h2>訂位與點餐</h2><div class="orn" style="color:var(--gold2)">Reserve &amp; Order</div><p>莊園預約系統就在下方，直接選日期、場次、人數並點餐，不必另開分頁。想操作得更寬敞，可以按「全螢幕操作」。</p></div>
+    <div class="systool">
+      <p class="carthint" id="pickInfo"></p>
+      <div class="systbtn"><button class="btn" type="button" id="cartToggle" aria-expanded="false" aria-controls="cartDrawer">我在官網挑的清單 <b id="cartCount2">0</b></button><button class="btn gold" type="button" id="sysMax">⛶ 全螢幕操作</button></div>
     </div>
+    <div class="cart drawer" id="cartDrawer" hidden><h3>我在官網挑的清單</h3><div id="lines"></div><div class="total"><span>合計</span><span id="sum">NT$ 0</span></div>
+      <p class="carthint">在下方預約系統點餐時可對照這份清單；需要的話按「複製清單」貼到備註。</p>
+      <div class="cta" style="margin-top:14px"><button class="btn" id="copyList" type="button" style="color:var(--green2);border-color:var(--green2)">複製清單</button><button class="btn" id="clearList" type="button" style="color:#7a6446;border-color:#cdb27a">清空</button></div>
+    </div>
+  </div>
+  <div class="sysfull" id="checkout">
+    <div class="sysbox" id="sysBox">
+      <div class="sysbar"><b>熊貓的釀酒莊園｜訂位與點餐</b><button type="button" id="sysMin">✕ 結束全螢幕</button></div>
+      <iframe id="sysFrame" title="熊貓的釀酒莊園 訂位與點餐系統" data-src="https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec" allow="clipboard-write; web-share" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="sysload" id="sysLoad"><i></i>正在開啟莊園預約系統…</div>
+    </div>
+    <p class="sysalt">系統沒有出現？<a href="https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec" target="_blank" rel="noopener">點這裡在新分頁開啟</a></p>
   </div>
 </section>
 
@@ -646,7 +658,7 @@ const saveCart=()=>{store.set('pe-cart',cart);renderCart()};
 function renderCart(){
   const ks=Object.keys(cart);let sum=0,cnt=0;
   $('#lines').innerHTML=ks.length?ks.map(k=>{const x=byId[k],q=cart[k];sum+=x.price*q;cnt+=q;return `<div class="line"><div><b>${x.zh}</b><small>${x.en} · NT$ ${x.price}</small></div><div class="qty"><button data-dec="${k}" aria-label="減少">−</button><span>${q}</span><button data-inc="${k}" aria-label="增加">+</button></div><strong>NT$ ${x.price*q}</strong></div>`}).join(''):'<p style="color:#7a6446">清單還是空的。到<a href="#menu" style="color:var(--wine)">菜單</a>挑選今晚的酒與餐點吧。</p>';
-  $('#sum').textContent='NT$ '+sum.toLocaleString();$('#cartCount').textContent=cnt;
+  $('#sum').textContent='NT$ '+sum.toLocaleString();$('#cartCount').textContent=cnt;$('#cartCount2').textContent=cnt;
 }
 document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){const k=a.dataset.add;cart[k]=(cart[k]||0)+1;saveCart();toast('已加入：'+byId[k].zh)}
   const i=e.target.closest('[data-inc]');if(i){cart[i.dataset.inc]++;saveCart()}
@@ -666,12 +678,18 @@ function renderSessions(){
 const setDate=v=>{$('#rDate').value=v;renderSessions()};
 $('#rDate').addEventListener('change',e=>setDate(e.target.value));
 document.addEventListener('click',e=>{const b=e.target.closest('#sessions [data-t]');if(!b)return;cTime=b.dataset.t;renderSessions()});
-/* embedded reservation & ordering system: load when the section comes near */
-(()=>{const f=$('#sysFrame'),ld=$('#sysLoad');let on=false;
+/* embedded reservation & ordering system */
+(()=>{const f=$('#sysFrame'),ld=$('#sysLoad'),box=$('#sysBox');let on=false;
   const go=()=>{if(on)return;on=true;f.src=f.dataset.src};
   f.addEventListener('load',()=>{if(f.src)ld.classList.add('done')});
-  if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){go();o.disconnect()}},{rootMargin:'900px 0px'});o.observe(f)}else go();
+  if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){go();o.disconnect()}},{rootMargin:'1200px 0px'});o.observe(f)}else go();
   addEventListener('hashchange',()=>{if(location.hash==='#order'||location.hash==='#checkout')go()});
+  const setMax=v=>{go();box.classList.toggle('max',v);document.body.classList.toggle('sysmax',v);if(v)$('#sysMin').focus();else $('#sysMax').focus()};
+  $('#sysMax').addEventListener('click',()=>setMax(true));
+  $('#sysMin').addEventListener('click',()=>setMax(false));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('max'))setMax(false)});
+  const tg=$('#cartToggle'),dr=$('#cartDrawer');
+  tg.addEventListener('click',()=>{const o=dr.hidden;dr.hidden=!o;tg.setAttribute('aria-expanded',o)});
 })();
 $('#copyList').addEventListener('click',async()=>{const ks=Object.keys(cart);if(!ks.length)return toast('清單是空的');
   const txt=ks.map(k=>`${byId[k].zh} ${byId[k].en} ×${cart[k]}`).join('\n')+`\n合計 NT$ ${ks.reduce((a,k)=>a+byId[k].price*cart[k],0)}`;
