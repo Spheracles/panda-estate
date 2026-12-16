@@ -289,9 +289,50 @@ header{border-bottom:2px solid transparent;border-image:var(--metalbar) 1}
 .hero p.lead::before{content:"";display:block;height:14px;margin:0 auto 14px;width:70%;background:linear-gradient(90deg,transparent,#f0cd72 20%,#fff4c8 50%,#f0cd72 80%,transparent) center/100% 2px no-repeat;filter:drop-shadow(0 1px 1px #000)}
 .plaque h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff6d6!important;-webkit-text-stroke:0!important;filter:none!important;letter-spacing:.06em;text-shadow:0 0 1px #2a1603,-2px -2px 0 #2a1603,2px -2px 0 #2a1603,-2px 2px 0 #2a1603,2px 2px 0 #2a1603,0 -2px 0 #2a1603,0 2px 0 #2a1603,-2px 0 0 #2a1603,2px 0 0 #2a1603,0 3px 0 #b8862f,0 4px 0 #6b4612,0 6px 8px rgba(0,0,0,.85),0 0 18px rgba(255,214,120,.75),0 0 36px rgba(255,200,90,.45)}
 @media(max-width:600px){.plaque h1{font-size:clamp(30px,8.6vw,40px)!important}.plaque{padding:42px 26px 46px!important}.oc{width:64px;height:64px}.ot{width:120px;height:36px;margin-left:-60px}}
+
+/* entrance doors */
+#doors{position:fixed;inset:0;z-index:100;perspective:1600px;overflow:hidden;pointer-events:auto}
+#doors .glow{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,226,160,.95) 0%,rgba(255,190,90,.55) 25%,rgba(40,20,6,0) 65%);opacity:0;transition:opacity 1.2s ease}
+#doors .door{position:absolute;top:0;bottom:0;width:50.2%;background:
+ repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 2px,transparent 2px 7px),
+ linear-gradient(180deg,#2a1408,#3d1d0c 40%,#26120a);
+ box-shadow:inset 0 0 0 10px #1a0c05,inset 0 0 0 13px #c99a3e,inset 0 0 0 16px #1a0c05,inset 0 0 80px rgba(0,0,0,.6);
+ transition:transform 1.9s cubic-bezier(.6,.02,.2,1),filter 1.9s;display:flex;flex-direction:column;gap:3.5vh;padding:7vh 4.5vw;backface-visibility:hidden}
+#doors .door.l{left:0;transform-origin:left center}
+#doors .door.r{right:0;transform-origin:right center}
+#doors .pan{position:relative;border-radius:3px;background:linear-gradient(160deg,#4a240f,#2c150a 60%,#3a1c0c);box-shadow:0 0 0 2px #1a0c05,0 0 0 5px #b8862f,0 0 0 7px #1a0c05,0 0 0 9px #7a531a,inset 0 0 30px rgba(0,0,0,.65),inset 0 2px 0 rgba(255,220,160,.12)}
+#doors .pan::before,#doors .pan::after{content:"";position:absolute;width:min(14vw,110px);height:min(14vw,110px);background:var(--orn-c) no-repeat center/contain;top:6px;left:6px;opacity:.95}
+#doors .pan::after{top:auto;left:auto;bottom:6px;right:6px;transform:scale(-1,-1)}
+#doors .pan.top{flex:0 0 26%}
+#doors .pan.bot{flex:1}
+#doors .knob{position:absolute;top:50%;width:26px;height:64px;margin-top:-32px;border-radius:14px;background:linear-gradient(90deg,#7a531a,#fff0bd 40%,#d9ab4a 60%,#6b4612);box-shadow:0 4px 10px rgba(0,0,0,.6)}
+#doors .l .knob{right:22px}#doors .r .knob{left:22px}
+#doors .dcrest{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .6s,transform .8s;text-align:center}
+#doors .dcrest img{width:112px;height:112px;border-radius:50%;border:3px solid #e9c877;box-shadow:0 0 0 6px rgba(26,12,5,.85),0 0 0 8px #8f6420,0 10px 30px rgba(0,0,0,.7)}
+#doors .dcrest b{font-size:clamp(26px,4.2vw,40px);color:#fff6d6;letter-spacing:.12em;text-shadow:-2px -2px 0 #2a1603,2px -2px 0 #2a1603,-2px 2px 0 #2a1603,2px 2px 0 #2a1603,0 3px 0 #b8862f,0 0 18px rgba(255,214,120,.7)}
+#doors .dcrest span{font-family:var(--latin);font-style:italic;color:#f3d587;font-size:clamp(16px,2vw,22px);text-shadow:0 2px 6px #000}
+#doors .dskip{position:absolute;right:16px;bottom:16px;min-height:40px;padding:4px 16px;border-radius:999px;border:1px solid #c99a3e;background:rgba(20,10,4,.7);color:#f3d587;font:inherit;font-size:14px;cursor:pointer}
+#doors.open .door.l{transform:rotateY(-104deg);filter:brightness(.55)}
+#doors.open .door.r{transform:rotateY(104deg);filter:brightness(.55)}
+#doors.open .glow{opacity:1}
+#doors.open .dcrest{opacity:0;transform:translate(-50%,-50%) scale(1.15)}
+#doors.open .dskip{opacity:0}
+#doors.fade{opacity:0;transition:opacity .7s ease .1s;pointer-events:none}
+#doors.fade .glow{opacity:0}
+body.entering .hero>img{transform:scale(1.12);transition:none}
+body.entered .hero>img{transform:scale(1);transition:transform 2.6s cubic-bezier(.2,.6,.2,1)}
+@media(max-width:600px){#doors .door{padding:6vh 6vw;gap:2.5vh}#doors .dcrest img{width:88px;height:88px}}
+@media(prefers-reduced-motion:reduce){#doors .door{transition:none}#doors.open .door{opacity:0}}
 </style>
 </head>
 <body>
+<div id="doors" aria-hidden="true">
+  <div class="glow"></div>
+  <div class="door l"><div class="pan top"></div><div class="pan bot"></div><i class="knob"></i></div>
+  <div class="door r"><div class="pan top"></div><div class="pan bot"></div><i class="knob"></i></div>
+  <div class="dcrest"><img src="img/crest.jpg" alt=""><b>熊貓的釀酒莊園</b><span>Welcome to The Panda Estate</span></div>
+  <button type="button" class="dskip">略過</button>
+</div>
 <header>
   <div class="wrap hbar">
     <a class="brand" href="#top"><img src="img/crest.jpg" alt="熊貓莊園徽章"><span><b>熊貓的釀酒莊園</b><small>THE PANDA ESTATE</small></span></a>
@@ -434,6 +475,18 @@ header{border-bottom:2px solid transparent;border-image:var(--metalbar) 1}
 <dialog id="dlg"><div class="bar"><button id="dPrev" aria-label="上一頁">‹</button><span id="dCap"></span><button id="dNext" aria-label="下一頁">›</button><button id="dClose" aria-label="關閉">✕</button></div><img id="dImg" alt=""></dialog>
 <div class="toast" id="toast"></div>
 
+<script>
+{
+const d=document.getElementById('doors');
+document.body.classList.add('entering');
+let done=false;
+const finish=()=>{if(done)return;done=true;d.classList.add('fade');document.body.classList.remove('entering');document.body.classList.add('entered');setTimeout(()=>d.remove(),900)};
+const open=()=>{if(d.classList.contains('open'))return finish();d.classList.add('open');setTimeout(finish,matchMedia('(prefers-reduced-motion: reduce)').matches?200:1700)};
+d.addEventListener('click',e=>{e.target.closest('.dskip')?finish():open()});
+addEventListener('keydown',function k(e){if(!done&&(e.key==='Escape'||e.key==='Enter'||e.key===' ')){e.preventDefault();open()}if(done)removeEventListener('keydown',k)});
+setTimeout(open,1100);
+}
+</script>
 <script src="data.js"></script>
 <script src="data2.js"></script>
 <script>
