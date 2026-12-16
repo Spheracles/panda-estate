@@ -21,11 +21,18 @@
 | 路徑 | 說明 |
 |---|---|
 | `site/` | 可直接部署的完整網站（index.html、data.js、data2.js、butler.js、three.min.js、img/） |
-| `site/brand/` | Logo 原始檔（SVG、PNG）與產生程式 |
+| `site/brand/` | 正式 Logo 原始檔 |
 | `site/apps-script/` | Google Apps Script `doPost` 參考程式與給 Antigravity 的指令 |
 | `CHANGELOG.md` | 本更新紀錄 |
 
 ---
+
+## 2026-12-16 18:25 ・ 管家對話框可拖曳、可拉伸，換上正式 Logo
+- 管家對話框：電腦版可按住深綠色標題列拖曳到任意位置；四邊與四角都能用滑鼠拉伸調整大小（右下角有握把）。位置與大小會被記住，雙擊標題列可恢復預設。
+- 輸入框改為可多行輸入，Enter 送出、Shift+Enter 換行，打長句也看得清楚、方便修改。
+- 商標改用店主提供的正式 Logo（熊貓舉杯、皇冠、葡萄藤、莊園風景、VINUM · MUSICA · AMICITIA 緞帶），套用在頁首、開場大門、頁尾、瀏覽器分頁圖示與手機桌面圖示。原始檔放在 `brand/panda-estate-logo.png`。
+- 先前由 Claude 繪製的 SVG Logo 已從網站移除（仍保留在 15:40 那份備份中）。
+- 修正手機版開場大門上的店名換行。
 
 ## 2026-12-16 15:40 ・ 專屬 Logo
 - 依網站的深綠、金色、酒紅與巴洛克元素設計專屬 Logo：皇冠、金色徽章環、

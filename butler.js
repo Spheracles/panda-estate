@@ -16,10 +16,19 @@
 #butler .tip.show{opacity:1}
 #bchat{position:fixed;z-index:61;width:min(340px,calc(100vw - 24px));max-height:min(480px,70vh);display:none;flex-direction:column;background:#fffaf0;color:#2a1d12;border-radius:10px;border:2px solid transparent;background:linear-gradient(#fffaf0,#fffaf0) padding-box,linear-gradient(180deg,#fff2c2,#e8c46c 30%,#b8862f 55%,#d9b25a 75%,#8a5d1c) border-box;box-shadow:0 18px 50px rgba(0,0,0,.5);font:15px/1.6 "Noto Serif TC",serif}
 #bchat.open{display:flex}
-#bchat header{all:unset;display:flex;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(180deg,#14321f,#0d2219);color:#f3d587;border-radius:8px 8px 0 0}
+#bchat header{all:unset;display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:grab;touch-action:none;user-select:none;background:linear-gradient(180deg,#14321f,#0d2219);color:#f3d587;border-radius:8px 8px 0 0}
 #bchat header b{font-size:16px}#bchat header small{color:#cdb27a;font-size:12px;display:block}
 #bchat header button{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid #b8862f;background:transparent;color:#f3d587;font-size:16px}
 #bchat .log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+#bchat.moving header{cursor:grabbing}#bchat.moving,#bchat.sizing{user-select:none}
+#bchat header .grip{opacity:.7;font-size:15px;letter-spacing:-2px;margin-right:2px}
+#bchat .rz{position:absolute;z-index:2;touch-action:none}
+#bchat .rz.n,#bchat .rz.s{left:14px;right:14px;height:10px;cursor:ns-resize}#bchat .rz.n{top:-5px}#bchat .rz.s{bottom:-5px}
+#bchat .rz.e,#bchat .rz.w{top:14px;bottom:14px;width:10px;cursor:ew-resize}#bchat .rz.e{right:-5px}#bchat .rz.w{left:-5px}
+#bchat .rz.nw,#bchat .rz.ne,#bchat .rz.sw,#bchat .rz.se{width:18px;height:18px}
+#bchat .rz.nw{top:-5px;left:-5px;cursor:nwse-resize}#bchat .rz.se{bottom:-5px;right:-5px;cursor:nwse-resize}
+#bchat .rz.ne{top:-5px;right:-5px;cursor:nesw-resize}#bchat .rz.sw{bottom:-5px;left:-5px;cursor:nesw-resize}
+#bchat .rz.se::after{content:"";position:absolute;right:8px;bottom:8px;width:10px;height:10px;border-right:2px solid #b8862f;border-bottom:2px solid #b8862f;border-radius:0 0 3px 0;opacity:.8}
 #bchat .m{max-width:88%;padding:8px 12px;border-radius:12px;white-space:pre-line}
 #bchat .m.b{background:#f2e3bf;align-self:flex-start;border-bottom-left-radius:3px}
 #bchat .m.u{background:#14321f;color:#f6ead0;align-self:flex-end;border-bottom-right-radius:3px}
@@ -30,7 +39,7 @@
 #bchat .chips{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px;scrollbar-width:none}
 #bchat .chips button{flex:none;border:1px solid #b99a5b;background:#fff;color:#2a1d12;border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;min-height:34px;cursor:pointer}
 #bchat form{display:flex;gap:6px;padding:10px 12px;border-top:1px solid #e3cf9e}
-#bchat input{flex:1;min-height:42px;border:1px solid #b99a5b;border-radius:6px;padding:6px 10px;font:inherit;font-size:16px;background:#fff;color:#2a1d12}
+#bchat textarea{flex:1;min-height:42px;max-height:40%;resize:none;line-height:1.5;overflow-y:auto;border:1px solid #b99a5b;border-radius:6px;padding:6px 10px;font:inherit;font-size:16px;background:#fff;color:#2a1d12}
 #bchat form button{min-width:56px;border:0;border-radius:6px;background:linear-gradient(180deg,#fff2c2,#e8c46c 30%,#b8862f 55%,#d9b25a 75%,#8a5d1c);color:#1d1206;font:inherit;font-weight:700;cursor:pointer}
 @media(max-width:600px){#butler,#butler canvas{width:130px;height:160px}#butler .tip{bottom:150px}}
 `;
@@ -50,10 +59,11 @@
   chat.id = 'bchat';
   chat.setAttribute('role', 'dialog');
   chat.setAttribute('aria-label', '熊貓管家');
-  chat.innerHTML = `<header><div><b>熊貓管家 寶伯</b><small>Butler Bao · 莊園導覽</small></div><button type="button" aria-label="關閉">✕</button></header>
+  chat.innerHTML = `<header title="按住這裡可拖曳對話框"><span class="grip" aria-hidden="true">⋮⋮</span><div><b>熊貓管家 寶伯</b><small>Butler Bao · 莊園導覽</small></div><button type="button" aria-label="關閉">✕</button></header>
 <div class="log" aria-live="polite"></div>
 <div class="chips"></div>
-<form><input type="text" placeholder="想去哪裡？例：今晚聽什麼、推薦清爽的酒" aria-label="對管家說話" enterkeyhint="send"><button type="submit">送出</button></form>`;
+<form><textarea rows="1" placeholder="想去哪裡？例：今晚聽什麼、推薦清爽的酒（Shift+Enter 換行）" aria-label="對管家說話" enterkeyhint="send"></textarea><button type="submit">送出</button></form>
+<i class="rz n"></i><i class="rz s"></i><i class="rz e"></i><i class="rz w"></i><i class="rz nw"></i><i class="rz ne"></i><i class="rz sw"></i><i class="rz se" title="拖曳調整大小"></i>`;
   document.body.appendChild(chat);
   const log = chat.querySelector('.log');
 
@@ -320,6 +330,8 @@
 
   /* ---------- chat ---------- */
   function placeChat() {
+    if (chatGeo) { const g = clampChat(0, 0, chatGeo.w, chatGeo.h); chat.style.width = g.w + 'px'; chat.style.height = g.h + 'px'; chat.style.maxHeight = 'none' }
+    if (chatPin) { const g = clampChat(chatPin.x, chatPin.y, chat.offsetWidth, chat.offsetHeight); applyChat({ x: g.x, y: g.y }); return }
     const r = wrap.getBoundingClientRect(), cw = chat.offsetWidth || 340, ch = chat.offsetHeight || 420;
     let x = r.left + r.width / 2 > innerWidth / 2 ? r.left - cw - 8 : r.right + 8;
     if (x < 8 || x + cw > innerWidth - 8) x = Math.max(8, Math.min(innerWidth - cw - 8, r.left + r.width / 2 - cw / 2));
@@ -327,14 +339,14 @@
     if (innerWidth < 600) y = Math.max(72, r.top - ch - 6) < 72 ? Math.min(innerHeight - ch - 8, r.bottom + 6) : r.top - ch - 6;
     chat.style.left = x + 'px'; chat.style.top = Math.max(72, y) + 'px';
   }
-  let greeted = false;
+  let greeted = false, chatPin = null, chatGeo = null;
   function toggleChat(force) {
     const open = force ?? !chat.classList.contains('open');
     chat.classList.toggle('open', open);
     if (open) {
       placeChat(); tip.classList.remove('show');
       if (!greeted) { greeted = true; botSay(greeting()); play('bow') }
-      setTimeout(() => chat.querySelector('input').focus({ preventScroll: true }), 50);
+      setTimeout(() => chat.querySelector('textarea').focus({ preventScroll: true }), 50);
     }
   }
   chat.querySelector('header button').addEventListener('click', () => toggleChat(false));
@@ -356,7 +368,70 @@
   const QUICK = ['今晚聽什麼音樂？', '推薦一杯清爽的酒', '我想訂位', '有什麼招牌料理？', '下午茶', '音樂套餐'];
   chat.querySelector('.chips').innerHTML = QUICK.map(q => `<button type="button">${q}</button>`).join('');
   chat.querySelector('.chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(b.textContent) });
-  chat.querySelector('form').addEventListener('submit', e => { e.preventDefault(); const i = chat.querySelector('input'); const v = i.value.trim(); if (!v) return; i.value = ''; ask(v) });
+  chat.querySelector('form').addEventListener('submit', e => { e.preventDefault(); const i = chat.querySelector('textarea'); const v = i.value.trim(); if (!v) return; i.value = ''; grow(); ask(v) });
+  const ta = chat.querySelector('textarea');
+  function grow() { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 2, chat.clientHeight * 0.4) + 'px' }
+  ta.addEventListener('input', grow);
+  ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); chat.querySelector('form').requestSubmit() } });
+
+  /* ---------- chat panel: drag by header, resize by edges ---------- */
+  function clampChat(x, y, w, h) {
+    w = Math.max(280, Math.min(innerWidth - 16, w)); h = Math.max(300, Math.min(innerHeight - 80, h));
+    x = Math.max(8, Math.min(innerWidth - w - 8, x)); y = Math.max(72, Math.min(innerHeight - h - 8, y));
+    return { x, y, w, h };
+  }
+  function applyChat(g) {
+    chat.style.left = g.x + 'px'; chat.style.top = g.y + 'px';
+    if (g.w) { chat.style.width = g.w + 'px'; chat.style.height = g.h + 'px'; chat.style.maxHeight = 'none' }
+  }
+  const saved = store.get('pe-bchat', null);
+  if (saved && saved.w) chatGeo = { w: saved.w * innerWidth, h: saved.h * innerHeight };
+  if (saved && saved.x != null) chatPin = { x: saved.x * innerWidth, y: saved.y * innerHeight };
+  function saveChat() {
+    const r = chat.getBoundingClientRect();
+    store.set('pe-bchat', { x: chatPin ? r.left / innerWidth : null, y: chatPin ? r.top / innerHeight : null, w: chatGeo ? r.width / innerWidth : null, h: chatGeo ? r.height / innerHeight : null });
+  }
+  const hd = chat.querySelector('header'), mv = { on: false };
+  hd.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
+    const r = chat.getBoundingClientRect();
+    Object.assign(mv, { on: true, id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: r.left, oy: r.top });
+    hd.setPointerCapture(e.pointerId); chat.classList.add('moving'); e.preventDefault();
+  });
+  hd.addEventListener('pointermove', e => {
+    if (!mv.on || e.pointerId !== mv.id) return;
+    const r = chat.getBoundingClientRect();
+    const g = clampChat(mv.ox + e.clientX - mv.sx, mv.oy + e.clientY - mv.sy, r.width, r.height);
+    chatPin = { x: g.x, y: g.y }; applyChat({ x: g.x, y: g.y });
+  });
+  const mvEnd = () => { if (!mv.on) return; mv.on = false; chat.classList.remove('moving'); saveChat() };
+  hd.addEventListener('pointerup', mvEnd); hd.addEventListener('pointercancel', mvEnd);
+  hd.addEventListener('dblclick', e => { if (e.target.closest('button')) return; chatPin = null; chatGeo = null; chat.style.width = chat.style.height = chat.style.maxHeight = ''; store.set('pe-bchat', null); placeChat() });
+
+  chat.querySelectorAll('.rz').forEach(h => {
+    const dir = h.className.split(' ')[1], st = { on: false };
+    h.addEventListener('pointerdown', e => {
+      const r = chat.getBoundingClientRect();
+      Object.assign(st, { on: true, id: e.pointerId, sx: e.clientX, sy: e.clientY, r });
+      h.setPointerCapture(e.pointerId); chat.classList.add('sizing'); e.preventDefault();
+    });
+    h.addEventListener('pointermove', e => {
+      if (!st.on || e.pointerId !== st.id) return;
+      const dx = e.clientX - st.sx, dy = e.clientY - st.sy, r = st.r;
+      let x = r.left, y = r.top, w = r.width, hh = r.height;
+      if (dir.includes('e')) w = r.width + dx;
+      if (dir.includes('s')) hh = r.height + dy;
+      if (dir.includes('w')) { w = r.width - dx; }
+      if (dir.includes('n')) { hh = r.height - dy; }
+      w = Math.max(280, Math.min(innerWidth - 16, w)); hh = Math.max(300, Math.min(innerHeight - 80, hh));
+      if (dir.includes('w')) x = r.right - w;
+      if (dir.includes('n')) y = r.bottom - hh;
+      const g = clampChat(x, y, w, hh);
+      chatGeo = { w: g.w, h: g.h }; chatPin = { x: g.x, y: g.y }; applyChat(g); grow();
+    });
+    const done = () => { if (!st.on) return; st.on = false; chat.classList.remove('sizing'); saveChat(); log.scrollTop = log.scrollHeight };
+    h.addEventListener('pointerup', done); h.addEventListener('pointercancel', done);
+  });
 
   function run(act) {
     if (!window.PE) return;
