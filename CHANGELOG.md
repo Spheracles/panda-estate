@@ -28,7 +28,7 @@
 
 ---
 
-## 2026-12-16 20:25 ・ 官網內嵌莊園預約系統
+## 2026-12-16 20:21 ・ 官網內嵌莊園預約系統
 - 「訂位與點餐」區改為直接內嵌店主提供、已測試的新版莊園預約系統（Apps Script），客人不必另開分頁就能訂位與點餐：
   https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec
 - 原本官網自製的訂位表單移除，改由預約系統統一處理；左側保留「我的點餐清單」、所選日期場次與當天樂章，可一鍵複製清單。
