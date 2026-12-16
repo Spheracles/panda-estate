@@ -186,6 +186,8 @@ textarea{min-height:84px;resize:vertical}
 .msg{margin-top:14px;padding:14px 16px;border-radius:4px;border:1px solid var(--gold);background:rgba(212,173,91,.12);display:none}
 .msg.show{display:block}
 .msg b{color:var(--gold2)}
+#order .msg{background:rgba(0,0,0,.35)}
+.err a{color:#f3d587}
 .err{color:#ff9d9d;font-size:14px;min-height:1em}
 
 /* order */
@@ -206,7 +208,8 @@ textarea{min-height:84px;resize:vertical}
 .steps ol{margin:0 0 18px;padding-left:1.3em}.steps li{margin-bottom:10px}.steps b{color:var(--gold2)}
 .sessions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media(max-width:560px){.sessions{grid-template-columns:minmax(0,1fr)}}
-.sess{border:1px solid rgba(212,173,91,.55);border-radius:6px;padding:14px;background:#0a1b13}
+.sess{border:1px solid rgba(212,173,91,.55);border-radius:6px;padding:14px;background:#0a1b13;text-align:left;color:var(--text);cursor:pointer}
+.sess[aria-pressed=true]{background:linear-gradient(180deg,#6a1522,#3d0a12);border-color:#f3d587;box-shadow:0 0 0 1px #f3d587}
 .sess b{display:block;color:var(--gold2);font-size:22px;line-height:1.2}
 .sess span{color:var(--gold);font-size:15px}
 .sess p{margin:6px 0 0;font-size:14px;color:var(--mute)}
@@ -339,7 +342,7 @@ header{border-bottom:2px solid transparent;border-image:var(--metalbar) 1}
 
 <section id="reserve">
   <div class="wrap">
-    <div class="shead"><h2>訂位與場次</h2><div class="orn">Reservations</div><p>莊園每日開放三個場次。選擇日期，即可看到當天的音樂與場次，再前往莊園訂購單完成預約與點單。</p></div>
+    <div class="shead"><h2>訂位與場次</h2><div class="orn">Reservations</div><p>莊園每日開放三個場次。選擇日期與場次，就能看到當天的音樂，再填寫訂位資料，可以只訂位，也可以同時預點酒與餐點。</p></div>
     <div class="rgrid">
       <div class="card">
         <div class="f2">
@@ -347,8 +350,7 @@ header{border-bottom:2px solid transparent;border-image:var(--metalbar) 1}
           <div class="fld"><label>當天樂章</label><div id="rMusic" style="min-height:46px;display:flex;align-items:center;color:var(--gold2);font-weight:600"></div></div>
         </div>
         <div class="sessions" id="sessions"></div>
-        <a class="btn gold book" href="https://script.google.com/macros/s/AKfycbyZ5w8V6ns2Ytmq96_t2FRlh6Q8CVMMHOxc3N7QtRk7NxgUG4miMS4LDydUSuYuCkHSOg/exec" target="_blank" rel="noopener" style="width:100%;margin-top:18px">前往莊園訂購單，預約座位</a>
-        <p style="color:var(--mute);font-size:14px;margin:10px 0 0">訂購單會在新分頁開啟。填寫日期、場次時間與姓名，也可以同時預點酒品與餐點，送出後即完成預約。</p>
+        <a class="btn gold" href="#checkout" style="width:100%;margin-top:18px">下一步：填寫訂位資料</a>
       </div>
       <div class="aside">
         <h3>訂位須知</h3>
@@ -356,8 +358,8 @@ header{border-bottom:2px solid transparent;border-image:var(--metalbar) 1}
           <dt>午茶場</dt><dd>14:30 入座</dd>
           <dt>晚宴場</dt><dd>18:30 入座</dd>
           <dt>酒廊場</dt><dd>22:00 入座</dd>
-          <dt>預約方式</dt><dd>透過莊園線上訂購單，填寫日期、時間與姓名</dd>
-          <dt>特殊需求</dt><dd>桌號、慶生蠟燭、侍酒師推薦搭酒，可寫在訂購單備註</dd>
+          <dt>預約方式</dt><dd>在本頁填寫日期、場次與姓名，送出即完成</dd>
+          <dt>特殊需求</dt><dd>慶生蠟燭、過敏食材、熟度、侍酒師推薦搭酒，可寫在備註</dd>
         </dl>
       </div>
     </div>
@@ -366,21 +368,28 @@ header{border-bottom:2px solid transparent;border-image:var(--metalbar) 1}
 
 <section id="order">
   <div class="wrap">
-    <div class="shead"><h2>線上點餐</h2><div class="orn" style="color:var(--gold2)">Order at the Estate</div><p>在這裡慢慢挑好今晚的酒與餐點，再到莊園訂購單送出。酒品可以調整冰塊、甜酸比例與酒精濃度，餐點可以指定熟度與出餐節奏。</p></div>
+    <div class="shead"><h2>訂位與點餐</h2><div class="orn" style="color:var(--gold2)">Reserve &amp; Order</div><p>確認點餐清單，填好訂位資料，一次送出。清單是空的也可以送出，就是只訂位。</p></div>
     <div class="ogrid">
       <div class="cart"><h3>我的點餐清單</h3><div id="lines"></div><div class="total"><span>合計</span><span id="sum">NT$ 0</span></div>
         <div class="cta" style="margin-top:16px"><button class="btn" id="copyList" type="button" style="color:var(--green2);border-color:var(--green2)">複製清單</button><button class="btn" id="clearList" type="button" style="color:#7a6446;border-color:#cdb27a">清空</button></div>
       </div>
-      <div class="card steps">
-        <h3 style="color:var(--gold2);font-size:22px;margin-bottom:12px">三步完成點餐</h3>
-        <ol>
-          <li><b>挑選酒與餐點</b>：在菜單按「加入」，清單會留在左側，方便核對品項與合計。</li>
-          <li><b>前往莊園訂購單</b>：按下方按鈕，在新分頁開啟訂購單。</li>
-          <li><b>選擇品項並送出</b>：酒品與餐點都可以直接從訂購單的選單選擇，名稱和價格與網站相同。餐點還能指定熟度、出餐節奏與過敏需求。</li>
-        </ol>
-        <a class="btn gold" href="https://script.google.com/macros/s/AKfycbyZ5w8V6ns2Ytmq96_t2FRlh6Q8CVMMHOxc3N7QtRk7NxgUG4miMS4LDydUSuYuCkHSOg/exec" target="_blank" rel="noopener" style="width:100%">前往莊園訂購單點餐</a>
-        <p style="color:#e8cfa8;font-size:14px;margin:12px 0 0">禁止酒駕。未滿 18 歲請勿飲酒。</p>
-      </div>
+      <form class="card" id="checkout" novalidate>
+        <h3 style="font-size:22px;margin-bottom:12px" class="metal">訂位資料</h3>
+        <div class="f2">
+          <div class="fld"><label for="cDate">日期</label><input id="cDate" type="date" required></div>
+          <div class="fld"><label for="cPax">人數</label><select id="cPax"></select></div>
+        </div>
+        <div class="fld"><label>場次</label><div class="slots" id="cSlots" role="group" aria-label="場次"></div></div>
+        <div class="f2">
+          <div class="fld"><label for="cName">姓名</label><input id="cName" autocomplete="name" placeholder="例：林小姐、王先生"></div>
+          <div class="fld"><label for="cPhone">聯絡電話</label><input id="cPhone" type="tel" inputmode="tel" autocomplete="tel"></div>
+        </div>
+        <div class="fld"><label for="cNote">備註（選填）</label><textarea id="cNote" placeholder="例：慶生蠟燭、牛排五分熟、少冰、堅果過敏"></textarea></div>
+        <div class="fld"><label class="chk"><input type="checkbox" id="cAge"> 我已年滿 18 歲，飲酒後不開車。</label></div>
+        <p class="err" id="cErr" role="alert"></p>
+        <button class="btn gold" type="submit" id="cSubmit" style="width:100%">送出訂位與點餐</button>
+        <div class="msg" id="cMsg" aria-live="polite"></div>
+      </form>
     </div>
   </div>
 </section>
@@ -568,15 +577,44 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(
   const i=e.target.closest('[data-inc]');if(i){cart[i.dataset.inc]++;saveCart()}
   const d=e.target.closest('[data-dec]');if(d){const k=d.dataset.dec;if(--cart[k]<=0)delete cart[k];saveCart()}});
 
-/* ---------- sessions ---------- */
+/* ---------- sessions & checkout ---------- */
+const ORDER_URL='https://script.google.com/macros/s/AKfycbyZ5w8V6ns2Ytmq96_t2FRlh6Q8CVMMHOxc3N7QtRk7NxgUG4miMS4LDydUSuYuCkHSOg/exec';
 const SESS=[['14:30','午茶場','Afternoon Tea'],['18:30','晚宴場','Grand Dinner'],['22:00','酒廊場','Late Lounge']];
-const today=new Date();$('#rDate').min=ymd(today);$('#rDate').value=ymd(today);
+const today=new Date();let cTime='';
+for(const id of ['#rDate','#cDate']){$(id).min=ymd(today);$(id).value=ymd(today)}
+$('#cPax').innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1} 位</option>`).join('');$('#cPax').value='2';
 function renderSessions(){
   const v=$('#rDate').value;const dt=v?parseYmd(v):new Date(),k=styleOn(dt),st=STYLES[k],th=DAYTHEME[dt.getDay()];
   $('#rMusic').textContent=`${dt.getMonth()+1}月${dt.getDate()}日 ${WD[dt.getDay()]}｜${st.zh}`;
-  $('#sessions').innerHTML=SESS.map(([t,n,e],i)=>`<div class="sess"><b>${t}</b><span>${n} · ${e}</span><p>${th[i]}</p></div>`).join('');
+  $('#sessions').innerHTML=SESS.map(([t,n,e],i)=>`<button type="button" class="sess" data-t="${t}" aria-pressed="${t===cTime}"><b>${t}</b><span>${n} · ${e}</span><p>${th[i]}</p></button>`).join('');
+  $('#cSlots').innerHTML=SESS.map(([t,n])=>`<button type="button" data-t="${t}" aria-pressed="${t===cTime}">${t} ${n}</button>`).join('');
 }
-$('#rDate').addEventListener('change',renderSessions);
+const setDate=v=>{$('#rDate').value=v;$('#cDate').value=v;renderSessions()};
+$('#rDate').addEventListener('change',e=>setDate(e.target.value));
+$('#cDate').addEventListener('change',e=>setDate(e.target.value));
+document.addEventListener('click',e=>{const b=e.target.closest('#sessions [data-t],#cSlots [data-t]');if(!b)return;cTime=b.dataset.t;renderSessions()});
+$('#checkout').addEventListener('submit',async e=>{
+  e.preventDefault();const err=$('#cErr'),msg=$('#cMsg');err.textContent='';msg.classList.remove('show');
+  const v={date:$('#cDate').value,time:cTime,pax:+$('#cPax').value,name:$('#cName').value.trim(),phone:$('#cPhone').value.trim(),note:$('#cNote').value.trim()};
+  if(!v.date)return err.textContent='請選擇日期';
+  if(!v.time)return err.textContent='請選擇場次';
+  if(!v.name)return err.textContent='請填寫姓名';
+  if(!/^[0-9+\-\s()]{8,}$/.test(v.phone))return err.textContent='請填寫正確的聯絡電話';
+  const ks=Object.keys(cart);
+  if(ks.length&&!$('#cAge').checked)return err.textContent='點酒前請確認已年滿 18 歲';
+  const items=ks.map(k=>({name:byId[k].zh,en:byId[k].en,category:byId[k].food?'餐點':'酒品',price:byId[k].price,qty:cart[k],subtotal:byId[k].price*cart[k]}));
+  const payload={source:'website',type:items.length?'訂位與點餐':'僅訂位',...v,session:(SESS.find(x=>x[0]===v.time)||[])[1]||'',music:STYLES[styleOn(parseYmd(v.date))].zh,items,total:items.reduce((a,x)=>a+x.subtotal,0),submittedAt:new Date().toISOString()};
+  const btn=$('#cSubmit');btn.disabled=true;btn.textContent='送出中…';
+  let ok=false,id='';
+  try{const r=await fetch(ORDER_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+    const j=await r.json().catch(()=>({}));ok=r.ok&&j.ok!==false;id=j.id||'';if(j.ok===false)err.textContent=j.error||'送出失敗，請稍後再試';}
+  catch(x){try{await fetch(ORDER_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});ok=true}catch(y){ok=false}}
+  btn.disabled=false;btn.textContent='送出訂位與點餐';
+  if(!ok){if(!err.textContent)err.innerHTML=`目前無法連線送出。請改用<a href="${ORDER_URL}" target="_blank" rel="noopener">莊園線上訂購單</a>完成預約。`;return}
+  const dt=parseYmd(v.date);
+  msg.innerHTML=`<b>已送出，感謝您的預約</b>${id?'　編號 '+esc(id):''}<br>${dt.getMonth()+1}月${dt.getDate()}日 ${WD[dt.getDay()]} ${esc(v.time)} ${esc(payload.session)}，${v.pax} 位，${esc(v.name)}。<br>當天樂章：${esc(payload.music)}${items.length?`<br>預點 ${items.length} 項，合計 NT$ ${payload.total.toLocaleString()}`:''}`;
+  msg.classList.add('show');cart={};saveCart();$('#cNote').value='';
+});
 $('#copyList').addEventListener('click',async()=>{const ks=Object.keys(cart);if(!ks.length)return toast('清單是空的');
   const txt=ks.map(k=>`${byId[k].zh} ${byId[k].en} ×${cart[k]}`).join('\n')+`\n合計 NT$ ${ks.reduce((a,k)=>a+byId[k].price*cart[k],0)}`;
   try{await navigator.clipboard.writeText(txt);toast('已複製清單')}catch(e){toast('無法自動複製，請手動選取')}});
