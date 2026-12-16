@@ -358,6 +358,8 @@ body.entered .hero>img{transform:scale(1);transition:transform 2.6s cubic-bezier
  .sysalt{margin:10px 16px 0;text-align:center}
 }
 body.sysmax{overflow:hidden}body.sysmax #butler,body.sysmax #bchat{display:none!important}
+.syssync{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:12px 16px;border:1px solid var(--gold);border-radius:10px;background:rgba(20,50,31,.85);color:var(--gold2);font-size:15px}.syssync[hidden]{display:none}.syssync .btn{min-height:38px;padding:0 18px}
+@media(max-width:860px){.syssync{display:none!important}}
 .sysload{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#0d2219;color:var(--gold2);transition:opacity .5s}
 .sysload i{width:34px;height:34px;border-radius:50%;border:3px solid rgba(212,173,91,.3);border-top-color:var(--gold);animation:spin 1s linear infinite}
 .sysload.done{opacity:0;pointer-events:none}@keyframes spin{to{transform:rotate(360deg)}}
@@ -483,7 +485,7 @@ body.sysmax{overflow:hidden}body.sysmax #butler,body.sysmax #bchat{display:none!
       <div class="systbtn"><button class="btn" type="button" id="cartToggle" aria-expanded="false" aria-controls="cartDrawer">我在官網挑的清單 <b id="cartCount2">0</b></button><button class="btn gold" type="button" id="sysMax">⛶ 全螢幕操作</button></div>
     </div>
     <div class="cart drawer" id="cartDrawer" hidden><h3>我在官網挑的清單</h3><div id="lines"></div><div class="total"><span>合計</span><span id="sum">NT$ 0</span></div>
-      <p class="carthint">在下方預約系統點餐時可對照這份清單；需要的話按「複製清單」貼到備註。</p>
+      <p class="carthint" id="syncNote">開啟下方預約系統時，清單中的餐點會自動帶入系統的購物車。酒品依莊園規定於現場向侍酒師點選。</p>
       <div class="cta" style="margin-top:14px"><button class="btn" id="copyList" type="button" style="color:var(--green2);border-color:var(--green2)">複製清單</button><button class="btn" id="clearList" type="button" style="color:#7a6446;border-color:#cdb27a">清空</button></div>
     </div>
   </div>
@@ -493,6 +495,7 @@ body.sysmax{overflow:hidden}body.sysmax #butler,body.sysmax #bchat{display:none!
       <div><b>莊園預約系統</b><p>訂位、點餐一次完成。點下方按鈕會以全螢幕開啟，操作起來就像 App 一樣，完成後按左上「返回官網」即可回來。</p></div>
       <button class="btn gold" type="button" data-open-sys>開始訂位點餐</button>
     </div>
+    <div class="syssync" id="sysSync" hidden><span id="sysSyncTxt"></span><button class="btn gold" type="button" id="sysSyncBtn">帶入預約系統</button></div>
     <div class="sysbox" id="sysBox">
       <div class="sysbar"><button type="button" id="sysMin"><span class="dk">✕ 結束全螢幕</span><span class="mb">‹ 返回官網</span></button><b>熊貓的釀酒莊園｜訂位與點餐</b></div>
       <iframe id="sysFrame" title="熊貓的釀酒莊園 訂位與點餐系統" data-src="https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec" allow="clipboard-write; web-share" referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -687,7 +690,7 @@ document.querySelector('.vols').addEventListener('click',e=>{const b=e.target.cl
 
 /* ---------- cart ---------- */
 let cart=store.get('pe-cart',{});for(const k in cart)if(!byId[k])delete cart[k];
-const saveCart=()=>{store.set('pe-cart',cart);renderCart()};
+const saveCart=()=>{store.set('pe-cart',cart);renderCart();window.peCartChanged&&peCartChanged()};
 function renderCart(){
   const ks=Object.keys(cart);let sum=0,cnt=0;
   $('#lines').innerHTML=ks.length?ks.map(k=>{const x=byId[k],q=cart[k];sum+=x.price*q;cnt+=q;return `<div class="line"><div><b>${x.zh}</b><small>${x.en} · NT$ ${x.price}</small></div><div class="qty"><button data-dec="${k}" aria-label="減少">−</button><span>${q}</span><button data-inc="${k}" aria-label="增加">+</button></div><strong>NT$ ${x.price*q}</strong></div>`}).join(''):'<p style="color:#7a6446">清單還是空的。到<a href="#menu" style="color:var(--wine)">菜單</a>挑選今晚的酒與餐點吧。</p>';
@@ -712,13 +715,21 @@ const setDate=v=>{$('#rDate').value=v;renderSessions()};
 $('#rDate').addEventListener('change',e=>setDate(e.target.value));
 document.addEventListener('click',e=>{const b=e.target.closest('#sessions [data-t]');if(!b)return;cTime=b.dataset.t;renderSessions()});
 /* embedded reservation & ordering system */
-(()=>{const f=$('#sysFrame'),ld=$('#sysLoad'),box=$('#sysBox');let on=false;
-  const go=()=>{if(on)return;on=true;f.src=f.dataset.src};
+(()=>{const f=$('#sysFrame'),ld=$('#sysLoad'),box=$('#sysBox');let on=false,sent='';
+  /* 官網清單 → 預約系統：餐點以 ?pe=[[品名,份數],…] 帶入，系統端讀取後放進購物車（酒品依規定現場點） */
+  const foods=()=>Object.keys(cart).filter(k=>byId[k]&&byId[k].food).map(k=>[byId[k].zh,cart[k]]);
+  const sig=()=>JSON.stringify(foods());
+  const srcFor=()=>{const it=foods(),q=new URLSearchParams();if(it.length)q.set('pe',JSON.stringify(it));const d=$('#rDate').value;if(d)q.set('pd',d);const t=q.toString();return f.dataset.src+(t?'?'+t:'')};
+  const load=()=>{sent=sig();ld.classList.remove('done');f.src=srcFor();$('#sysSync').hidden=true};
+  const go=()=>{if(on)return;on=true;load()};
+  window.peCartChanged=()=>{if(!on)return;const it=foods(),n=it.reduce((a,x)=>a+x[1],0);const st=sig()!==sent&&it.length>0;
+    $('#sysSync').hidden=!st;if(st)$('#sysSyncTxt').textContent=`官網清單已更新（${n} 份餐點），按右邊按鈕帶入預約系統。`};
+  $('#sysSyncBtn').addEventListener('click',()=>{load();toast('已把官網清單帶入預約系統')});
   f.addEventListener('load',()=>{if(f.src)ld.classList.add('done')});
   if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){go();o.disconnect()}},{rootMargin:'1200px 0px'});o.observe($('#checkout'))}else go();
   addEventListener('hashchange',()=>{if(location.hash==='#order'||location.hash==='#checkout')go()});
   const isMax=()=>box.classList.contains('max');
-  const setMax=(v,fromPop)=>{go();if(v===isMax())return;box.classList.toggle('max',v);document.body.classList.toggle('sysmax',v);
+  const setMax=(v,fromPop)=>{if(v&&on&&sig()!==sent&&foods().length)load();go();if(v===isMax())return;box.classList.toggle('max',v);document.body.classList.toggle('sysmax',v);
     if(v){if(!fromPop)history.pushState({peSys:1},'');setTimeout(()=>$('#sysMin').focus({preventScroll:true}),30)}
     else{if(!fromPop&&history.state&&history.state.peSys)history.back();const t=matchMedia('(max-width:860px)').matches?$('.syslaunch .btn'):$('#sysMax');t&&t.focus({preventScroll:true})}};
   addEventListener('popstate',()=>{if(isMax())setMax(false,true)});

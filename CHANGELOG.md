@@ -9,6 +9,12 @@
 - 莊園預約系統（Google Apps Script，官網內嵌）：https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec
 - 舊版莊園訂購單：https://script.google.com/macros/s/AKfycbyZ5w8V6ns2Ytmq96_t2FRlh6Q8CVMMHOxc3N7QtRk7NxgUG4miMS4LDydUSuYuCkHSOg/exec
 
+## 2026-12-17 07:20 ・ 官網清單自動帶入預約系統
+- 問題：客人在官網或管家加入的點餐清單，開啟預約系統後是空的（兩邊原本沒有串接；系統購物車切去 LINE 登入或頁面重新載入時也會消失）。
+- 官網：開啟系統時以網址參數 `pe`（餐點與份數）、`pd`（日期）帶入；清單之後有變動時，桌機會出現「帶入預約系統」提示列，手機按「開始訂位點餐」時自動帶入最新清單。酒品依規定現場點，不帶入。
+- Apps Script：新增 `apps-script/site-cart-import.html`（讀取參數放入購物車、購物車保存 6 小時），安裝說明見 `apps-script/官網清單帶入系統-給Antigravity.md`。
+- 驗證：本機模擬系統頁，帶入、重新整理還原、清空後不殘留皆正常；官網桌機與 390px 手機的網址參數正確。
+
 ## 標準更新流程
 
 1. 在工作資料夾修改 `index.html`、`data.js`、`data2.js`、`butler.js` 或 `img/`。
