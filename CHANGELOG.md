@@ -28,6 +28,10 @@
 
 ---
 
+## 2026-12-16 22:59 ・ 免加好友訂購＋店家 LINE 通知＋雲端 PDF（Apps Script 模組）
+- 新增 `apps-script/OwnerNotify.gs`：每筆訂單成立後，不論客人是否連結 LINE，都在雲端硬碟「熊貓的釀酒莊園｜訂單PDF／年-月」產生訂單 PDF，並以 LINE 官方帳號（Messaging API）推播訂單摘要與 PDF 連結給店家；失敗不影響訂單成立。內含 `testOwnerNotify()` 測試函式。
+- 新增 `apps-script/免加好友訂購與店家通知-安裝說明.md`：取得 Channel access token 與 User ID 的步驟、給 Antigravity 的整合指令、指令碼屬性設定與驗收方式。
+
 ## 2026-12-16 22:12 ・ 預約系統手機版修正指令
 - 找出預約系統在手機上右側被切掉的原因：上方冊別切換按鈕不換行（約 518px），把整頁撐寬到 454px。
 - 新增 `apps-script/手機版修正-給Antigravity.md`：一段只在手機寬度生效的 CSS，已在 390px 手機模擬下驗證修正後不再有任何元素超出畫面；需由店主貼進 Apps Script 的 Index.html 並以新版本重新部署。
