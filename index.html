@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>熊貓的釀酒莊園｜音樂餐酒館</title>
 <meta name="claude:search" content="熊貓的釀酒莊園 The Panda Estate 的線上音樂餐酒館網站，可查看每日場次與音樂、瀏覽世界美酒典藏酒單與歐陸佳餚盛宴餐點菜單、挑選酒與餐點後前往線上訂購單訂位與點餐。每天播放不同風格的音樂，包括爵士、巴洛克與洛可可古典、輕音樂。深綠、金色與酒紅的維多利亞巴洛克風格，像一本精裝酒單。">
-<link rel="icon" href="img/crest.jpg">
+<link rel="icon" type="image/svg+xml" href="img/logo/logo-icon.svg">
+<link rel="apple-touch-icon" href="img/logo/logo-icon.png">
 <meta property="og:title" content="熊貓的釀酒莊園｜音樂餐酒館">
 <meta property="og:image" content="img/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,7 +41,7 @@ section{padding:72px 0}
 header{position:sticky;top:0;z-index:30;background:rgba(10,27,19,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(212,173,91,.35)}
 .hbar{display:flex;align-items:center;gap:14px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold2);flex:none}
-.brand img{width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);object-fit:cover}
+.brand img{width:46px;height:46px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
 .brand b{font-size:18px;display:block;line-height:1.1}
 .brand small{font-family:var(--latin);font-size:12px;color:var(--gold);letter-spacing:.12em}
 nav.main{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
@@ -308,7 +309,7 @@ header{border-bottom:2px solid transparent;border-image:var(--metalbar) 1}
 #doors .knob{position:absolute;top:50%;width:26px;height:64px;margin-top:-32px;border-radius:14px;background:linear-gradient(90deg,#7a531a,#fff0bd 40%,#d9ab4a 60%,#6b4612);box-shadow:0 4px 10px rgba(0,0,0,.6)}
 #doors .l .knob{right:22px}#doors .r .knob{left:22px}
 #doors .dcrest{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .6s,transform .8s;text-align:center}
-#doors .dcrest img{width:112px;height:112px;border-radius:50%;border:3px solid #e9c877;box-shadow:0 0 0 6px rgba(26,12,5,.85),0 0 0 8px #8f6420,0 10px 30px rgba(0,0,0,.7)}
+#doors .dcrest img{width:clamp(170px,24vh,250px);height:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.75)) drop-shadow(0 0 18px rgba(255,214,120,.25))}
 #doors .dcrest b{font-size:clamp(26px,4.2vw,40px);color:#fff6d6;letter-spacing:.12em;text-shadow:-2px -2px 0 #2a1603,2px -2px 0 #2a1603,-2px 2px 0 #2a1603,2px 2px 0 #2a1603,0 3px 0 #b8862f,0 0 18px rgba(255,214,120,.7)}
 #doors .dcrest span{font-family:var(--latin);font-style:italic;color:#f3d587;font-size:clamp(16px,2vw,22px);text-shadow:0 2px 6px #000}
 #doors .dskip{position:absolute;right:16px;bottom:16px;min-height:40px;padding:4px 16px;border-radius:999px;border:1px solid #c99a3e;background:rgba(20,10,4,.7);color:#f3d587;font:inherit;font-size:14px;cursor:pointer}
@@ -321,7 +322,7 @@ header{border-bottom:2px solid transparent;border-image:var(--metalbar) 1}
 #doors.fade .glow{opacity:0}
 body.entering .hero>img{transform:scale(1.12);transition:none}
 body.entered .hero>img{transform:scale(1);transition:transform 2.6s cubic-bezier(.2,.6,.2,1)}
-@media(max-width:600px){#doors .door{padding:6vh 6vw;gap:2.5vh}#doors .dcrest img{width:88px;height:88px}}
+@media(max-width:600px){#doors .door{padding:6vh 6vw;gap:2.5vh}#doors .dcrest img{width:150px}}
 @media(prefers-reduced-motion:reduce){#doors .door{transition:none}#doors.open .door{opacity:0}}
 </style>
 </head>
@@ -330,12 +331,12 @@ body.entered .hero>img{transform:scale(1);transition:transform 2.6s cubic-bezier
   <div class="glow"></div>
   <div class="door l"><div class="pan top"></div><div class="pan bot"></div><i class="knob"></i></div>
   <div class="door r"><div class="pan top"></div><div class="pan bot"></div><i class="knob"></i></div>
-  <div class="dcrest"><img src="img/crest.jpg" alt=""><b>熊貓的釀酒莊園</b><span>Welcome to The Panda Estate</span></div>
+  <div class="dcrest"><img src="img/logo/logo-emblem.svg" alt=""><b>熊貓的釀酒莊園</b><span>Welcome to The Panda Estate</span></div>
   <button type="button" class="dskip">略過</button>
 </div>
 <header>
   <div class="wrap hbar">
-    <a class="brand" href="#top"><img src="img/crest.jpg" alt="熊貓莊園徽章"><span><b>熊貓的釀酒莊園</b><small>THE PANDA ESTATE</small></span></a>
+    <a class="brand" href="#top"><img src="img/logo/logo-icon.svg" alt="熊貓莊園徽章"><span><b>熊貓的釀酒莊園</b><small>THE PANDA ESTATE</small></span></a>
     <nav class="main" aria-label="主選單">
       <a href="#music">今夜樂章</a><a href="#menu">菜單</a><a href="#reserve">線上訂位</a><a href="#order">線上點餐</a><a href="#book">菜單畫冊</a>
     </nav>
@@ -464,7 +465,7 @@ body.entered .hero>img{transform:scale(1);transition:transform 2.6s cubic-bezier
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div><h4>熊貓的釀酒莊園</h4><div class="en" style="font-size:17px">The Panda Estate</div><p>讓每一杯酒，成為今晚的目的地。</p></div>
+      <div><img src="img/logo/logo-full.svg" alt="熊貓的釀酒莊園 The Panda Estate" style="width:190px;height:auto;display:block;margin-bottom:6px"><p>讓每一杯酒，成為今晚的目的地。</p></div>
       <div><h4>每日場次</h4><p>午茶 14:30 ｜ 晚宴 18:30 ｜ 酒廊 22:00<br>每天換上不同的音樂</p></div>
       <div><h4>快速連結</h4><p><a href="#reserve">線上訂位</a> · <a href="#order">線上點餐</a> · <a href="#book">菜單畫冊</a> · <a href="https://script.google.com/macros/s/AKfycbyZ5w8V6ns2Ytmq96_t2FRlh6Q8CVMMHOxc3N7QtRk7NxgUG4miMS4LDydUSuYuCkHSOg/exec" target="_blank" rel="noopener">莊園訂購單</a></p></div>
     </div>
