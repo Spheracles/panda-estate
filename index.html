@@ -225,9 +225,15 @@ textarea{min-height:84px;resize:vertical}
 .rail span{display:block;font-size:13px;padding:6px;color:var(--mute)}
 .railnav{display:flex;gap:10px;justify-content:flex-end;margin-bottom:10px}
 .railnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-size:20px}
-dialog{border:1px solid var(--gold);background:#0a1b13;color:var(--text);padding:0;max-width:min(94vw,760px);border-radius:6px}
+dialog{border:1px solid var(--gold);background:#0a1b13;color:var(--text);padding:0;max-width:none;width:min(96vw,1100px);border-radius:6px}
 dialog::backdrop{background:rgba(0,0,0,.8)}
-dialog img{max-height:84vh;width:auto;margin:auto}
+.zv{position:relative;height:min(84vh,1400px);overflow:hidden;touch-action:none;cursor:grab;background:#06110c;user-select:none}
+.zv.grab{cursor:grabbing}.zv img{position:absolute;left:0;top:0;max-width:none;max-height:none;margin:0;image-rendering:auto;-webkit-user-drag:none}
+.zhint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);margin:0;padding:4px 12px;border-radius:14px;background:rgba(0,0,0,.6);color:var(--gold2);font-size:13px;pointer-events:none;transition:opacity .6s;white-space:nowrap}
+.zv.used .zhint{opacity:0}
+dialog .zbtns{display:flex;gap:6px;margin-left:auto}dialog #zFit{min-width:64px;font-size:13px}
+dialog .bar #dCap{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:600px){dialog{width:100vw;max-height:100dvh;height:100dvh;border-radius:0}.zv{height:calc(100dvh - 58px)}dialog .bar{padding:6px 8px;gap:5px}dialog .bar button{min-width:38px}dialog #zFit{min-width:52px}}
 dialog .bar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;gap:8px}
 dialog .bar button{min-height:40px;min-width:44px;border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:4px}
 
@@ -345,6 +351,14 @@ body.sysmax{overflow:hidden}body.sysmax #butler,body.sysmax #bchat{display:none!
 .sysalt{margin:8px 4px 0;font-size:13px;color:var(--mute);text-align:right}.sysalt a{color:var(--gold2)}
 .carthint{font-size:14px;color:#6b5536;margin:10px 0 0}.carthint b{color:#7a1e2c}
 @media(max-width:860px){.sysfull{width:100%}.sysbox{border-radius:0;border-left:0;border-right:0}.sysbox iframe{height:max(560px,calc(100dvh - 120px))}}
+
+/* 襯線內文統一描邊：深色底用深色描邊、紙色底用淡金描邊 */
+:root{--tol:0 0 1px rgba(0,0,0,.95),1px 1px 0 rgba(0,0,0,.8),-1px -1px 0 rgba(0,0,0,.8),1px -1px 0 rgba(0,0,0,.8),-1px 1px 0 rgba(0,0,0,.8),0 2px 4px rgba(0,0,0,.45)}
+#menu,.cart,#bchat,.item,dialog .zv,#butler .tip{--tol:0 0 1px rgba(255,248,226,.95),1px 1px 0 rgba(255,250,236,.9),-1px -1px 0 rgba(255,250,236,.9),1px -1px 0 rgba(255,250,236,.9),-1px 1px 0 rgba(255,250,236,.9),0 0 3px rgba(212,173,91,.45)}
+:where(p,li,dd,dt,small,label,figcaption,blockquote,td,th,span,b,strong,em,i,a,h3,h4,h5,button,.en,.line,.total){text-shadow:var(--tol)}
+#menu :where(p,li,dd,dt,small,span,em,.en,.line),.cart :where(p,small,span,div,.en),.item :where(p,small,span,em,.en){-webkit-text-stroke:.15px currentColor}
+.metal,.hero h1,h2,.tonight h3,.sec .banner h3,.fsec h3,.brand b,.ptitle,:is(.metal,.hero h1,h2,.tonight h3,.sec .banner h3,.fsec h3,.brand b,.ptitle) *{text-shadow:none}
+.btn.gold,.btn.gold *,.cartbtn span,#cartCount2,.ftags span,.zhint,input,textarea,select,#menu button,#menu button *,.tag,.chips button{text-shadow:none}
 </style>
 </head>
 <body>
@@ -488,7 +502,7 @@ body.sysmax{overflow:hidden}body.sysmax #butler,body.sysmax #bchat{display:none!
   </div>
 </footer>
 
-<dialog id="dlg"><div class="bar"><button id="dPrev" aria-label="上一頁">‹</button><span id="dCap"></span><button id="dNext" aria-label="下一頁">›</button><button id="dClose" aria-label="關閉">✕</button></div><img id="dImg" alt=""></dialog>
+<dialog id="dlg"><div class="bar"><button id="dPrev" aria-label="上一頁">‹</button><span id="dCap"></span><span class="zbtns"><button id="zOut" aria-label="縮小">−</button><button id="zFit" aria-label="符合畫面" title="符合畫面">100%</button><button id="zIn" aria-label="放大">＋</button></span><button id="dNext" aria-label="下一頁">›</button><button id="dClose" aria-label="關閉">✕</button></div><div class="zv" id="zv"><img id="dImg" alt="" draggable="false"><p class="zhint">滾輪或雙指縮放・拖曳移動・雙擊放大</p></div></dialog>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -704,11 +718,37 @@ $('#rail').innerHTML=PAGES.map((p,i)=>`<button data-p="${i}"><img loading="lazy"
 const rail=$('#rail');
 $('#prev').addEventListener('click',()=>rail.scrollBy({left:-rail.clientWidth*.8,behavior:'smooth'}));
 $('#next').addEventListener('click',()=>rail.scrollBy({left:rail.clientWidth*.8,behavior:'smooth'}));
-let cur=0;const dlg=$('#dlg');
-const show=n=>{const L=PAGES.length;cur=((n%L)+L)%L;$('#dImg').src=PAGES[cur].src;$('#dImg').alt=PAGES[cur].cap;$('#dCap').textContent=PAGES[cur].cap};
-rail.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;show(+b.dataset.p);try{dlg.showModal()}catch(err){dlg.setAttribute('open','')}});
+let cur=0;const dlg=$('#dlg'),zv=$('#zv'),zi=$('#dImg');
+/* zoom viewer: image is resized (not CSS-scaled) so it stays sharp; HD page swapped in after load */
+const Z={s:1,fit:1,x:0,y:0,nw:1055,nh:1491};
+const hd=src=>src.replace(/\/(pages|v2)\/(p\d+)\.jpg$/,'/$1/hd/$2.webp');
+function zApply(){zi.style.width=Z.nw*Z.s+'px';zi.style.height=Z.nh*Z.s+'px';zi.style.left=Z.x+'px';zi.style.top=Z.y+'px';$('#zFit').textContent=Math.round(Z.s/Z.fit*100)+'%'}
+function zClamp(){const W=zv.clientWidth,H=zv.clientHeight,w=Z.nw*Z.s,h=Z.nh*Z.s;
+  Z.x=w<=W?(W-w)/2:Math.min(0,Math.max(W-w,Z.x));Z.y=h<=H?(H-h)/2:Math.min(0,Math.max(H-h,Z.y))}
+function zFit(){Z.fit=Math.min(zv.clientWidth/Z.nw,zv.clientHeight/Z.nh);Z.s=Z.fit;zClamp();zApply()}
+function zTo(ns,cx,cy){ns=Math.max(Z.fit,Math.min(Math.max(Z.fit*2,2.4),ns));if(cx==null){cx=zv.clientWidth/2;cy=zv.clientHeight/2}
+  Z.x=cx-(cx-Z.x)*ns/Z.s;Z.y=cy-(cy-Z.y)*ns/Z.s;Z.s=ns;zClamp();zApply()}
+const show=n=>{const L=PAGES.length;cur=((n%L)+L)%L;const P=PAGES[cur];zi.src=P.src;zi.alt=P.cap;$('#dCap').textContent=P.cap;
+  requestAnimationFrame(zFit);const h=new Image();const want=cur;h.onload=()=>{if(cur!==want)return;const keep=Z.s/Z.fit;zi.src=h.src;Z.nw=h.naturalWidth;Z.nh=h.naturalHeight;
+    const cx=zv.clientWidth/2,cy=zv.clientHeight/2,rx=(cx-Z.x)/(zi.offsetWidth||1),ry=(cy-Z.y)/(zi.offsetHeight||1);
+    Z.fit=Math.min(zv.clientWidth/Z.nw,zv.clientHeight/Z.nh);Z.s=Z.fit*keep;Z.x=cx-rx*Z.nw*Z.s;Z.y=cy-ry*Z.nh*Z.s;zClamp();zApply()};h.src=hd(P.src)};
+zi.addEventListener('load',()=>{if(!zi.src.includes('/hd/')){Z.nw=1055;Z.nh=1491;zFit()}});
+zv.addEventListener('wheel',e=>{e.preventDefault();const r=zv.getBoundingClientRect();zv.classList.add('used');
+  zTo(Z.s*Math.exp(-e.deltaY*(e.deltaMode===1?0.05:0.0018)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+const pts=new Map();let pinch=null,lastTap=0;
+zv.addEventListener('pointerdown',e=>{zv.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});zv.classList.add('grab','used');
+  if(pts.size===2){const[a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:Z.s}}
+  const now=Date.now();if(pts.size===1&&now-lastTap<300){const r=zv.getBoundingClientRect();zTo(Z.s>Z.fit*1.05?Z.fit:Z.fit*2.5,e.clientX-r.left,e.clientY-r.top);lastTap=0}else lastTap=now});
+zv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+  if(pts.size===2&&pinch){const[a,b]=[...pts.values()],r=zv.getBoundingClientRect();zTo(pinch.s*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top)}
+  else if(pts.size===1){Z.x+=dx;Z.y+=dy;zClamp();zApply()}});
+const pUp=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size)zv.classList.remove('grab')};
+zv.addEventListener('pointerup',pUp);zv.addEventListener('pointercancel',pUp);
+$('#zIn').addEventListener('click',()=>{zv.classList.add('used');zTo(Z.s*1.4)});$('#zOut').addEventListener('click',()=>zTo(Z.s/1.4));$('#zFit').addEventListener('click',zFit);
+addEventListener('resize',()=>{if(dlg.open)zFit()});
+rail.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;show(+b.dataset.p);try{dlg.showModal()}catch(err){dlg.setAttribute('open','')}requestAnimationFrame(zFit)});
 $('#dPrev').addEventListener('click',()=>show(cur-1));$('#dNext').addEventListener('click',()=>show(cur+1));$('#dClose').addEventListener('click',()=>dlg.close());
-dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);if(e.key==='+'||e.key==='=')zTo(Z.s*1.4);if(e.key==='-')zTo(Z.s/1.4);if(e.key==='0')zFit()});
 rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')$('#prev').click();if(e.key==='ArrowRight')$('#next').click()});
 
 renderTonight();renderWeek();renderMenu();renderCart();renderSessions();
