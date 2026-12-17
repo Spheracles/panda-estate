@@ -9,6 +9,11 @@
 - 莊園預約系統（Google Apps Script，官網內嵌）：https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec
 - 舊版莊園訂購單：https://script.google.com/macros/s/AKfycbyZ5w8V6ns2Ytmq96_t2FRlh6Q8CVMMHOxc3N7QtRk7NxgUG4miMS4LDydUSuYuCkHSOg/exec
 
+## 2026-12-17 08:20 ・ 清單帶入程式 v2（修正 renderCart is not defined）
+- 問題：`site-cart-import.html` 第一版若貼在系統主程式之前，會出現 `Uncaught ReferenceError: renderCart is not defined`。
+- 修正：改成等主程式載入完成才接手，貼在主程式前或後都能運作；找不到主程式時只在主控台留下提醒，不影響系統。
+- 驗證：本機模擬系統頁，分別測試貼在主程式前與後：帶入、重新整理還原、清空皆正常，無錯誤。
+
 ## 2026-12-17 07:20 ・ 官網清單自動帶入預約系統
 - 問題：客人在官網或管家加入的點餐清單，開啟預約系統後是空的（兩邊原本沒有串接；系統購物車切去 LINE 登入或頁面重新載入時也會消失）。
 - 官網：開啟系統時以網址參數 `pe`（餐點與份數）、`pd`（日期）帶入；清單之後有變動時，桌機會出現「帶入預約系統」提示列，手機按「開始訂位點餐」時自動帶入最新清單。酒品依規定現場點，不帶入。

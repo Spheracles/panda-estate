@@ -1,5 +1,5 @@
 <script>
-/* ===== 熊貓莊園：官網清單帶入 ＋ 購物車保存（貼在 </body> 正上方，主程式 <script> 之後） =====
+/* ===== 熊貓莊園：官網清單帶入 ＋ 購物車保存（v2：貼在 </body> 正上方；放在主程式前後都能運作） =====
    1. 官網開啟系統時網址帶 ?pe=[["品名",份數],…]&pd=YYYY-MM-DD，這裡讀取後把餐點放進購物車、帶入日期。
    2. 購物車另存在瀏覽器（6 小時），客人切去 LINE 登入、切換 App 或頁面被重新載入時，清單不會消失。
    送單成功後原程式會清空購物車，存檔也會跟著清空。 */
@@ -13,8 +13,6 @@
     if(o&&Date.now()-o.t<TTL&&Array.isArray(o.c)&&!cart.length){cart=o.c.filter(valid).map(function(x){
       return {category:x.category,itemName:x.itemName,specialRequest:String(x.specialRequest||''),quantity:Math.max(1,Math.min(999,parseInt(x.quantity,10)||1)),unitPrice:ITEM_PRICE_INDEX[x.category][x.itemName]};});}
   }catch(e){}}
-  var baseRender=renderCart;
-  renderCart=function(){var r=baseRender.apply(this,arguments);save();return r;};
 
   function importSite(){
     if(!(window.google&&google.script&&google.script.url))return;
@@ -39,6 +37,16 @@
       else if(skip)showToast('官網清單中的品項需於現場點選');
     });
   }
-  window.addEventListener('DOMContentLoaded',function(){if(pendingOrder||sending)return;restore();ready=true;renderCart();importSite();});
+  /* 等主程式載入完成才接手（不論這段貼在主程式前面或後面都可以），找不到主程式就安靜略過 */
+  function hasApp(){try{return typeof renderCart==='function'&&Array.isArray(cart)&&typeof canOrder==='function'&&typeof ITEM_PRICE_INDEX==='object';}catch(e){return false;}}
+  function start(){
+    var baseRender=renderCart;
+    renderCart=function(){var r=baseRender.apply(this,arguments);save();return r;};
+    if(pendingOrder||sending)return;
+    restore();ready=true;renderCart();importSite();
+  }
+  function boot(n){if(hasApp())return start();if(n>0)return setTimeout(function(){boot(n-1);},100);console.warn('熊貓清單帶入：找不到主程式的 renderCart，已略過');}
+  if(document.readyState==='loading')window.addEventListener('DOMContentLoaded',function(){setTimeout(function(){boot(50);},0);});
+  else setTimeout(function(){boot(50);},0);
 })();
 </script>
