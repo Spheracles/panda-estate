@@ -9,6 +9,9 @@
 - 莊園預約系統（Google Apps Script，官網內嵌）：https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec
 - 舊版莊園訂購單：https://script.google.com/macros/s/AKfycbyZ5w8V6ns2Ytmq96_t2FRlh6Q8CVMMHOxc3N7QtRk7NxgUG4miMS4LDydUSuYuCkHSOg/exec
 
+## 2026-12-17 08:45 ・ 完整建置與操作紀錄
+- 新增 `docs/熊貓的釀酒莊園-完整建置與操作紀錄.md`：依時間順序整理從網站初版到清單帶入的所有階段（網站與菜單、GitHub、管家與大門、Logo、預約系統內嵌、菜單畫冊、手機版、字體、免加好友與三方通知、送出結果未明、清單帶入 v1／v2 與線上實測），並列出每一步店主要做的操作、Apps Script 固定步驟與檔案說明。
+
 ## 2026-12-17 08:35 ・ 清單帶入修正：完整紀錄與整站備份
 - 新增 `docs/2026-12-17-點餐清單消失修正紀錄.md`：記錄從客人回報、找出原因、官網與系統兩端的改動、第一版 `renderCart is not defined` 錯誤、v2 修正，到線上實測結果的完整過程。
 - 新增 `apps-script/site-cart-import-複製用.txt`（與 `site-cart-import.html` v2 內容相同）。
