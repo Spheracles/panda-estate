@@ -1,0 +1,52 @@
+<script>
+/* ===== 熊貓莊園：官網清單帶入 ＋ 購物車保存（v2：貼在 </body> 正上方；放在主程式前後都能運作） =====
+   1. 官網開啟系統時網址帶 ?pe=[["品名",份數],…]&pd=YYYY-MM-DD，這裡讀取後把餐點放進購物車、帶入日期。
+   2. 購物車另存在瀏覽器（6 小時），客人切去 LINE 登入、切換 App 或頁面被重新載入時，清單不會消失。
+   送單成功後原程式會清空購物車，存檔也會跟著清空。 */
+(function(){
+  var KEY='pe_app_cart_v1', TTL=6*3600*1000, SPEC='主廚建議火候｜依序慢享（前菜→主餐→甜點）';
+  function st(){try{return window.localStorage}catch(e){return null}}
+  var ready=false;
+  function save(){var s=st();if(!s||!ready)return;try{if(cart.length)s.setItem(KEY,JSON.stringify({t:Date.now(),c:cart}));else s.removeItem(KEY);}catch(e){}}
+  function valid(x){return x&&canOrder(x.category,x.itemName)&&ITEM_PRICE_INDEX[x.category]&&typeof ITEM_PRICE_INDEX[x.category][x.itemName]==='number';}
+  function restore(){var s=st();if(!s)return;try{var o=JSON.parse(s.getItem(KEY)||'null');
+    if(o&&Date.now()-o.t<TTL&&Array.isArray(o.c)&&!cart.length){cart=o.c.filter(valid).map(function(x){
+      return {category:x.category,itemName:x.itemName,specialRequest:String(x.specialRequest||''),quantity:Math.max(1,Math.min(999,parseInt(x.quantity,10)||1)),unitPrice:ITEM_PRICE_INDEX[x.category][x.itemName]};});}
+  }catch(e){}}
+
+  function importSite(){
+    if(!(window.google&&google.script&&google.script.url))return;
+    google.script.url.getLocation(function(loc){
+      var p=(loc&&loc.parameter)||{};
+      var od=document.getElementById('orderDate');
+      if(od&&p.pd&&/^\d{4}-\d{2}-\d{2}$/.test(p.pd)&&p.pd>=od.value){od.value=p.pd;od.dispatchEvent(new Event('change',{bubbles:true}));}
+      if(!p.pe||pendingOrder||sending)return;
+      var list;try{list=JSON.parse(p.pe);}catch(e){return;}
+      if(!Array.isArray(list))return;
+      var ok=0,skip=0;
+      list.slice(0,80).forEach(function(r){
+        var name=String((r&&r[0])||''),q=Math.max(1,Math.min(99,parseInt(r&&r[1],10)||1)),price=ITEM_PRICE_INDEX['餐點'][name];
+        if(!canOrder('餐點',name)||typeof price!=='number'){skip++;return;}
+        var ex=cart.find(function(c){return c.category==='餐點'&&c.itemName===name&&c.specialRequest===SPEC;});
+        if(ex)ex.quantity=q;else cart.push({category:'餐點',itemName:name,specialRequest:SPEC,quantity:q,unitPrice:price});
+        ok+=q;
+      });
+      if(ok&&currentOrderMode==='僅訂位')setOrderMode('訂位與點餐');
+      renderCart();
+      if(ok)showToast('已帶入官網清單：'+ok+' 份餐點'+(skip?'（'+skip+' 項需現場點）':''));
+      else if(skip)showToast('官網清單中的品項需於現場點選');
+    });
+  }
+  /* 等主程式載入完成才接手（不論這段貼在主程式前面或後面都可以），找不到主程式就安靜略過 */
+  function hasApp(){try{return typeof renderCart==='function'&&Array.isArray(cart)&&typeof canOrder==='function'&&typeof ITEM_PRICE_INDEX==='object';}catch(e){return false;}}
+  function start(){
+    var baseRender=renderCart;
+    renderCart=function(){var r=baseRender.apply(this,arguments);save();return r;};
+    if(pendingOrder||sending)return;
+    restore();ready=true;renderCart();importSite();
+  }
+  function boot(n){if(hasApp())return start();if(n>0)return setTimeout(function(){boot(n-1);},100);console.warn('熊貓清單帶入：找不到主程式的 renderCart，已略過');}
+  if(document.readyState==='loading')window.addEventListener('DOMContentLoaded',function(){setTimeout(function(){boot(50);},0);});
+  else setTimeout(function(){boot(50);},0);
+})();
+</script>

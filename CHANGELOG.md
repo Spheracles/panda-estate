@@ -9,6 +9,11 @@
 - 莊園預約系統（Google Apps Script，官網內嵌）：https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec
 - 舊版莊園訂購單：https://script.google.com/macros/s/AKfycbyZ5w8V6ns2Ytmq96_t2FRlh6Q8CVMMHOxc3N7QtRk7NxgUG4miMS4LDydUSuYuCkHSOg/exec
 
+## 2026-12-17 08:35 ・ 清單帶入修正：完整紀錄與整站備份
+- 新增 `docs/2026-12-17-點餐清單消失修正紀錄.md`：記錄從客人回報、找出原因、官網與系統兩端的改動、第一版 `renderCart is not defined` 錯誤、v2 修正，到線上實測結果的完整過程。
+- 新增 `apps-script/site-cart-import-複製用.txt`（與 `site-cart-import.html` v2 內容相同）。
+- 線上實測：官網清單帶入系統正確（3 份、NT$ 1,220），重新載入後購物車保留；測試時沒有送出訂單。
+
 ## 2026-12-17 08:20 ・ 清單帶入程式 v2（修正 renderCart is not defined）
 - 問題：`site-cart-import.html` 第一版若貼在系統主程式之前，會出現 `Uncaught ReferenceError: renderCart is not defined`。
 - 修正：改成等主程式載入完成才接手，貼在主程式前或後都能運作；找不到主程式時只在主控台留下提醒，不影響系統。
