@@ -9,6 +9,10 @@
 - 莊園預約系統（Google Apps Script，官網內嵌）：https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec
 - 舊版莊園訂購單：https://script.google.com/macros/s/AKfycbyZ5w8V6ns2Ytmq96_t2FRlh6Q8CVMMHOxc3N7QtRk7NxgUG4miMS4LDydUSuYuCkHSOg/exec
 
+## 2026-12-17 08:55 ・ 莊園菜單全面粗體、系統換上正式 Logo
+- 官網「莊園菜單」區：所有內文（說明、成分、描述、標籤、按鈕、搜尋框）改為 Noto Serif TC 粗體（600），品名 800；紙色底不加描邊以免糊字，加深文字顏色並加大行距。手機版（860px 以下）放大品名、成分、描述與章節按鈕的字級。已於電腦與手機（2 倍解析度）截圖確認清晰。
+- 新增 `apps-script/系統Logo替換-給Antigravity.md`：預約系統頁首與第一冊封面的熊貓頭換成正式 Logo（使用官網上的圖檔），本機實測電腦與手機顯示正常。
+
 ## 2026-12-17 08:45 ・ 完整建置與操作紀錄
 - 新增 `docs/熊貓的釀酒莊園-完整建置與操作紀錄.md`：依時間順序整理從網站初版到清單帶入的所有階段（網站與菜單、GitHub、管家與大門、Logo、預約系統內嵌、菜單畫冊、手機版、字體、免加好友與三方通知、送出結果未明、清單帶入 v1／v2 與線上實測），並列出每一步店主要做的操作、Apps Script 固定步驟與檔案說明。
 

@@ -375,6 +375,24 @@ body.sysmax{overflow:hidden}body.sysmax #butler,body.sysmax #bchat{display:none!
 :where(p,li,dd,dt,small,label,figcaption,blockquote,td,th,span,b,strong,em,i,a,h3,h4,h5,button,.en,.line,.total){text-shadow:var(--tol)}
 .metal,.hero h1,h2,.tonight h3,.sec .banner h3,.fsec h3,.brand b,.ptitle,:is(.metal,.hero h1,h2,.tonight h3,.sec .banner h3,.fsec h3,.brand b,.ptitle) *{text-shadow:none}
 .btn.gold,.btn.gold *,.cartbtn span,#cartCount2,.ftags span,.zhint,input,textarea,select,#menu button,#menu button *,.tag,.chips button{text-shadow:none}
+
+/* 莊園菜單：全部改粗體，紙色底不加描邊（避免糊），加深顏色與行距；手機放大字級 */
+#menu,#menu *{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+#menu :is(p,div,span,small,button,input,label,b,strong,em,li,a):not(.en):not(.price){font-weight:600!important}
+#menu .en,#menu .brands,#menu .pair{font-weight:600!important}
+#menu .item h4,#menu .banner h3,#menu .sec h3{font-weight:800!important}
+#menu .item .ing{color:#2e2214;line-height:1.65}
+#menu .item .note{color:#5a4428;line-height:1.6}
+#menu .sec .intro{color:#4a3a26;line-height:1.75}
+#menu input::placeholder{font-weight:600;color:#8a7658}
+@media(max-width:860px){
+ #menu .item{padding:16px 16px 14px}
+ #menu .item h4{font-size:20px}
+ #menu .item .en{font-size:17px}
+ #menu .item .ing,#menu .item .note{font-size:15.5px}
+ #menu .sec .intro,#menu .shead p{font-size:16px}
+ #menu .chips button,#menu [role=group] button{font-size:15px}
+}
 </style>
 </head>
 <body>
