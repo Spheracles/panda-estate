@@ -302,6 +302,17 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .zleaf.p i{background:linear-gradient(270deg,rgba(20,12,4,.55),rgba(20,12,4,.1) 35%,rgba(255,248,230,.16) 70%,rgba(20,12,4,.3))}
 .zleaf.go i{opacity:1}.zleaf.n.go{transform:rotateY(-180deg)}.zleaf.p.go{transform:rotateY(180deg)}
 .zv .zsp{position:absolute;left:0;top:0;display:flex}
+.zv .zsp{perspective:2600px;transition:transform .8s cubic-bezier(.45,.05,.25,1)}
+.zv .zsp.cR{transform:translateX(-25%)}.zv .zsp.cL{transform:translateX(25%)}
+.zslot{position:relative;flex:1 1 0;min-width:0;height:100%}
+.zslot img{display:block;width:100%;height:100%}
+.zsp.wide .zslot:not(.empty){box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.zsp .zunder.in,.zsp .zleaf.in{top:0;width:50%;height:100%}
+.zsp .zleaf.in{position:absolute;z-index:4}
+.zl2 .zf.blank{background:linear-gradient(90deg,#efe2c2,#f7eedb)}
+.zsp.zfade{animation:zfade .45s ease}
+@keyframes zfade{from{opacity:.25}to{opacity:1}}
+
 .zv .zsp img,.zleaf img,.zunder img{position:static;display:block;width:100%;height:100%;flex:1 1 0;min-width:0;max-width:none}
 .zsp.two::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:7%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(20,12,4,.32) 50%,transparent);pointer-events:none}
 .zunder{position:absolute;z-index:2;pointer-events:none;overflow:hidden}
@@ -911,8 +922,11 @@ const pairOf=i=>{const v=ZVOL.find(V=>i>=V.a&&i<V.a+V.n)||ZVOL[0],li=i-v.a;
   if(!zWide()||li===0)return[null,i];const l=li%2?i:i-1;return[l,l+1<v.a+v.n?l+1:null]};
 const zPages=p=>p.filter(i=>i!=null);
 const pageImg=i=>`<img src="${PAGES[i].src}" alt="${PAGES[i].cap}" draggable="false">`;
-function zRender(){const ps=zPages(zPair);Z.nw=PW*ps.length;Z.nh=PH;
-  zi.className='zsp'+(ps.length===2?' two':'');zi.innerHTML=ps.map(pageImg).join('');
+function zRender(){const ps=zPages(zPair),wide=zWide();
+  const slots=wide?[zPair[0],zPair[1]]:[ps[0]];
+  Z.nw=PW*slots.length;Z.nh=PH;
+  zi.className='zsp'+(wide?' wide':'')+(wide&&zPair[0]!=null&&zPair[1]!=null?' two':'')+(wide&&zPair[0]==null?' cR':'')+(wide&&zPair[1]==null?' cL':'');
+  zi.innerHTML=slots.map(i=>`<div class="zslot${i==null?' empty':''}">${i==null?'':pageImg(i)}</div>`).join('');
   zi.querySelectorAll('img').forEach(im=>{const h=new Image();h.onload=()=>{if(im.isConnected)im.src=h.src};h.src=hd(im.getAttribute('src'))});
   $('#dCap').textContent=ps.map(i=>PAGES[i].cap).join('　｜　').replace(/　｜　第[一二]冊 /,'　｜　');
   ps.forEach(i=>[i-2,i-1,i+1,i+2].forEach(k=>{const q=PAGES[k];if(q){const m=new Image();m.src=q.src}}))}
@@ -936,21 +950,30 @@ const openZoom=n=>{try{dlg.showModal()}catch(err){dlg.setAttribute('open','')}sh
 let zBusy=0;
 const zStep=d=>{const L=PAGES.length,ps=zPages(zPair);let t=d>0?ps[ps.length-1]+1:ps[0]-1;t=((t%L)+L)%L;show(t)};
 const zBox=(cls,x,y,w,h,html)=>{const b=document.createElement('div');b.className=cls;b.style.left=x+'px';b.style.top=y+'px';b.style.width=w+'px';b.style.height=h+'px';b.innerHTML=html;zv.appendChild(b);return b};
-const zGo=d=>{const now=Date.now();if(now-zBusy<500)return;zBusy=now;
-  const old=zPair.slice(),og={x:Z.x,y:Z.y,w:Z.nw*Z.s,h:Z.nh*Z.s},oldHTML=zi.innerHTML,oldCls=zi.className;
+const volOf=i=>ZVOL.findIndex(V=>i>=V.a&&i<V.a+V.n);
+const zGo=d=>{const now=Date.now();if(now-zBusy<760)return;zBusy=now;
+  const old=zPair.slice(),og={x:Z.x,y:Z.y,w:Z.nw*Z.s,h:Z.nh*Z.s},oldHTML=zi.innerHTML,oldCls=zi.className,wasWide=oldCls.includes('wide');
   zStep(d);
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   zv.querySelectorAll('.zleaf,.zunder').forEach(n=>n.parentNode.removeChild(n));
-  const nw=zPair,two=old[0]!=null&&old[1]!=null&&nw[0]!=null&&nw[1]!=null&&Math.abs(Z.nw*Z.s-og.w)<2;
-  const parts=[];
-  if(two){const pw=og.w/2,ph=og.h;
-    if(d>0){parts.push(zBox('zunder',og.x,og.y,pw,ph,pageImg(old[0])));
-      parts.push(zBox('zleaf zl2 n',og.x+pw,og.y,pw,ph,`<div class="zf f">${pageImg(old[1])}<i></i></div><div class="zf b">${pageImg(nw[0])}<i></i></div>`))}
-    else{parts.push(zBox('zunder',og.x+pw,og.y,pw,ph,pageImg(old[1])));
-      parts.push(zBox('zleaf zl2 p',og.x,og.y,pw,ph,`<div class="zf f">${pageImg(old[0])}<i></i></div><div class="zf b">${pageImg(nw[1])}<i></i></div>`))}}
-  else parts.push(zBox('zleaf '+(d>0?'n':'p'),og.x,og.y,og.w,og.h,`<div class="${oldCls}" style="position:absolute;inset:0;width:100%;height:100%">${oldHTML}</div><i></i>`));
-  requestAnimationFrame(()=>requestAnimationFrame(()=>parts.forEach(p=>p.classList.add('go'))));
-  setTimeout(()=>parts.forEach(p=>{if(p.parentNode)p.parentNode.removeChild(p)}),920)};
+  const nw=zPair,ov=volOf(zPages(old)[0]),nv=volOf(zPages(nw)[0]);
+  if(ov!==nv){zi.classList.add('zfade');return}
+  if(wasWide&&zWide()){
+    /* real book: the page turns on the spine and its back becomes the facing page; the spread slides when the book opens or closes */
+    const next=d>0,front=next?old[1]:old[0],back=next?nw[0]:nw[1];
+    if(front==null){zi.classList.add('zfade');return}
+    const hide=zi.querySelectorAll('.zslot')[next?0:1];if(hide)hide.style.visibility='hidden';
+    const parts=[];
+    const add=(cls,left,html)=>{const b=document.createElement('div');b.className=cls;b.style.left=left;b.innerHTML=html;zi.appendChild(b);parts.push(b);return b};
+    const underPage=next?old[0]:old[1];
+    if(underPage!=null)add('zunder in',next?'0':'50%',pageImg(underPage));
+    add('zleaf zl2 in '+(next?'n':'p'),next?'50%':'0',`<div class="zf f">${pageImg(front)}<i></i></div><div class="zf b${back==null?' blank':''}">${back==null?'':pageImg(back)}<i></i></div>`);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>parts.forEach(p=>p.classList.add('go'))));
+    setTimeout(()=>{parts.forEach(p=>{if(p.parentNode)p.parentNode.removeChild(p)});if(hide)hide.style.visibility=''},900);
+    return}
+  const lf=zBox('zleaf '+(d>0?'n':'p'),og.x,og.y,og.w,og.h,`<div class="${oldCls}" style="position:absolute;inset:0;width:100%;height:100%;transform:none">${oldHTML}</div><i></i>`);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>lf.classList.add('go')));
+  setTimeout(()=>{if(lf.parentNode)lf.parentNode.removeChild(lf)},920)};
 $('#dPrev').addEventListener('click',()=>zGo(-1));$('#dNext').addEventListener('click',()=>zGo(1));
 dlg.addEventListener('close',()=>{if(window.peFbGoto)peFbGoto(cur)});$('#dClose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')zGo(-1);if(e.key==='ArrowRight')zGo(1);if(e.key==='+'||e.key==='=')zTo(Z.s*1.4);if(e.key==='-')zTo(Z.s/1.4);if(e.key==='0')zFit()});
