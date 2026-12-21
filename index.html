@@ -217,6 +217,26 @@ textarea{min-height:84px;resize:vertical}
 .sess span{color:var(--gold);font-size:15px}
 .sess p{margin:6px 0 0;font-size:14px;color:var(--mute)}
 
+/* 火漆封蠟：開啟莊園訂購單，旁邊即時顯示系統購物車 */
+.sealbar{width:min(1480px,calc(100vw - 24px));margin:0 auto 18px;display:flex;align-items:center;justify-content:center;gap:14px 22px;flex-wrap:wrap;position:relative}
+.sealbtn{display:flex;align-items:center;gap:14px;background:none;border:0;cursor:pointer;color:var(--gold2);font:inherit;padding:4px 10px;text-align:left}
+.sealbtn img{width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.55));transition:transform .25s}
+.sealbtn:hover img{transform:rotate(-6deg) scale(1.06)}.sealbtn:active img{transform:scale(.93)}
+.sealbtn b{display:block;font-size:22px;letter-spacing:.12em;color:var(--gold2)}
+.sealbtn small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.sealcart{border:1px solid rgba(212,173,91,.6);background:#0a1b13;color:var(--gold2);border-radius:999px;padding:8px 18px;font:inherit;font-size:16px;cursor:pointer;display:flex;gap:10px;align-items:center;min-height:48px}
+.sealcart i{font-style:normal;background:var(--metalbar);color:#1d1206;border-radius:999px;min-width:28px;padding:0 8px;font-weight:700;text-align:center}
+.sealcart.bump{animation:sealbump .5s ease}
+@keyframes sealbump{30%{transform:scale(1.08)}}
+.sealpop{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);z-index:40;width:min(380px,92vw);background:#0f281d;border:1px solid var(--gold);border-radius:12px;padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.sealpop h4{margin:0 0 8px;color:var(--gold2);font-size:16px}
+.sealpop ul{list-style:none;margin:0 0 12px;padding:0;max-height:260px;overflow:auto}
+.sealpop li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(212,173,91,.3);font-size:15px}
+.sealpop li b{color:var(--gold2);white-space:nowrap}
+.sealpop p{margin:0 0 12px;color:var(--mute);font-size:14px;line-height:1.6}
+.sealpop .tot{display:flex;justify-content:space-between;margin:0 0 12px;font-weight:700;color:var(--gold2)}
+.sealpop .btn{width:100%}
+@media(max-width:860px){.sealbtn img{width:76px;height:76px}.sealbtn b{font-size:19px}.sealbar{margin-bottom:12px}}
 /* gallery: flipbook beside the booking system */
 .ordgrid{width:min(1480px,calc(100vw - 24px));margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start}
 .ordgrid .sysfull{width:100%;min-width:0}
@@ -271,7 +291,7 @@ textarea{min-height:84px;resize:vertical}
 .fbhint{margin:8px 0 0;text-align:center;font-size:12.5px;color:var(--mute)}
 @media(max-width:860px){.fbcol{margin:0 12px;padding:14px 12px 12px}.fbhead h3{font-size:21px}}
 @media (prefers-reduced-motion: reduce){.fb,.fbleaf{transition:none}}
-dialog{border:1px solid var(--gold);background:#0a1b13;color:var(--text);padding:0;max-width:none;width:min(96vw,1100px);border-radius:6px}
+dialog{border:1px solid var(--gold);background:#0a1b13;color:var(--text);padding:0;max-width:none;width:min(96vw,1600px);border-radius:6px}
 dialog::backdrop{background:rgba(0,0,0,.8)}
 .zv{position:relative;height:min(84vh,1400px);overflow:hidden;touch-action:none;cursor:grab;background:#06110c;user-select:none}
 .zv{perspective:2600px}
@@ -281,6 +301,19 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .zleaf i{position:absolute;inset:0;opacity:0;transition:opacity .85s ease;background:linear-gradient(90deg,rgba(20,12,4,.55),rgba(20,12,4,.1) 35%,rgba(255,248,230,.16) 70%,rgba(20,12,4,.3))}
 .zleaf.p i{background:linear-gradient(270deg,rgba(20,12,4,.55),rgba(20,12,4,.1) 35%,rgba(255,248,230,.16) 70%,rgba(20,12,4,.3))}
 .zleaf.go i{opacity:1}.zleaf.n.go{transform:rotateY(-180deg)}.zleaf.p.go{transform:rotateY(180deg)}
+.zv .zsp{position:absolute;left:0;top:0;display:flex}
+.zv .zsp img,.zleaf img,.zunder img{position:static;display:block;width:100%;height:100%;flex:1 1 0;min-width:0;max-width:none}
+.zsp.two::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:7%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(20,12,4,.32) 50%,transparent);pointer-events:none}
+.zunder{position:absolute;z-index:2;pointer-events:none;overflow:hidden}
+.zunder::after{content:"";position:absolute;inset:0;background:rgba(20,12,4,0);transition:background .85s ease}
+.zunder.go::after{background:rgba(20,12,4,.25)}
+.zleaf.zl2{transform-style:preserve-3d;backface-visibility:visible;-webkit-backface-visibility:visible;box-shadow:none}
+.zl2 .zf{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.zl2 .zf.b{transform:rotateY(180deg)}
+.zl2 .zf i{opacity:.1}
+.zl2.go .zf i{opacity:1}
+.zl2.n .zf.f i,.zl2.p .zf.b i{background:linear-gradient(90deg,rgba(20,12,4,.55),rgba(20,12,4,.1) 35%,rgba(255,248,230,.16) 70%,rgba(20,12,4,.3))}
+.zl2.n .zf.b i,.zl2.p .zf.f i{background:linear-gradient(270deg,rgba(20,12,4,.55),rgba(20,12,4,.1) 35%,rgba(255,248,230,.16) 70%,rgba(20,12,4,.3))}
 @media (prefers-reduced-motion: reduce){.zleaf{display:none}}
 .zv.grab{cursor:grabbing}.zv img{position:absolute;left:0;top:0;max-width:none;max-height:none;margin:0;image-rendering:auto;-webkit-user-drag:none}
 .zhint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);margin:0;padding:4px 12px;border-radius:14px;background:rgba(0,0,0,.6);color:var(--gold2);font-size:13px;pointer-events:none;transition:opacity .6s;white-space:nowrap}
@@ -561,6 +594,11 @@ body.sysmax{overflow:hidden}body.sysmax #butler,body.sysmax #bchat{display:none!
       <div class="cta" style="margin-top:14px"><button class="btn" id="copyList" type="button" style="color:var(--green2);border-color:var(--green2)">複製清單</button><button class="btn" id="clearList" type="button" style="color:#7a6446;border-color:#cdb27a">清空</button></div>
     </div>
   </div>
+  <div class="sealbar">
+    <button class="sealbtn" id="sealBtn" type="button" aria-haspopup="dialog"><img src="img/seal/wax-seal-160.webp" alt="" width="96" height="96"><span><b>莊園線上訂購單</b><small>按下火漆封蠟，開啟訂購單</small></span></button>
+    <button class="sealcart" id="sealCart" type="button" aria-expanded="false" aria-controls="sealPop"><span aria-hidden="true">🛒</span><span>購物車</span><i id="sealN">0</i><span id="sealSum">NT$ 0</span></button>
+    <div class="sealpop" id="sealPop" hidden><h4>購物車（即時）</h4><div id="sealList"></div><button class="btn gold" type="button" id="sealGo">打開訂購單結帳</button></div>
+  </div>
   <div class="ordgrid">
   <div class="fbcol" id="book" role="region" aria-label="菜單畫冊">
     <div class="fbhead">
@@ -606,7 +644,7 @@ body.sysmax{overflow:hidden}body.sysmax #butler,body.sysmax #bchat{display:none!
   </div>
 </footer>
 
-<dialog id="dlg"><div class="bar"><button id="dPrev" aria-label="上一頁">‹</button><span id="dCap"></span><span class="zbtns"><button id="zOut" aria-label="縮小">−</button><button id="zFit" aria-label="符合畫面" title="符合畫面">100%</button><button id="zIn" aria-label="放大">＋</button></span><button id="dNext" aria-label="下一頁">›</button><button id="dClose" aria-label="關閉">✕</button></div><div class="zv" id="zv"><img id="dImg" alt="" draggable="false"><p class="zhint">滾輪或雙指縮放・拖曳移動・雙擊放大</p></div></dialog>
+<dialog id="dlg"><div class="bar"><button id="dPrev" aria-label="上一頁">‹</button><span id="dCap"></span><span class="zbtns"><button id="zOut" aria-label="縮小">−</button><button id="zFit" aria-label="符合畫面" title="符合畫面">100%</button><button id="zIn" aria-label="放大">＋</button></span><button id="dNext" aria-label="下一頁">›</button><button id="dClose" aria-label="關閉">✕</button></div><div class="zv" id="zv"><div id="dImg" class="zsp"></div><p class="zhint">滾輪或雙指縮放・拖曳移動・雙擊放大</p></div></dialog>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -811,7 +849,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#sessions [data-
   if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){go();o.disconnect()}},{rootMargin:'1200px 0px'});o.observe($('#checkout'))}else go();
   addEventListener('hashchange',()=>{if(location.hash==='#order'||location.hash==='#checkout')go()});
   const isMax=()=>box.classList.contains('max');
-  const setMax=(v,fromPop)=>{if(v&&on&&sig()!==sent&&foods().length)load();go();if(v===isMax())return;box.classList.toggle('max',v);document.body.classList.toggle('sysmax',v);
+  const setMax=(v,fromPop)=>{if(!v){if(ordOpen)postAll(f.contentWindow,{pe:'close-order'},3);sealMax=false;want=false}if(v&&on&&sig()!==sent&&foods().length)load();go();if(v===isMax())return;box.classList.toggle('max',v);document.body.classList.toggle('sysmax',v);
     if(v){if(!fromPop)history.pushState({peSys:1},'');setTimeout(()=>$('#sysMin').focus({preventScroll:true}),30)}
     else{if(!fromPop&&history.state&&history.state.peSys)history.back();const t=matchMedia('(max-width:860px)').matches?$('.syslaunch .btn'):$('#sysMax');t&&t.focus({preventScroll:true})}};
   addEventListener('popstate',()=>{if(isMax())setMax(false,true)});
@@ -820,6 +858,28 @@ document.addEventListener('click',e=>{const b=e.target.closest('#sessions [data-
   document.addEventListener('click',e=>{const a=e.target.closest('[data-open-sys]');if(!a)return;
     if(a.tagName==='A'&&!matchMedia('(max-width:860px)').matches)return;e.preventDefault();setMax(true)});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&isMax())setMax(false)});
+  /* 火漆封蠟：全螢幕開啟系統，請系統彈出訂購單；系統的購物車即時回傳到封蠟旁 */
+  let sealMax=false,ordOpen=false,want=false,tries=0,tmr=0;
+  const postAll=(w,m,d)=>{if(!w)return;try{w.postMessage(m,'*')}catch(e){}if(d>0){let n=0;try{n=w.length}catch(e){}for(let i=0;i<n;i++){try{postAll(w[i],m,d-1)}catch(e){}}}};
+  const ask=()=>{if(!want||ordOpen)return;postAll(f.contentWindow,{pe:'open-order'},3);if(++tries<60)tmr=setTimeout(ask,300)};
+  const openOrder=()=>{want=true;tries=0;clearTimeout(tmr);if(!isMax()){sealMax=true;setMax(true)}$('#sealPop').hidden=true;$('#sealCart').setAttribute('aria-expanded','false');ask()};
+  window.peOpenOrder=openOrder;
+  f.addEventListener('load',()=>{postAll(f.contentWindow,{pe:'cart-ping'},3);setTimeout(()=>postAll(f.contentWindow,{pe:'cart-ping'},3),1500);if(want&&!ordOpen){tries=0;clearTimeout(tmr);setTimeout(ask,600)}});
+  const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let lastN=0;
+  const sealCart=d=>{const n=Math.max(0,d.n|0),tot=Math.max(0,+d.total||0),items=Array.isArray(d.items)?d.items:[];
+    $('#sealN').textContent=n;$('#sealSum').textContent='NT$ '+tot.toLocaleString();
+    if(n>lastN){const c=$('#sealCart');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}lastN=n;
+    $('#sealList').innerHTML=items.length?`<ul>${items.map(x=>`<li><span>${esc(x.name)}</span><b>× ${Math.max(0,x.qty|0)}</b></li>`).join('')}</ul><div class="tot"><span>合計</span><span>NT$ ${tot.toLocaleString()}</span></div>`
+      :'<p>還沒有加入餐點。翻閱右邊的線上典藏，按「＋1 加入」就會即時出現在這裡。</p>'};
+  sealCart({n:0,total:0,items:[]});
+  const fromSys=e=>/^https:\/\/script\.google\.com$|\.googleusercontent\.com$/.test(e.origin);
+  addEventListener('message',e=>{if(!fromSys(e)||!e.data||typeof e.data!=='object')return;const d=e.data;
+    if(d.pe==='order-state'){ordOpen=!!d.open;if(ordOpen){want=false;clearTimeout(tmr)}else if(sealMax){sealMax=false;if(isMax())setMax(false)}}
+    else if(d.pe==='cart')sealCart(d)});
+  $('#sealBtn').addEventListener('click',openOrder);$('#sealGo').addEventListener('click',openOrder);
+  $('#sealCart').addEventListener('click',()=>{const pop=$('#sealPop'),o=pop.hidden;pop.hidden=!o;$('#sealCart').setAttribute('aria-expanded',String(o))});
+  document.addEventListener('click',e=>{if(!e.target.closest('.sealbar')){$('#sealPop').hidden=true;$('#sealCart').setAttribute('aria-expanded','false')}});
   const tg=$('#cartToggle'),dr=$('#cartDrawer');
   tg.addEventListener('click',()=>{const o=dr.hidden;dr.hidden=!o;tg.setAttribute('aria-expanded',o)});
 })();
@@ -833,8 +893,10 @@ const cap1=n=>{const s=SECTIONS.find(x=>x.page===n);return s?s.zh:({1:'莊園品
 const cap2=n=>({1:'第二冊封面',2:'品牌故事與餐飲理念',3:'招牌料理 I',4:'招牌料理 II',6:'佐酒小食 II',8:'冷盤與前菜 II',12:'義大利麵與燉飯 II',14:'主餐與排餐 II',20:'世界美酒餐搭指南'})[n]||(SECTIONS2.find(x=>x.page===n)||{}).zh||'餐點';
 const PAGES=[...Array.from({length:45},(_,i)=>({src:`img/pages/p${pad(i+1)}.jpg`,cap:`第一冊 P${pad(i+1)} · ${cap1(i+1)}`})),...Array.from({length:20},(_,i)=>({src:`img/v2/p${pad(i+1)}.jpg`,cap:`第二冊 P${pad(i+1)} · ${cap2(i+1)}`}))];
 let cur=0;const dlg=$('#dlg'),zv=$('#zv'),zi=$('#dImg');
-/* zoom viewer: image is resized (not CSS-scaled) so it stays sharp; HD page swapped in after load */
-const Z={s:1,fit:1,x:0,y:0,nw:1055,nh:1491};
+/* zoom viewer: pages are resized (not CSS-scaled) so they stay sharp; HD pages swapped in after load.
+   On wide screens it opens as a two-page spread, like reading the real menu. */
+const PW=1055,PH=1491;
+const Z={s:1,fit:1,x:0,y:0,nw:PW,nh:PH};
 const hd=src=>src.replace(/\/(pages|v2)\/(p\d+)\.jpg$/,'/$1/hd/$2.webp');
 function zApply(){zi.style.width=Z.nw*Z.s+'px';zi.style.height=Z.nh*Z.s+'px';zi.style.left=Z.x+'px';zi.style.top=Z.y+'px';$('#zFit').textContent=Math.round(Z.s/Z.fit*100)+'%'}
 function zClamp(){const W=zv.clientWidth,H=zv.clientHeight,w=Z.nw*Z.s,h=Z.nh*Z.s;
@@ -842,11 +904,19 @@ function zClamp(){const W=zv.clientWidth,H=zv.clientHeight,w=Z.nw*Z.s,h=Z.nh*Z.s
 function zFit(){Z.fit=Math.min(zv.clientWidth/Z.nw,zv.clientHeight/Z.nh);Z.s=Z.fit;zClamp();zApply()}
 function zTo(ns,cx,cy){ns=Math.max(Z.fit,Math.min(Math.max(Z.fit*2,2.4),ns));if(cx==null){cx=zv.clientWidth/2;cy=zv.clientHeight/2}
   Z.x=cx-(cx-Z.x)*ns/Z.s;Z.y=cy-(cy-Z.y)*ns/Z.s;Z.s=ns;zClamp();zApply()}
-const show=n=>{const L=PAGES.length;cur=((n%L)+L)%L;const P=PAGES[cur];zi.src=P.src;zi.alt=P.cap;$('#dCap').textContent=P.cap;
-  requestAnimationFrame(zFit);const h=new Image();const want=cur;h.onload=()=>{if(cur!==want)return;const keep=Z.s/Z.fit;zi.src=h.src;Z.nw=h.naturalWidth;Z.nh=h.naturalHeight;
-    const cx=zv.clientWidth/2,cy=zv.clientHeight/2,rx=(cx-Z.x)/(zi.offsetWidth||1),ry=(cy-Z.y)/(zi.offsetHeight||1);
-    Z.fit=Math.min(zv.clientWidth/Z.nw,zv.clientHeight/Z.nh);Z.s=Z.fit*keep;Z.x=cx-rx*Z.nw*Z.s;Z.y=cy-ry*Z.nh*Z.s;zClamp();zApply()};h.src=hd(P.src)};
-zi.addEventListener('load',()=>{if(!zi.src.includes('/hd/')){Z.nw=1055;Z.nh=1491;zFit()}});
+const ZVOL=[{a:0,n:45},{a:45,n:20}];
+const zWide=()=>innerWidth>=900;
+let zPair=[null,0];
+const pairOf=i=>{const v=ZVOL.find(V=>i>=V.a&&i<V.a+V.n)||ZVOL[0],li=i-v.a;
+  if(!zWide()||li===0)return[null,i];const l=li%2?i:i-1;return[l,l+1<v.a+v.n?l+1:null]};
+const zPages=p=>p.filter(i=>i!=null);
+const pageImg=i=>`<img src="${PAGES[i].src}" alt="${PAGES[i].cap}" draggable="false">`;
+function zRender(){const ps=zPages(zPair);Z.nw=PW*ps.length;Z.nh=PH;
+  zi.className='zsp'+(ps.length===2?' two':'');zi.innerHTML=ps.map(pageImg).join('');
+  zi.querySelectorAll('img').forEach(im=>{const h=new Image();h.onload=()=>{if(im.isConnected)im.src=h.src};h.src=hd(im.getAttribute('src'))});
+  $('#dCap').textContent=ps.map(i=>PAGES[i].cap).join('　｜　').replace(/　｜　第[一二]冊 /,'　｜　');
+  ps.forEach(i=>[i-2,i-1,i+1,i+2].forEach(k=>{const q=PAGES[k];if(q){const m=new Image();m.src=q.src}}))}
+const show=n=>{const L=PAGES.length;cur=((n%L)+L)%L;zPair=pairOf(cur);cur=zPages(zPair)[0];zRender();zFit()};
 zv.addEventListener('wheel',e=>{e.preventDefault();const r=zv.getBoundingClientRect();zv.classList.add('used');
   zTo(Z.s*Math.exp(-e.deltaY*(e.deltaMode===1?0.05:0.0018)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 const pts=new Map();let pinch=null,lastTap=0;
@@ -859,18 +929,28 @@ zv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;
 const pUp=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size)zv.classList.remove('grab')};
 zv.addEventListener('pointerup',pUp);zv.addEventListener('pointercancel',pUp);
 $('#zIn').addEventListener('click',()=>{zv.classList.add('used');zTo(Z.s*1.4)});$('#zOut').addEventListener('click',()=>zTo(Z.s/1.4));$('#zFit').addEventListener('click',zFit);
-addEventListener('resize',()=>{if(dlg.open)zFit()});
-const openZoom=n=>{show(n);try{dlg.showModal()}catch(err){dlg.setAttribute('open','')}requestAnimationFrame(zFit)};
-/* page-turn when moving between pages in the zoom viewer: the current page lifts and turns away */
+addEventListener('resize',()=>{if(dlg.open)show(cur)});
+const openZoom=n=>{try{dlg.showModal()}catch(err){dlg.setAttribute('open','')}show(n);requestAnimationFrame(zFit)};
+/* page turn in the zoom viewer: on a two-page spread the right page turns over to the left (or back),
+   otherwise the current page lifts and turns away */
 let zBusy=0;
-const zGo=d=>{const now=Date.now();if(now-zBusy<450)return;zBusy=now;
-  if(zi.src&&!matchMedia('(prefers-reduced-motion: reduce)').matches){zv.querySelectorAll('.zleaf').forEach(n=>n.parentNode.removeChild(n));
-    const lf=document.createElement('div');lf.className='zleaf '+(d>0?'n':'p');
-    lf.style.left=zi.style.left;lf.style.top=zi.style.top;lf.style.width=zi.style.width||zi.offsetWidth+'px';lf.style.height=zi.style.height||zi.offsetHeight+'px';
-    lf.innerHTML=`<img src="${zi.src}" alt=""><i></i>`;zv.appendChild(lf);
-    requestAnimationFrame(()=>requestAnimationFrame(()=>lf.classList.add('go')));
-    setTimeout(()=>{if(lf.parentNode)lf.parentNode.removeChild(lf)},900)}
-  show(cur+d);[1,-1].forEach(k=>{const q=PAGES[(cur+k+PAGES.length)%PAGES.length];if(q){const m=new Image();m.src=q.src}})};
+const zStep=d=>{const L=PAGES.length,ps=zPages(zPair);let t=d>0?ps[ps.length-1]+1:ps[0]-1;t=((t%L)+L)%L;show(t)};
+const zBox=(cls,x,y,w,h,html)=>{const b=document.createElement('div');b.className=cls;b.style.left=x+'px';b.style.top=y+'px';b.style.width=w+'px';b.style.height=h+'px';b.innerHTML=html;zv.appendChild(b);return b};
+const zGo=d=>{const now=Date.now();if(now-zBusy<500)return;zBusy=now;
+  const old=zPair.slice(),og={x:Z.x,y:Z.y,w:Z.nw*Z.s,h:Z.nh*Z.s},oldHTML=zi.innerHTML,oldCls=zi.className;
+  zStep(d);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  zv.querySelectorAll('.zleaf,.zunder').forEach(n=>n.parentNode.removeChild(n));
+  const nw=zPair,two=old[0]!=null&&old[1]!=null&&nw[0]!=null&&nw[1]!=null&&Math.abs(Z.nw*Z.s-og.w)<2;
+  const parts=[];
+  if(two){const pw=og.w/2,ph=og.h;
+    if(d>0){parts.push(zBox('zunder',og.x,og.y,pw,ph,pageImg(old[0])));
+      parts.push(zBox('zleaf zl2 n',og.x+pw,og.y,pw,ph,`<div class="zf f">${pageImg(old[1])}<i></i></div><div class="zf b">${pageImg(nw[0])}<i></i></div>`))}
+    else{parts.push(zBox('zunder',og.x+pw,og.y,pw,ph,pageImg(old[1])));
+      parts.push(zBox('zleaf zl2 p',og.x,og.y,pw,ph,`<div class="zf f">${pageImg(old[0])}<i></i></div><div class="zf b">${pageImg(nw[1])}<i></i></div>`))}}
+  else parts.push(zBox('zleaf '+(d>0?'n':'p'),og.x,og.y,og.w,og.h,`<div class="${oldCls}" style="position:absolute;inset:0;width:100%;height:100%">${oldHTML}</div><i></i>`));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>parts.forEach(p=>p.classList.add('go'))));
+  setTimeout(()=>parts.forEach(p=>{if(p.parentNode)p.parentNode.removeChild(p)}),920)};
 $('#dPrev').addEventListener('click',()=>zGo(-1));$('#dNext').addEventListener('click',()=>zGo(1));
 dlg.addEventListener('close',()=>{if(window.peFbGoto)peFbGoto(cur)});$('#dClose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')zGo(-1);if(e.key==='ArrowRight')zGo(1);if(e.key==='+'||e.key==='=')zTo(Z.s*1.4);if(e.key==='-')zTo(Z.s/1.4);if(e.key==='0')zFit()});

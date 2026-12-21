@@ -1,4 +1,4 @@
-<!-- 熊貓：世界美酒典藏／歐陸佳餚盛宴 翻頁書 v2（無捲軸自動分頁＋真實翻頁＋放大閱讀）｜貼在 Index.html 的 </body> 正上方 -->
+<!-- 熊貓：線上典藏 v3（整頁不捲動、兩頁式翻書、放大閱讀、火漆封蠟彈出式訂購單）｜貼在 Index.html 的 </body> 正上方 -->
 <style>
   /* pages never scroll: long lists are split into extra book pages */
   .book-spread.pf-on{min-height:0!important;grid-template-rows:minmax(0,1fr)}
@@ -43,8 +43,55 @@
   body.pf-zoom .storybook-stage{position:fixed!important;inset:0;z-index:9999;margin:0!important;padding:10px 14px;display:flex;flex-direction:column;gap:8px;background:radial-gradient(ellipse at 50% 0,rgba(240,213,149,.12),transparent 60%),#06120c;overflow:hidden}
   body.pf-zoom .chapter-ribbon{flex:none}
   body.pf-zoom .book-wrapper{flex:1;min-height:0;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}
-  body.pf-zoom .book-leather-cover{zoom:var(--pf-z,1);width:min(100%,calc(1280px * var(--pf-z,1)))}
   body.pf-zoom .book-controls{flex:none}
+  /* v3：整個系統剛好一個畫面、不出現捲軸 */
+  html.pf-fit,html.pf-fit body{height:100%;overflow:hidden}
+  html.pf-fit body{display:flex;flex-direction:column}
+  html.pf-fit .estate-header{flex:none;position:relative}
+  html.pf-fit .header-inner{padding:8px 16px;gap:8px 12px}
+  html.pf-fit .workspace{flex:1 1 auto;min-height:0;display:flex!important;flex-direction:column;padding:10px 14px;width:100%;max-width:1480px;box-sizing:border-box}
+  html.pf-fit .storybook-stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;margin:0}
+  html.pf-fit .chapter-ribbon,html.pf-fit .book-controls{flex:none;margin:0}
+  html.pf-fit .workspace>*,html.pf-fit .storybook-stage>*{min-width:0;max-width:100%}
+  html.pf-fit .chapter-ribbon{overflow-x:auto;flex-wrap:nowrap}
+  html.pf-fit .spread-indicator{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+  html.pf-fit .book-controls{flex-wrap:nowrap}
+  html.pf-fit .nav-flip-btn{flex:none}
+  html.pf-fit .book-wrapper{flex:1;min-height:0;overflow:hidden;display:flex;align-items:flex-start;justify-content:center;margin:0}
+  html.pf-fit .book-leather-cover{zoom:var(--pf-z,1);width:100%;box-sizing:border-box}
+  html.pf-fit .book-wrapper.pf-tall{overflow-y:auto}
+  @media (max-width:1000px){
+    html.pf-fit .brand-sub{display:none}
+    html.pf-fit .book-switcher{order:3;width:100%;justify-content:center}
+    html.pf-fit .book-tab-btn{font-size:.8rem;padding:6px 10px}
+    html.pf-fit .header-cart-pill,html.pf-fit .pf-seal-fab{order:2}
+  }
+  @media (max-width:640px){
+    html.pf-fit .book-page{padding:12px 10px 10px}
+    html.pf-fit .page-ornament-frame{padding:12px}
+    html.pf-fit .illustration-medallion{width:110px!important;height:110px!important}
+    html.pf-fit .illustration-medallion>*{max-width:74%;max-height:74%}
+    html.pf-fit .workspace{padding:8px}
+    html.pf-fit .book-switcher{overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start;max-width:100%}
+    html.pf-fit .book-tab-btn{flex:none}
+    html.pf-fit .book-controls{padding:6px 8px;gap:6px}
+    html.pf-fit .nav-flip-btn{font-size:.8rem;padding:6px 9px}
+    html.pf-fit .spread-indicator{font-size:.72rem}
+    .pf-zoombtn{padding:5px 9px;font-size:.8rem}
+    html.pf-fit .brand-title{font-size:1rem}
+  }
+  /* v3：莊園線上訂購單改為彈出視窗 */
+  html.pf-fit .order-panel{display:none!important}
+  html.pf-ord .order-panel{display:block!important;position:fixed!important;z-index:80;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,94vw);max-height:92vh!important;overflow-y:auto!important;margin:0!important;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .pf-ord-back{position:fixed;inset:0;z-index:79;background:rgba(4,10,7,.74);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:none}
+  html.pf-ord .pf-ord-back{display:block}
+  .pf-ord-x{margin-left:auto;border:1px solid rgba(157,114,34,.6);background:#fffaf0;color:#3a2a14;border-radius:999px;width:38px;height:38px;font-size:18px;line-height:1;cursor:pointer;flex:none}
+  .pf-ord-seal{width:44px;height:44px;object-fit:contain;margin-right:6px;vertical-align:middle;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+  .pf-seal-fab{position:relative;width:46px;height:46px;border:0;background:none;padding:0;cursor:pointer;flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5));transition:transform .25s}
+  .pf-seal-fab:hover{transform:rotate(-6deg) scale(1.08)}
+  .pf-seal-fab img{width:100%;height:100%;object-fit:contain}
+  .pf-seal-fab b{position:absolute;top:-4px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#f0d595;color:#1d1206;font-size:12px;line-height:20px;text-align:center;padding:0 5px}
+  @media (max-width:640px){html.pf-ord .order-panel{width:100vw;height:100dvh;max-height:100dvh!important;top:0;left:0;transform:none;border-radius:0}}
   @media (prefers-reduced-motion: reduce){.pf-leaf{transition:none}}
 </style>
 <script>
@@ -73,23 +120,29 @@
     /* page height: tall enough for the story page, and in 放大閱讀 fill the screen */
     spread.style.height = 'auto';
     R.innerHTML = '';
-    var target = 620;
     L.innerHTML = story;
-    if (zoomed()) {
-      /* fit the whole book on screen: shrink the zoom until the story page fits, then use all the height */
-      var wrapEl = document.querySelector('.book-wrapper'), cover = $('bookCover');
-      var avail = wrapEl.clientHeight - 6, z = S.zW || 1, extra = 40;
-      for (var k = 0; k < 4; k++) {
+    /* fit the whole book on screen: shrink the scale until the story page fits, then use all the height.
+       Sizes are measured on screen, and a 1000px probe gives the CSS-px-to-screen ratio under zoom. */
+    var wrapEl = document.querySelector('.book-wrapper'), cover = $('bookCover');
+    var H = Math.max(620, L.parentElement.offsetHeight);
+    if (wrapEl && cover && document.documentElement.classList.contains('pf-fit')) {
+      wrapEl.classList.remove('pf-tall');
+      var avail = 0, z = zoomed() ? (S.zW || 1) : 1, hv = 0, extraV = 0, zMin = single() ? 0.66 : 0.74;
+      for (var k = 0; k < 6; k++) {
         document.body.style.setProperty('--pf-z', z);
         spread.style.height = 'auto';
-        var h0 = L.parentElement.offsetHeight;
-        extra = cover ? cover.offsetHeight - spread.offsetHeight : 40;
-        if ((h0 + extra) * z <= avail) break;
-        z = Math.max(0.7, avail / (h0 + extra) * 0.98);
+        avail = wrapEl.getBoundingClientRect().bottom - cover.getBoundingClientRect().top - 12;
+        hv = L.parentElement.getBoundingClientRect().height;
+        extraV = cover.getBoundingClientRect().height - spread.getBoundingClientRect().height;
+        if (hv + extraV <= avail || z <= zMin) break;
+        z = Math.max(zMin, z * avail / (hv + extraV) * 0.98);
       }
-      target = Math.max(380, Math.floor(avail / z - extra - 4));
+      spread.style.height = '1000px';
+      var ratio = spread.getBoundingClientRect().height / 1000 || 1;
+      var targetCss = Math.floor((avail - extraV - 4) / ratio), storyCss = Math.ceil(hv / ratio);
+      H = Math.max(300, targetCss, storyCss);
+      if (storyCss > targetCss) wrapEl.classList.add('pf-tall');
     }
-    var H = Math.max(target, L.parentElement.offsetHeight);
     spread.style.height = H + 'px';
     var pages = [story];
     if (!items) { pages.push(rightAll) }
@@ -199,6 +252,70 @@
     S.view = 0; window.renderBook();
   }
 
+  /* ---------- v3：標題、彈出式訂購單、與官網溝通 ---------- */
+  var SEAL = 'https://spheracles.github.io/panda-estate/img/seal/wax-seal-160.webp';
+  var embedded = false; try { embedded = window.top !== window.self } catch (e) { embedded = true }
+  function tell(msg) { if (!embedded) return; try { window.top.postMessage(msg, '*') } catch (e) {} }
+  function orderOpen() { return document.documentElement.classList.contains('pf-ord') }
+  function setOrder(on) {
+    var was = orderOpen();
+    document.documentElement.classList.toggle('pf-ord', on);
+    if (on) { var p = $('orderPanel'); if (p) { p.scrollTop = 0; setTimeout(function () { var x = p.querySelector('.pf-ord-x'); if (x) x.focus({ preventScroll: true }) }, 30) } }
+    if (was !== on) tell({ pe: 'order-state', open: on });
+  }
+  function cartInfo() {
+    var list = (typeof cart !== 'undefined' && Array.isArray(cart)) ? cart : [];
+    var n = 0, total = 0, items = [];
+    list.forEach(function (c) { var q = +c.quantity || 0; n += q; total += q * (+c.unitPrice || 0); items.push({ name: c.itemName, qty: q }) });
+    return { pe: 'cart', n: n, total: total, items: items };
+  }
+  function cartChanged() {
+    var info = cartInfo(); tell(info);
+    var b = document.querySelector('.pf-seal-fab b'); if (b) { b.textContent = info.n; b.style.display = info.n ? '' : 'none' }
+  }
+  function setupV3() {
+    document.documentElement.classList.add('pf-fit');
+    var t = document.querySelector('.brand-title'); if (t) t.textContent = '熊貓的釀酒莊園 · 線上典藏';
+    document.title = '熊貓的釀酒莊園 · 線上典藏';
+    var panel = $('orderPanel');
+    if (panel && !document.querySelector('.pf-ord-back')) {
+      var back = document.createElement('div'); back.className = 'pf-ord-back';
+      back.addEventListener('click', function () { setOrder(false) });
+      document.body.appendChild(back);
+      panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true');
+      var bar = panel.querySelector('.panel-title-bar') || panel;
+      var title = bar.querySelector('.panel-title');
+      if (title && !title.querySelector('.pf-ord-seal')) { var im = document.createElement('img'); im.className = 'pf-ord-seal'; im.src = SEAL; im.alt = ''; title.insertBefore(im, title.firstChild) }
+      var x = document.createElement('button'); x.type = 'button'; x.className = 'pf-ord-x'; x.setAttribute('aria-label', '關閉訂購單'); x.textContent = '✕';
+      x.addEventListener('click', function () { setOrder(false) });
+      bar.appendChild(x);
+    }
+    if (!embedded && !document.querySelector('.pf-seal-fab')) {
+      var fab = document.createElement('button'); fab.type = 'button'; fab.className = 'pf-seal-fab'; fab.setAttribute('aria-label', '開啟莊園訂購單');
+      fab.innerHTML = '<img src="' + SEAL + '" alt=""><b style="display:none">0</b>';
+      fab.addEventListener('click', function () { setOrder(true) });
+      var pill = document.querySelector('.header-cart-pill');
+      if (pill && pill.parentNode) pill.parentNode.insertBefore(fab, pill); else document.body.appendChild(fab);
+    }
+    window.scrollToOrderPanel = function () { setOrder(true) };
+    if (typeof window.closeSuccessModal === 'function') {
+      var origClose = window.closeSuccessModal;
+      window.closeSuccessModal = function () { var r = origClose.apply(this, arguments); setOrder(false); return r };
+    }
+    if (typeof window.renderCart === 'function') {
+      var origCart = window.renderCart;
+      window.renderCart = function () { var r = origCart.apply(this, arguments); try { cartChanged() } catch (e) {} return r };
+    }
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && orderOpen()) setOrder(false) });
+    window.addEventListener('message', function (e) {
+      var d = e.data; if (!d || typeof d !== 'object') return;
+      if (d.pe === 'open-order') setOrder(true);
+      else if (d.pe === 'close-order') setOrder(false);
+      else if (d.pe === 'cart-ping') cartChanged();
+    });
+    cartChanged();
+  }
+
   function install() {
     if (typeof window.renderBook !== 'function' || typeof window.turnPage !== 'function' || !$('bookSpread') || typeof BOOKS === 'undefined') return false;
     origRender = window.renderBook; origTurn = window.turnPage; origJump = window.jumpToSpread;
@@ -210,6 +327,7 @@
       paginate();
     };
     window.turnPage = turn;
+    setupV3();
     var ctr = document.querySelector('.book-controls');
     if (ctr && !ctr.querySelector('.pf-zoombtn')) {
       var zb = document.createElement('button'); zb.type = 'button'; zb.className = 'pf-zoombtn'; zb.textContent = '🔍 放大閱讀';

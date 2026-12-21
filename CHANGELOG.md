@@ -9,6 +9,13 @@
 - 莊園預約系統（Google Apps Script，官網內嵌）：https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec
 - 舊版莊園訂購單：https://script.google.com/macros/s/AKfycbyZ5w8V6ns2Ytmq96_t2FRlh6Q8CVMMHOxc3N7QtRk7NxgUG4miMS4LDydUSuYuCkHSOg/exec
 
+## 2026-12-21 23:50 ・ 火漆封蠟彈出式訂購單、線上典藏兩頁式翻書、放大閱讀兩頁式
+- 官網：菜單畫冊的放大閱讀在電腦版改為左右兩頁跨頁，換頁為書脊翻頁動畫；手機維持單頁。
+- 官網：「菜單畫冊」與「線上典藏」上方新增火漆封蠟按鈕（店主提供的圖案），按下全螢幕彈出莊園線上訂購單；旁邊購物車即時同步系統購物車的品項、份數與金額。
+- 新增 `img/seal/wax-seal-160.webp`、`wax-seal-320.webp`。
+- `apps-script/book-flip.html`／`book-flip-複製用.txt` 升級為 v3：標題改為「熊貓的釀酒莊園 · 線上典藏」、整頁不捲動並以兩頁式翻閱、訂購單改為彈出式視窗、與官網封蠟及購物車即時連動。
+- `apps-script/系統翻書效果-給Antigravity.md` 改寫為 v3 安裝說明。
+
 ## 2026-12-21 23:10 ・ 放大閱讀翻書、系統菜單書改為無捲軸翻頁書
 - 官網：菜單畫冊的放大閱讀模式換頁時加入翻頁動畫（以書邊為軸翻過、陰影與光澤），並預載前後頁；關閉放大後畫冊自動翻到同一頁。
 - `apps-script/book-flip.html`／`book-flip-複製用.txt` 升級為 v2：系統菜單書框內不再有捲軸，品項過多時自動分頁並顯示頁碼；保留真實翻頁動畫；新增「放大閱讀」全畫面模式（自動縮放到一整頁可完整閱讀，可翻頁、Esc 結束）。
