@@ -1,0 +1,83 @@
+<!-- 熊貓：世界美酒典藏／歐陸佳餚盛宴 真實翻頁效果（貼在 Index.html 的 </body> 正上方） -->
+<style>
+  .pf-leaf,.pf-under{position:absolute;top:0;bottom:0;width:50%;z-index:20;pointer-events:none}
+  .pf-leaf{transform-style:preserve-3d;transition:transform .78s cubic-bezier(.45,.05,.25,1)}
+  .pf-leaf.pf-next{left:50%;transform-origin:0 50%}
+  .pf-leaf.pf-prev{left:0;transform-origin:100% 50%}
+  .pf-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .pf-face>.book-page{height:100%;box-sizing:border-box;border:0!important}
+  .pf-back{transform:rotateY(180deg)}
+  .pf-face::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .78s ease}
+  .pf-next .pf-front::after{background:linear-gradient(90deg,rgba(40,25,10,.38),rgba(40,25,10,.06) 35%,transparent 70%)}
+  .pf-next .pf-back::after{background:linear-gradient(270deg,rgba(40,25,10,.38),rgba(40,25,10,.06) 35%,transparent 70%)}
+  .pf-prev .pf-front::after{background:linear-gradient(270deg,rgba(40,25,10,.38),rgba(40,25,10,.06) 35%,transparent 70%)}
+  .pf-prev .pf-back::after{background:linear-gradient(90deg,rgba(40,25,10,.38),rgba(40,25,10,.06) 35%,transparent 70%)}
+  .pf-leaf.pf-mid .pf-face::after{opacity:1}
+  .pf-under{overflow:hidden}
+  .pf-under>.book-page{height:100%;box-sizing:border-box}
+  .pf-under.pf-l{left:0}.pf-under.pf-r{left:50%}
+  .pf-under::after{content:"";position:absolute;inset:0;background:rgba(30,18,6,0);transition:background .78s ease}
+  .pf-under.pf-dim::after{background:rgba(30,18,6,.18)}
+  .pf-solo{position:absolute;inset:0;z-index:20;pointer-events:none;transform-origin:0 50%;transition:transform .7s cubic-bezier(.45,.05,.25,1),opacity .7s ease;backface-visibility:hidden;background:var(--parchment-100,#fbf4e2);overflow:hidden;box-shadow:8px 0 24px rgba(0,0,0,.25)}
+  .pf-solo>.book-page{border:0!important}
+  .book-spread.pf-busy{perspective:2400px}
+  @media (prefers-reduced-motion: reduce){.pf-leaf,.pf-solo{transition:none}}
+</style>
+<script>
+(function () {
+  var busy = false;
+  function clonePage(sel) {
+    var el = document.querySelector('#bookSpread ' + sel);
+    if (!el) return null;
+    var c = el.cloneNode(true);
+    c.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id') });
+    if (c.id) c.removeAttribute('id');
+    var src = el.querySelector('.page-ornament-frame'), dst = c.querySelector('.page-ornament-frame');
+    if (src && dst) dst.scrollTop = src.scrollTop;
+    return c;
+  }
+  function wrap(cls, page) { var d = document.createElement('div'); d.className = cls; if (page) d.appendChild(page); return d }
+  function pageFlip(dir) {
+    var spread = document.getElementById('bookSpread');
+    if (!spread || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    spread.querySelectorAll('.pf-leaf,.pf-under,.pf-solo').forEach(function (n) { n.remove() });
+    var single = getComputedStyle(spread).gridTemplateColumns.split(' ').length < 2;
+    var oldL = clonePage('.book-page-left'), oldR = clonePage('.book-page-right');
+    var h = spread.offsetHeight;
+    /* renderBook() runs right after this call; build the leaf once the new pages are in place */
+    Promise.resolve().then(function () {
+      spread.classList.add('pf-busy');
+      if (single) {
+        var solo = wrap('pf-solo'); solo.appendChild(oldL); solo.appendChild(oldR); solo.style.height = h + 'px';
+        spread.appendChild(solo);
+        requestAnimationFrame(function () { requestAnimationFrame(function () {
+          solo.style.transform = dir === 'next' ? 'rotateY(-100deg)' : 'rotateY(100deg)'; solo.style.transformOrigin = dir === 'next' ? '0 50%' : '100% 50%'; solo.style.opacity = '0';
+        }) });
+        setTimeout(function () { solo.remove(); spread.classList.remove('pf-busy') }, 760);
+        return;
+      }
+      var newL = clonePage('.book-page-left'), newR = clonePage('.book-page-right');
+      var next = dir === 'next';
+      var under = wrap('pf-under ' + (next ? 'pf-l' : 'pf-r'), next ? oldL : oldR);
+      var leaf = wrap('pf-leaf ' + (next ? 'pf-next' : 'pf-prev'));
+      leaf.appendChild(wrap('pf-face pf-front', next ? oldR : oldL));
+      leaf.appendChild(wrap('pf-face pf-back', next ? newL : newR));
+      spread.appendChild(under); spread.appendChild(leaf);
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        leaf.classList.add('pf-mid'); under.classList.add('pf-dim');
+        leaf.style.transform = next ? 'rotateY(-180deg)' : 'rotateY(180deg)';
+        setTimeout(function () { leaf.classList.remove('pf-mid') }, 420);
+      }) });
+      setTimeout(function () { leaf.remove(); under.remove(); spread.classList.remove('pf-busy') }, 820);
+    });
+  }
+  function install() {
+    if (typeof window.triggerFlipAnimation !== 'function' || !document.getElementById('bookSpread')) return false;
+    window.triggerFlipAnimation = pageFlip;
+    return true;
+  }
+  function boot(n) { if (install() || n <= 0) return; setTimeout(function () { boot(n - 1) }, 100) }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { boot(50) });
+  else boot(50);
+})();
+</script>

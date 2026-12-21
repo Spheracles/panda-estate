@@ -501,7 +501,7 @@
     if (has('招牌', '必點', '推薦菜', '主廚')) return { text: '主廚推薦的莊園招牌料理：', act: 'present', items: P ? pick(P.ITEMS.filter(x => x.sec === 'sig'), 4) : null, then: 'ch2:sig' };
     if (has('分享', '兩個人', '雙人', '拼盤')) return { text: '兩人分享的室內樂餐盤：', act: 'present', items: P ? P.ITEMS.filter(x => x.sec === 'share') : null, then: 'ch2:share' };
     if (has('吃', '餐點', '食物', '料理', '主餐', '肚子', '餓')) return { text: '第二冊《歐陸佳餚盛宴》有 102 道料理。先為您推薦幾道：', act: 'present', items: P ? pick(P.ITEMS.filter(x => x.food && x.note && x.note.includes('★')), 4) : null, then: 'vol:2' };
-    if (has('畫冊', '紙本', '原始菜單', '翻閱')) return { text: '兩冊紙本菜單都在菜單畫冊，點一下就能放大。', act: 'read', go: [['看菜單畫冊', 'go:book']], then: 'go:book' };
+    if (has('畫冊', '紙本', '原始菜單', '翻閱')) return { text: '兩冊紙本菜單都在菜單畫冊，就在預約系統旁邊，可以像真的書一樣一頁頁翻，按「放大閱讀」看細節。', act: 'read', go: [['看菜單畫冊', 'go:book']], then: 'go:book' };
     // drinks by flavor
     const fl = Object.keys(FLAV).find(f => FLAV[f].some(w => s.includes(w)));
     if (fl && P && has('酒', '喝', '推薦', '調酒', '來一杯', fl)) {

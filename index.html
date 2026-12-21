@@ -217,14 +217,60 @@ textarea{min-height:84px;resize:vertical}
 .sess span{color:var(--gold);font-size:15px}
 .sess p{margin:6px 0 0;font-size:14px;color:var(--mute)}
 
-/* gallery */
-#book{background:var(--green)}
-.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px}
-.rail button{flex:none;scroll-snap-align:start;border:1px solid rgba(212,173,91,.5);background:none;padding:0;border-radius:4px;overflow:hidden;width:220px}
-.rail img{width:100%;height:310px;object-fit:cover}
-.rail span{display:block;font-size:13px;padding:6px;color:var(--mute)}
-.railnav{display:flex;gap:10px;justify-content:flex-end;margin-bottom:10px}
-.railnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-size:20px}
+/* gallery: flipbook beside the booking system */
+.ordgrid{width:min(1480px,calc(100vw - 24px));margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start}
+.ordgrid .sysfull{width:100%;min-width:0}
+@media(min-width:1100px){.ordgrid{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}.fbcol{position:sticky;top:84px}}
+.fbcol{scroll-margin-top:80px;min-width:0;border-radius:12px;border:2px solid transparent;background:radial-gradient(ellipse at 50% 0,rgba(240,213,149,.10),transparent 60%) padding-box,linear-gradient(#0f281d,#0a1b13) padding-box,var(--metalbar,linear-gradient(#e9c877,#8f6420)) border-box;box-shadow:0 20px 50px rgba(0,0,0,.5);padding:16px 18px 14px}
+.fbhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.fbhead h3{margin:0;font-size:24px;letter-spacing:.08em;color:var(--gold2)!important;-webkit-text-fill-color:var(--gold2)!important;-webkit-text-stroke:0!important;text-shadow:0 1px 2px rgba(0,0,0,.6)!important;background:none!important}
+.fbcol button,.fbcol select,.fbcol small,.fbcap,.fbhint{-webkit-text-stroke:0!important;text-shadow:none!important}
+.fbhead small{display:block;font-size:13px;color:var(--gold);letter-spacing:.12em;font-style:italic}
+.fbvol{display:flex;gap:6px}
+.fbvol button{border:1px solid rgba(212,173,91,.6);background:transparent;color:var(--gold2);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:38px}
+.fbvol button[aria-pressed=true]{background:var(--metalbar);color:#1d1206;border-color:#fff0bd}
+.fbstage{position:relative;margin:16px auto 12px;padding:6px 10px 14px;overflow:hidden}
+.fb{position:relative;margin:0 auto;width:100%;aspect-ratio:1.415;perspective:2600px;transition:transform .7s cubic-bezier(.45,.05,.25,1);touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
+.fb:focus-visible{box-shadow:0 0 0 2px var(--gold2)}
+.fb.closed{transform:translateX(-25%)}
+.fb:not(.single){max-width:860px}
+.fb.single{aspect-ratio:.7076;max-width:420px}
+.fb.single.closed{transform:none}
+.fbp{position:absolute;top:0;bottom:0;width:50%;background:#f3e7c9;cursor:pointer}
+.fbp img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;border-radius:inherit}
+.fbp.l{left:0;border-radius:5px 0 0 5px;box-shadow:-2px 2px 0 #e6d6b2,-4px 4px 0 #cdb88c,-6px 6px 0 #b59c6a,0 18px 34px rgba(0,0,0,.55)}
+.fbp.r{left:50%;border-radius:0 5px 5px 0;box-shadow:2px 2px 0 #e6d6b2,4px 4px 0 #cdb88c,6px 6px 0 #b59c6a,0 18px 34px rgba(0,0,0,.55)}
+.fbp::after{content:"";position:absolute;top:0;bottom:0;width:16%;pointer-events:none}
+.fbp.l::after{right:0;background:linear-gradient(90deg,transparent,rgba(40,24,8,.10) 60%,rgba(30,18,6,.38))}
+.fbp.r::after{left:0;background:linear-gradient(270deg,transparent,rgba(40,24,8,.10) 60%,rgba(30,18,6,.38))}
+.fbp.empty{visibility:hidden}
+.fb.single .fbp.l{display:none}.fb.single .fbp.r{left:0;width:100%;border-radius:5px}.fb.single .fbp.r::after{width:7%}
+.fbleaf{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;transition:transform .86s cubic-bezier(.45,.05,.25,1);z-index:6;pointer-events:none}
+.fbleaf.n{left:50%;transform-origin:0 50%}.fbleaf.p{left:0;transform-origin:100% 50%}
+.fb.single .fbleaf{left:0;width:100%;transform-origin:0 50%}
+.fbface{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#f3e7c9}
+.fbface img{display:block;width:100%;height:100%;object-fit:cover}
+.fbface.b{transform:rotateY(180deg)}
+.fbface::after{content:"";position:absolute;inset:0;opacity:.15;transition:opacity .86s ease;pointer-events:none}
+.fbleaf.n .fbface.f::after,.fbleaf.p .fbface.b::after,.fb.single .fbface.f::after{background:linear-gradient(90deg,rgba(30,18,6,.55),rgba(30,18,6,.12) 30%,rgba(255,250,235,.18) 70%,rgba(30,18,6,.25))}
+.fbleaf.n .fbface.b::after,.fbleaf.p .fbface.f::after{background:linear-gradient(270deg,rgba(30,18,6,.55),rgba(30,18,6,.12) 30%,rgba(255,250,235,.18) 70%,rgba(30,18,6,.25))}
+.fbleaf.mid .fbface::after{opacity:1}
+.fbleaf.mid .fbface{box-shadow:0 12px 26px rgba(0,0,0,.42)}
+.fbunder{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;z-index:5;pointer-events:none;background:#f3e7c9}
+.fbunder img{display:block;width:100%;height:100%;object-fit:cover}
+.fbunder.l{left:0;border-radius:5px 0 0 5px}.fbunder.r{left:50%;border-radius:0 5px 5px 0}
+.fbunder::after{content:"";position:absolute;inset:0;background:rgba(20,12,4,0);transition:background .86s ease}
+.fbunder.dim::after{background:rgba(20,12,4,.22)}
+.fbnav{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:10px;align-items:center}
+.fbnav>button{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-size:22px;cursor:pointer}
+.fbnav>button:disabled{opacity:.3;cursor:default}
+.fbmid{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.fbcap{font-size:14px;color:var(--gold2);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.fbtools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.fbtools select,.fbtools button{font:inherit;font-size:13px;min-height:34px;border-radius:999px;border:1px solid rgba(212,173,91,.6);background:#0a1b13;color:var(--gold2);padding:4px 12px;max-width:230px;cursor:pointer}
+.fbhint{margin:8px 0 0;text-align:center;font-size:12.5px;color:var(--mute)}
+@media(max-width:860px){.fbcol{margin:0 12px;padding:14px 12px 12px}.fbhead h3{font-size:21px}}
+@media (prefers-reduced-motion: reduce){.fb,.fbleaf{transition:none}}
 dialog{border:1px solid var(--gold);background:#0a1b13;color:var(--text);padding:0;max-width:none;width:min(96vw,1100px);border-radius:6px}
 dialog::backdrop{background:rgba(0,0,0,.8)}
 .zv{position:relative;height:min(84vh,1400px);overflow:hidden;touch-action:none;cursor:grab;background:#06110c;user-select:none}
@@ -507,6 +553,23 @@ body.sysmax{overflow:hidden}body.sysmax #butler,body.sysmax #bchat{display:none!
       <div class="cta" style="margin-top:14px"><button class="btn" id="copyList" type="button" style="color:var(--green2);border-color:var(--green2)">複製清單</button><button class="btn" id="clearList" type="button" style="color:#7a6446;border-color:#cdb27a">清空</button></div>
     </div>
   </div>
+  <div class="ordgrid">
+  <div class="fbcol" id="book" role="region" aria-label="菜單畫冊">
+    <div class="fbhead">
+      <div><h3>菜單畫冊</h3><small>The Printed Cellar Book</small></div>
+      <div class="fbvol" role="group" aria-label="選擇冊別"><button type="button" data-fbvol="0" aria-pressed="true">第一冊 酒單</button><button type="button" data-fbvol="1" aria-pressed="false">第二冊 餐點</button></div>
+    </div>
+    <div class="fbstage"><div class="fb closed" id="fb" tabindex="0" aria-roledescription="翻頁書" aria-label="菜單畫冊，按左右方向鍵翻頁">
+      <div class="fbp l"><img alt=""></div><div class="fbp r"><img alt=""></div>
+    </div></div>
+    <div class="fbnav">
+      <button type="button" id="fbPrev" aria-label="上一頁">‹</button>
+      <div class="fbmid"><div class="fbcap" id="fbCap" aria-live="polite"></div>
+        <div class="fbtools"><select id="fbJump" aria-label="跳到頁面"></select><button type="button" id="fbZoom">🔍 放大閱讀</button></div></div>
+      <button type="button" id="fbNext" aria-label="下一頁">›</button>
+    </div>
+    <p class="fbhint">點右頁往後翻、點左頁往前翻；手機可左右滑動。</p>
+  </div>
   <div class="sysfull" id="checkout">
     <div class="syslaunch">
       <img src="img/logo/panda-estate-logo-256.webp" alt="" width="88" height="88">
@@ -521,13 +584,6 @@ body.sysmax{overflow:hidden}body.sysmax #butler,body.sysmax #bchat{display:none!
     </div>
     <p class="sysalt">系統沒有出現？<a href="https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec" target="_blank" rel="noopener">點這裡在新分頁開啟</a></p>
   </div>
-</section>
-
-<section id="book">
-  <div class="wrap">
-    <div class="shead"><h2>菜單畫冊</h2><div class="orn">The Printed Cellar Book</div><p>兩冊紙本菜單的完整頁面，點選即可放大閱讀。</p></div>
-    <div class="railnav"><button id="prev" aria-label="上一頁">‹</button><button id="next" aria-label="下一頁">›</button></div>
-    <div class="rail" id="rail"></div>
   </div>
 </section>
 
@@ -768,10 +824,6 @@ $('#clearList').addEventListener('click',()=>{cart={};saveCart()});
 const cap1=n=>{const s=SECTIONS.find(x=>x.page===n);return s?s.zh:({1:'莊園品牌封面',2:'莊園序言',3:'目錄與風味指南',5:'威士忌篇',10:'透明烈酒篇',14:'琴酒篇',17:'甘蔗烈酒篇',22:'龍舌蘭篇',24:'葡萄酒與果園篇',31:'北境草本與開胃酒篇',34:'蘭姆・卡夏莎・古拉索・龍舌蘭',35:'葡萄酒系列',42:'伏特加・柯倫・琴酒',43:'總覽',44:'封底',45:'封底'})[n]||'酒單'};
 const cap2=n=>({1:'第二冊封面',2:'品牌故事與餐飲理念',3:'招牌料理 I',4:'招牌料理 II',6:'佐酒小食 II',8:'冷盤與前菜 II',12:'義大利麵與燉飯 II',14:'主餐與排餐 II',20:'世界美酒餐搭指南'})[n]||(SECTIONS2.find(x=>x.page===n)||{}).zh||'餐點';
 const PAGES=[...Array.from({length:45},(_,i)=>({src:`img/pages/p${pad(i+1)}.jpg`,cap:`第一冊 P${pad(i+1)} · ${cap1(i+1)}`})),...Array.from({length:20},(_,i)=>({src:`img/v2/p${pad(i+1)}.jpg`,cap:`第二冊 P${pad(i+1)} · ${cap2(i+1)}`}))];
-$('#rail').innerHTML=PAGES.map((p,i)=>`<button data-p="${i}"><img loading="lazy" src="${p.src}" alt="${p.cap}"><span>${p.cap}</span></button>`).join('');
-const rail=$('#rail');
-$('#prev').addEventListener('click',()=>rail.scrollBy({left:-rail.clientWidth*.8,behavior:'smooth'}));
-$('#next').addEventListener('click',()=>rail.scrollBy({left:rail.clientWidth*.8,behavior:'smooth'}));
 let cur=0;const dlg=$('#dlg'),zv=$('#zv'),zi=$('#dImg');
 /* zoom viewer: image is resized (not CSS-scaled) so it stays sharp; HD page swapped in after load */
 const Z={s:1,fit:1,x:0,y:0,nw:1055,nh:1491};
@@ -800,10 +852,77 @@ const pUp=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size)zv.c
 zv.addEventListener('pointerup',pUp);zv.addEventListener('pointercancel',pUp);
 $('#zIn').addEventListener('click',()=>{zv.classList.add('used');zTo(Z.s*1.4)});$('#zOut').addEventListener('click',()=>zTo(Z.s/1.4));$('#zFit').addEventListener('click',zFit);
 addEventListener('resize',()=>{if(dlg.open)zFit()});
-rail.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;show(+b.dataset.p);try{dlg.showModal()}catch(err){dlg.setAttribute('open','')}requestAnimationFrame(zFit)});
+const openZoom=n=>{show(n);try{dlg.showModal()}catch(err){dlg.setAttribute('open','')}requestAnimationFrame(zFit)};
 $('#dPrev').addEventListener('click',()=>show(cur-1));$('#dNext').addEventListener('click',()=>show(cur+1));$('#dClose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);if(e.key==='+'||e.key==='=')zTo(Z.s*1.4);if(e.key==='-')zTo(Z.s/1.4);if(e.key==='0')zFit()});
-rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')$('#prev').click();if(e.key==='ArrowRight')$('#next').click()});
+/* ---------- flipbook (菜單畫冊) ---------- */
+(()=>{const fb=$('#fb');if(!fb)return;
+  const VOLS=[{a:0,n:45},{a:45,n:20}];
+  const pL=fb.querySelector('.fbp.l'),pR=fb.querySelector('.fbp.r'),imgL=pL.querySelector('img'),imgR=pR.querySelector('img');
+  const RM=matchMedia('(prefers-reduced-motion: reduce)');
+  const T=860;
+  let vol=0,view=0,busy=false,single=false;
+  const isSingle=()=>fb.parentElement.clientWidth<520;
+  /* a view lists the global page indexes shown as [left,right]; single mode shows one page per view */
+  const views=()=>{const V=VOLS[vol],out=[];if(single){for(let i=0;i<V.n;i++)out.push([null,V.a+i]);return out}
+    out.push([null,V.a]);for(let i=1;i<V.n;i+=2)out.push([V.a+i,i+1<V.n?V.a+i+1:null]);return out};
+  const capOf=i=>PAGES[i].cap.replace(/^第[一二]冊 /,'');
+  const set=(im,box,i)=>{box.classList.toggle('empty',i==null);if(i!=null){im.src=PAGES[i].src;im.alt=PAGES[i].cap}else{im.removeAttribute('src');im.alt=''}};
+  const preload=v=>{const V=views()[v];if(V)V.forEach(i=>{if(i!=null){const m=new Image();m.src=PAGES[i].src}})};
+  function paint(){const V=views(),[l,r]=V[view];set(imgL,pL,l);set(imgR,pR,r);
+    fb.classList.toggle('closed',!single&&view===0);
+    $('#fbPrev').disabled=view===0;$('#fbNext').disabled=view===V.length-1;
+    $('#fbCap').textContent=[l,r].filter(i=>i!=null).map(capOf).join('　｜　');
+    $('#fbJump').value=String(view);preload(view+1);preload(view-1)}
+  function fillJump(){$('#fbJump').innerHTML=views().map((v,k)=>`<option value="${k}">${capOf(v[1]!=null?v[1]:v[0])}</option>`).join('')}
+  const img=i=>i==null?'':`<img src="${PAGES[i].src}" alt="">`;
+  const el=(c,h)=>{const d=document.createElement('div');d.className=c;d.innerHTML=h;return d};
+  const drop=n=>{if(n&&n.parentNode)n.parentNode.removeChild(n)};
+  function go(to){const V=views();if(busy||to<0||to>=V.length||to===view)return;
+    const from=V[view],dest=V[to],next=to>view;
+    if(RM.matches){view=to;paint();return}
+    busy=true;fb.querySelectorAll('.fbleaf,.fbunder').forEach(drop);
+    let leaf,under=null,end;
+    if(single){
+      if(next){leaf=el('fbleaf',`<div class="fbface f">${img(from[1])}</div><div class="fbface b"></div>`);view=to;paint();end='rotateY(-180deg)'}
+      else{leaf=el('fbleaf',`<div class="fbface f">${img(dest[1])}</div><div class="fbface b"></div>`);leaf.style.transition='none';leaf.style.transform='rotateY(-180deg)';end='rotateY(0deg)'}
+    }else if(next){
+      /* leaf = current right page turning over to become the next left page */
+      leaf=el('fbleaf n',`<div class="fbface f">${img(from[1])}</div><div class="fbface b">${img(dest[0])}</div>`);
+      under=el('fbunder l',img(from[0]));if(from[0]==null)under.style.visibility='hidden';
+      view=to;paint();pL.style.visibility='hidden';end='rotateY(-180deg)';
+    }else{
+      /* leaf = current left page turning back to become the previous right page */
+      leaf=el('fbleaf p',`<div class="fbface f">${img(from[0])}</div><div class="fbface b">${img(dest[1])}</div>`);
+      under=el('fbunder r',img(from[1]));if(from[1]==null)under.style.visibility='hidden';
+      view=to;paint();pR.style.visibility='hidden';end='rotateY(180deg)';
+    }
+    if(under)fb.appendChild(under);fb.appendChild(leaf);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      leaf.style.transition='';leaf.classList.add('mid');if(under)under.classList.add('dim');
+      leaf.style.transform=end;setTimeout(()=>leaf.classList.remove('mid'),T*.55)}));
+    setTimeout(()=>{pL.style.visibility='';pR.style.visibility='';drop(leaf);drop(under);if(single&&!next){view=to;paint()}busy=false},T+20)}
+  function relayout(){const s=isSingle();if(s===single&&fb.dataset.ready)return;
+    const cur=views()[view]||[null,VOLS[vol].a],anchor=cur[1]!=null?cur[1]:cur[0];
+    single=s;fb.classList.toggle('single',single);fb.dataset.ready='1';
+    view=Math.max(0,views().findIndex(v=>v.includes(anchor)));fillJump();paint()}
+  document.querySelectorAll('[data-fbvol]').forEach(b=>b.addEventListener('click',()=>{const v=+b.dataset.fbvol;if(v===vol||busy)return;vol=v;view=0;
+    document.querySelectorAll('[data-fbvol]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));fillJump();paint()}));
+  $('#fbPrev').addEventListener('click',()=>go(view-1));$('#fbNext').addEventListener('click',()=>go(view+1));
+  $('#fbJump').addEventListener('change',e=>go(+e.target.value));
+  $('#fbZoom').addEventListener('click',()=>{const v=views()[view];openZoom(v[1]!=null?v[1]:v[0])});
+  fb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(view-1)}if(e.key==='ArrowRight'){e.preventDefault();go(view+1)}});
+  let px=null,py=0,lastTap=0;
+  fb.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY});
+  fb.addEventListener('pointerup',e=>{if(px==null)return;const dx=e.clientX-px,dy=e.clientY-py;px=null;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){go(view+(dx<0?1:-1));return}
+    if(Math.abs(dx)>8||Math.abs(dy)>8)return;
+    const now=Date.now();if(now-lastTap<320)return;lastTap=now;
+    const r=fb.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
+    if(single)go(view+(x<.3?-1:1));else if(fb.classList.contains('closed'))go(1);else go(view+(x<.5?-1:1))});
+  if(window.ResizeObserver)new ResizeObserver(()=>relayout()).observe(fb.parentElement);else addEventListener('resize',relayout);
+  relayout();
+})();
 
 renderTonight();renderWeek();renderMenu();renderCart();renderSessions();
 window.PE={ITEMS,byId,STYLES,styleOn,DAYNAME,SESS,WD,

@@ -9,6 +9,14 @@
 - 莊園預約系統（Google Apps Script，官網內嵌）：https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec
 - 舊版莊園訂購單：https://script.google.com/macros/s/AKfycbyZ5w8V6ns2Ytmq96_t2FRlh6Q8CVMMHOxc3N7QtRk7NxgUG4miMS4LDydUSuYuCkHSOg/exec
 
+## 2026-12-21 21:50 ・ 菜單畫冊移到預約系統旁、真實翻書效果
+- 官網：「菜單畫冊」從頁尾移到「訂位與點餐」區，與預約系統（世界美酒典藏）左右並列；系統變窄後訂購單自動排到下方。手機與窄螢幕改為畫冊在上、系統在下。
+- 官網：菜單畫冊改為翻頁書（闔起的封面、左右兩頁、以書脊為軸的翻頁動畫與陰影；點頁、按鈕、方向鍵、章節選單、手機滑動皆可翻頁；放大閱讀沿用高解析檢視）。手機一次一頁。
+- 管家：畫冊相關回覆改為說明新位置與翻頁方式。
+- 新增 `apps-script/book-flip.html`、`book-flip-複製用.txt`、`系統翻書效果-給Antigravity.md`：系統內的世界美酒典藏／歐陸佳餚盛宴換頁改為真實翻書動畫。
+- `訂購單與畫冊並列-給Antigravity.md` 改為作廢說明（與店主實際需求相反，請勿套用），移除其預覽圖。
+- 新增 `docs/菜單畫冊並列與翻書預覽.png`。
+
 ## 2026-12-21 21:30 ・ 管家輸入框可拖曳、訂購單與畫冊並列
 - 熊貓管家：輸入框上方新增金色拖曳把手，上下拖曳調整輸入框高度（最高約對話框 70%），雙擊還原、方向鍵可微調，高度會記住；空白時不再被提示文字撐高；對話框變高時自動保持在畫面內。電腦與手機實測通過。
 - 新增 `apps-script/訂購單與畫冊並列-給Antigravity.md` 與預覽圖：預約系統在 861～1120px 寬時，訂購單改排在畫冊右側並跟著捲動（原本會掉到畫冊下方）。本機 900／1000／1100px 實測通過。
