@@ -9,7 +9,7 @@
 - 莊園預約系統（Google Apps Script，官網內嵌）：https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec
 - 舊版莊園訂購單：https://script.google.com/macros/s/AKfycbyZ5w8V6ns2Ytmq96_t2FRlh6Q8CVMMHOxc3N7QtRk7NxgUG4miMS4LDydUSuYuCkHSOg/exec
 
-## 2026-12-22 01:40 ・ 線上典藏 v4：舒適字級、放大閱讀中直接彈出訂購單
+## 2026-12-22 01:20 ・ 線上典藏 v4：舒適字級、放大閱讀中直接彈出訂購單
 - `apps-script/book-flip.html`／`book-flip-複製用.txt` 升級為 v4：書內字級不再縮小並全面放大（說明約 16px、描述約 15px），版面不足時多分頁、篇章介紹過長自動接續下一頁；頁面不夠寬時自動改單頁。
 - 放大閱讀模式中，訂購單、成功視窗與提示改到最上層，按購物車／客製需求／官網封蠟會直接彈出訂購單。
 - 頁碼列改為精簡顯示，不再出現「第 1 / …」截斷；手機只顯示頁碼。
