@@ -1,4 +1,4 @@
-<!-- 熊貓：線上典藏 v3（整頁不捲動、兩頁式翻書、放大閱讀、火漆封蠟彈出式訂購單）｜貼在 Index.html 的 </body> 正上方 -->
+<!-- 熊貓：線上典藏 v4（整頁不捲動、舒適字級、兩頁式翻書、放大閱讀、火漆封蠟彈出式訂購單）｜貼在 Index.html 的 </body> 正上方 -->
 <style>
   /* pages never scroll: long lists are split into extra book pages */
   .book-spread.pf-on{min-height:0!important;grid-template-rows:minmax(0,1fr)}
@@ -54,7 +54,7 @@
   html.pf-fit .chapter-ribbon,html.pf-fit .book-controls{flex:none;margin:0}
   html.pf-fit .workspace>*,html.pf-fit .storybook-stage>*{min-width:0;max-width:100%}
   html.pf-fit .chapter-ribbon{overflow-x:auto;flex-wrap:nowrap}
-  html.pf-fit .spread-indicator{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+  html.pf-fit .spread-indicator{flex:1 1 auto;min-width:0;overflow:hidden;text-align:center}
   html.pf-fit .book-controls{flex-wrap:nowrap}
   html.pf-fit .nav-flip-btn{flex:none}
   html.pf-fit .book-wrapper{flex:1;min-height:0;overflow:hidden;display:flex;align-items:flex-start;justify-content:center;margin:0}
@@ -80,6 +80,37 @@
     .pf-zoombtn{padding:5px 9px;font-size:.8rem}
     html.pf-fit .brand-title{font-size:1rem}
   }
+  /* v4：舒適閱讀字級 */
+  html.pf-fit .book-leather-cover{max-width:1240px;margin:0 auto}
+  html.pf-fit .story-title{font-size:1.6rem}
+  html.pf-fit .story-subtitle{font-size:1rem}
+  html.pf-fit .chapter-badge{font-size:.78rem}
+  html.pf-fit .illustration-medallion{width:118px!important;height:118px!important;margin:4px auto 12px!important}
+  html.pf-fit .illustration-medallion>*{max-width:76%;max-height:76%}
+  html.pf-fit .story-narrative{font-size:1.02rem;line-height:1.85;margin-top:6px!important}
+  html.pf-fit .story-meta-box{margin-top:4px!important}
+  html.pf-fit .story-meta-box{font-size:.92rem;line-height:1.7}
+  html.pf-fit .story-meta-label{font-size:.8rem}
+  html.pf-fit .page-footer-num{font-size:.82rem}
+  html.pf-fit .right-page-heading{font-size:1.12rem}
+  html.pf-fit .menu-card{padding:12px 14px}
+  html.pf-fit .menu-card-name{font-size:1.08rem}
+  html.pf-fit .menu-card-en{font-size:.86rem}
+  html.pf-fit .menu-card-price{font-size:.9rem}
+  html.pf-fit .menu-card-desc{font-size:.95rem;line-height:1.6}
+  html.pf-fit .flavor-tag{font-size:.8rem;padding:2px 8px}
+  html.pf-fit .btn-mini{font-size:.86rem;padding:5px 11px}
+  html.pf-fit .toc-row{font-size:.96rem;padding:9px 12px}
+  html.pf-fit .toc-page-tag{font-size:.82rem}
+  html.pf-fit .book-controls{min-height:58px;box-sizing:border-box}
+  html.pf-fit .spread-indicator{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35;font-size:.86rem}
+  .book-spread.pf-compact .illustration-medallion{width:84px!important;height:84px!important;margin:2px auto 8px!important}
+  .book-spread.pf-compact .story-divider{margin:4px 0!important}
+  /* 放大閱讀時也能直接彈出訂購單 */
+  html.pf-ord .order-panel{z-index:10001!important}
+  html.pf-ord .pf-ord-back{z-index:10000}
+  html.pf-fit .toast{z-index:10002}
+  html.pf-fit .modal-backdrop{z-index:10003}
   /* v3：莊園線上訂購單改為彈出視窗 */
   html.pf-fit .order-panel{display:none!important}
   html.pf-ord .order-panel{display:block!important;position:fixed!important;z-index:80;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,94vw);max-height:92vh!important;overflow-y:auto!important;margin:0!important;box-shadow:0 30px 80px rgba(0,0,0,.6)}
@@ -101,7 +132,7 @@
   var CORNERS = '<span class="page-corner pc-tl"></span><span class="page-corner pc-tr"></span><span class="page-corner pc-bl"></span><span class="page-corner pc-br"></span>';
   function $(id) { return document.getElementById(id) }
   function zoomed() { return document.body.classList.contains('pf-zoom') }
-  function single() { return zoomed() ? innerWidth < 1100 : innerWidth <= 640 }
+  function single() { return !!S.single }
   function nViews() { return single() ? S.pages.length : Math.ceil(S.pages.length / 2) }
 
   /* split the right page's list into as many pages as needed so nothing ever scrolls */
@@ -109,7 +140,6 @@
     var spread = $('bookSpread'), L = $('leftPageContent'), R = $('rightPageContent');
     if (!spread || !L || !R) return;
     spread.classList.add('pf-on');
-    spread.classList.toggle('pf-single', single());
     var story = L.innerHTML;
     var list = R.querySelector('.menu-items-scroll, .toc-grid');
     var head = R.querySelector('.right-page-header'), foot = R.querySelector('.page-footer-num');
@@ -117,34 +147,44 @@
     var items = list ? Array.prototype.map.call(list.children, function (n) { return n.outerHTML }) : null;
     var listCls = list ? list.className : '';
     var rightAll = R.innerHTML;
-    /* page height: tall enough for the story page, and in 放大閱讀 fill the screen */
-    spread.style.height = 'auto';
-    R.innerHTML = '';
-    L.innerHTML = story;
-    /* fit the whole book on screen: shrink the scale until the story page fits, then use all the height.
-       Sizes are measured on screen, and a 1000px probe gives the CSS-px-to-screen ratio under zoom. */
     var wrapEl = document.querySelector('.book-wrapper'), cover = $('bookCover');
-    var H = Math.max(620, L.parentElement.offsetHeight);
-    if (wrapEl && cover && document.documentElement.classList.contains('pf-fit')) {
-      wrapEl.classList.remove('pf-tall');
-      var avail = 0, z = zoomed() ? (S.zW || 1) : 1, hv = 0, extraV = 0, zMin = single() ? 0.66 : 0.74;
-      for (var k = 0; k < 6; k++) {
-        document.body.style.setProperty('--pf-z', z);
-        spread.style.height = 'auto';
-        avail = wrapEl.getBoundingClientRect().bottom - cover.getBoundingClientRect().top - 12;
-        hv = L.parentElement.getBoundingClientRect().height;
-        extraV = cover.getBoundingClientRect().height - spread.getBoundingClientRect().height;
-        if (hv + extraV <= avail || z <= zMin) break;
-        z = Math.max(zMin, z * avail / (hv + extraV) * 0.98);
-      }
+    var fit = wrapEl && cover && document.documentElement.classList.contains('pf-fit');
+    /* reading size never shrinks: 1 normally, larger in 放大閱讀. Two pages side by side only when each page stays comfortably wide. */
+    var z = zoomed() ? (S.zW || 1) : 1;
+    document.body.style.setProperty('--pf-z', z);
+    S.single = innerWidth <= 640 || (wrapEl ? wrapEl.clientWidth / z < 720 : false);
+    spread.classList.toggle('pf-single', S.single);
+    var H = 620;
+    if (fit) {
+      R.innerHTML = ''; L.innerHTML = '';
+      spread.style.height = 'auto';
+      var avail = wrapEl.getBoundingClientRect().bottom - cover.getBoundingClientRect().top - 12;
+      var extraV = cover.getBoundingClientRect().height - spread.getBoundingClientRect().height;
       spread.style.height = '1000px';
       var ratio = spread.getBoundingClientRect().height / 1000 || 1;
-      var targetCss = Math.floor((avail - extraV - 4) / ratio), storyCss = Math.ceil(hv / ratio);
-      H = Math.max(300, targetCss, storyCss);
-      if (storyCss > targetCss) wrapEl.classList.add('pf-tall');
+      H = Math.max(320, Math.floor((avail - extraV - 4) / ratio));
     }
     spread.style.height = H + 'px';
-    var pages = [story];
+    var probe = L;
+    var fits = function () { return probe.scrollHeight <= probe.clientHeight + 1 };
+    /* story page: if it is taller than one page, carry the later blocks onto the next page */
+    var pages = [];
+    spread.classList.remove('pf-compact');
+    probe.innerHTML = story;
+    if (!fits()) { spread.classList.add('pf-compact'); if (!fits()) spread.classList.remove('pf-compact') }
+    if (fits()) pages.push(story);
+    else {
+      var blocks = Array.prototype.filter.call(probe.children, function (n) { return !n.classList.contains('page-corner') && !n.classList.contains('page-footer-num') }).map(function (n) { return n.outerHTML });
+      var sfoot = probe.querySelector('.page-footer-num'), sfootH = sfoot ? sfoot.outerHTML : '';
+      var sb = function (arr) { return CORNERS + arr.join('') + '<div style="flex:1"></div>' + sfootH };
+      var cs = [];
+      for (var j = 0; j < blocks.length; j++) {
+        var t = cs.concat(blocks[j]);
+        probe.innerHTML = sb(t);
+        if (!fits() && cs.length) { pages.push(sb(cs)); cs = [blocks[j]] } else cs = t;
+      }
+      if (cs.length) pages.push(sb(cs));
+    }
     if (!items) { pages.push(rightAll) }
     else {
       var cur = [], first = true;
@@ -152,14 +192,10 @@
         return CORNERS + (isFirst ? headH : '<div class="pf-cont">— 續 —</div>') +
           '<div class="' + listCls + '">' + arr.join('') + '</div>' + footH;
       };
-      var Rp = R.parentElement, hid = getComputedStyle(Rp).display === 'none';
-      var probe = R;
-      if (hid) { probe = L } /* single-page mode: measure in the visible page */
       for (var i = 0; i < items.length; i++) {
         var tryArr = cur.concat(items[i]);
         probe.innerHTML = build(tryArr, first);
-        var ok = probe.scrollHeight <= probe.clientHeight + 1;
-        if (!ok && cur.length) { pages.push(build(cur, first)); first = false; cur = [items[i]] }
+        if (!fits() && cur.length) { pages.push(build(cur, first)); first = false; cur = [items[i]] }
         else cur = tryArr;
       }
       if (cur.length || first) pages.push(build(cur, first));
@@ -180,9 +216,11 @@
     var pb = $('prevPageBtn'), nb = $('nextPageBtn'), ind = $('spreadIndicator');
     if (pb) pb.disabled = currentSpreadIndex === 0 && S.view === 0;
     if (nb) nb.disabled = currentSpreadIndex === last && S.view === n - 1;
-    if (ind) {
-      ind.textContent = ind.textContent.replace(/　·　第 \d+ \/ \d+ 頁$/, '');
-      if (n > 1) ind.textContent += '　·　第 ' + (S.view + 1) + ' / ' + n + ' 頁';
+    if (ind && book) {
+      var sp = book.spreads[currentSpreadIndex] || {};
+      ind.textContent = innerWidth <= 640 ? (sp.pageLabel || '') + (n > 1 ? ' · ' + (S.view + 1) + '/' + n : '')
+        : book.title + '　' + (sp.pageLabel || '') + (n > 1 ? '　·　第 ' + (S.view + 1) + '/' + n + ' 頁' : '');
+      ind.title = book.title + '｜第 ' + (currentSpreadIndex + 1) + ' / ' + book.spreads.length + ' 篇';
     }
   }
 
@@ -247,8 +285,8 @@
     var b = document.querySelector('.pf-zoombtn');
     if (b) b.textContent = on ? '✕ 結束放大' : '🔍 放大閱讀';
     var z = 1;
-    if (on) z = innerWidth >= 1100 ? Math.min(1.45, Math.max(1, (innerWidth - 40) / 1000)) : Math.min(1.6, Math.max(1, (innerWidth - 40) / 470));
-    S.zW = z; document.body.style.setProperty('--pf-z', z);
+    if (on) z = innerWidth >= 1040 ? Math.min(1.4, Math.max(1.1, (innerWidth - 40) / 1000)) : Math.min(1.5, Math.max(1.1, (innerWidth - 40) / 520));
+    S.zW = z;
     S.view = 0; window.renderBook();
   }
 
