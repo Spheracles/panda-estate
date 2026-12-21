@@ -38,9 +38,12 @@
 #bchat .m .go{margin-top:6px;margin-right:6px}
 #bchat .chips{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px;scrollbar-width:none}
 #bchat .chips button{flex:none;border:1px solid #b99a5b;background:#fff;color:#2a1d12;border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;min-height:34px;cursor:pointer}
-#bchat form{display:flex;gap:6px;padding:10px 12px;border-top:1px solid #e3cf9e}
-#bchat textarea{flex:1;min-height:42px;max-height:40%;resize:none;line-height:1.5;overflow-y:auto;border:1px solid #b99a5b;border-radius:6px;padding:6px 10px;font:inherit;font-size:16px;background:#fff;color:#2a1d12}
-#bchat form button{min-width:56px;border:0;border-radius:6px;background:linear-gradient(180deg,#fff2c2,#e8c46c 30%,#b8862f 55%,#d9b25a 75%,#8a5d1c);color:#1d1206;font:inherit;font-weight:700;cursor:pointer}
+#bchat form{display:flex;gap:6px;padding:10px 12px;border-top:1px solid #e3cf9e;align-items:stretch}
+#bchat .tgrip{height:14px;margin:0 12px -6px;cursor:ns-resize;touch-action:none;display:flex;align-items:center;justify-content:center;position:relative;z-index:2}
+#bchat .tgrip::before{content:'';width:46px;height:5px;border-radius:3px;background:linear-gradient(90deg,#b8862f,#e8c46c,#b8862f);opacity:.75;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+#bchat .tgrip:hover::before,#bchat .tgrip.on::before{opacity:1;width:64px}
+#bchat textarea{flex:1;min-height:42px;max-height:70%;resize:none;line-height:1.5;overflow-y:auto;border:1px solid #b99a5b;border-radius:6px;padding:6px 10px;font:inherit;font-size:16px;background:#fff;color:#2a1d12}
+#bchat form button{min-width:56px;align-self:flex-end;height:42px;border:0;border-radius:6px;background:linear-gradient(180deg,#fff2c2,#e8c46c 30%,#b8862f 55%,#d9b25a 75%,#8a5d1c);color:#1d1206;font:inherit;font-weight:700;cursor:pointer}
 @media(max-width:600px){#butler,#butler canvas{width:130px;height:160px}#butler .tip{bottom:150px}}
 `;
   document.head.appendChild(css);
@@ -62,6 +65,7 @@
   chat.innerHTML = `<header title="按住這裡可拖曳對話框"><span class="grip" aria-hidden="true">⋮⋮</span><div><b>熊貓管家 寶伯</b><small>Butler Bao · 莊園導覽</small></div><button type="button" aria-label="關閉">✕</button></header>
 <div class="log" aria-live="polite"></div>
 <div class="chips"></div>
+<div class="tgrip" role="separator" aria-orientation="horizontal" aria-label="拖曳調整輸入框高度" title="上下拖曳調整輸入框高度（雙擊還原）"></div>
 <form><textarea rows="1" placeholder="想去哪裡？例：今晚聽什麼、推薦清爽的酒（Shift+Enter 換行）" aria-label="對管家說話" enterkeyhint="send"></textarea><button type="submit">送出</button></form>
 <i class="rz n"></i><i class="rz s"></i><i class="rz e"></i><i class="rz w"></i><i class="rz nw"></i><i class="rz ne"></i><i class="rz sw"></i><i class="rz se" title="拖曳調整大小"></i>`;
   document.body.appendChild(chat);
@@ -344,7 +348,7 @@
     const open = force ?? !chat.classList.contains('open');
     chat.classList.toggle('open', open);
     if (open) {
-      placeChat(); tip.classList.remove('show');
+      placeChat(); tip.classList.remove('show'); requestAnimationFrame(grow);
       if (!greeted) { greeted = true; botSay(greeting()); play('bow') }
       setTimeout(() => chat.querySelector('textarea').focus({ preventScroll: true }), 50);
     }
@@ -370,8 +374,28 @@
   chat.querySelector('.chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(b.textContent) });
   chat.querySelector('form').addEventListener('submit', e => { e.preventDefault(); const i = chat.querySelector('textarea'); const v = i.value.trim(); if (!v) return; i.value = ''; grow(); ask(v) });
   const ta = chat.querySelector('textarea');
-  function grow() { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 2, chat.clientHeight * 0.4) + 'px' }
+  let taManual = store.get('pe-bchat-ta', null);
+  const taMax = () => Math.max(60, chat.clientHeight * 0.7);
+  function grow() {
+    if (taManual) { const h = Math.max(42, Math.min(taMax(), taManual)); ta.style.height = (ta.value ? Math.max(h, Math.min(ta.scrollHeight + 2, taMax())) : h) + 'px'; return }
+    if (!ta.value) { ta.style.height = ''; return }
+    ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 2, chat.clientHeight * 0.4) + 'px';
+  }
   ta.addEventListener('input', grow);
+  /* drag grip above the input: pull up to enlarge, down to shrink; double-click resets */
+  const tg = chat.querySelector('.tgrip');
+  tg.addEventListener('pointerdown', e => {
+    e.preventDefault(); e.stopPropagation(); try { tg.setPointerCapture(e.pointerId) } catch (_) {} tg.classList.add('on');
+    const y0 = e.clientY, h0 = ta.getBoundingClientRect().height;
+    const mv = ev => { const h = Math.round(Math.max(42, Math.min(taMax(), h0 + (y0 - ev.clientY)))); ta.style.height = h + 'px'; taManual = h };
+    const up = () => { tg.classList.remove('on'); tg.removeEventListener('pointermove', mv); tg.removeEventListener('pointerup', up); tg.removeEventListener('pointercancel', up); store.set('pe-bchat-ta', taManual) };
+    tg.addEventListener('pointermove', mv); tg.addEventListener('pointerup', up); tg.addEventListener('pointercancel', up);
+  });
+  tg.addEventListener('dblclick', () => { taManual = null; store.set('pe-bchat-ta', null); grow() });
+  tg.addEventListener('keydown', e => { if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return; e.preventDefault(); taManual = Math.max(42, Math.min(taMax(), ta.getBoundingClientRect().height + (e.key === 'ArrowUp' ? 24 : -24))); store.set('pe-bchat-ta', taManual); grow() });
+  tg.tabIndex = 0;
+  /* keep the whole panel on screen when its content (greeting, bigger input) makes it taller */
+  if (window.ResizeObserver) new ResizeObserver(() => { if (!chat.classList.contains('open')) return; const r = chat.getBoundingClientRect(); if (r.bottom > innerHeight - 8) chat.style.top = Math.max(72, innerHeight - r.height - 8) + 'px' }).observe(chat);
   ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); chat.querySelector('form').requestSubmit() } });
 
   /* ---------- chat panel: drag by header, resize by edges ---------- */

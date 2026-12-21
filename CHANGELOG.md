@@ -9,6 +9,11 @@
 - 莊園預約系統（Google Apps Script，官網內嵌）：https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec
 - 舊版莊園訂購單：https://script.google.com/macros/s/AKfycbyZ5w8V6ns2Ytmq96_t2FRlh6Q8CVMMHOxc3N7QtRk7NxgUG4miMS4LDydUSuYuCkHSOg/exec
 
+## 2026-12-21 21:30 ・ 管家輸入框可拖曳、訂購單與畫冊並列
+- 熊貓管家：輸入框上方新增金色拖曳把手，上下拖曳調整輸入框高度（最高約對話框 70%），雙擊還原、方向鍵可微調，高度會記住；空白時不再被提示文字撐高；對話框變高時自動保持在畫面內。電腦與手機實測通過。
+- 新增 `apps-script/訂購單與畫冊並列-給Antigravity.md` 與預覽圖：預約系統在 861～1120px 寬時，訂購單改排在畫冊右側並跟著捲動（原本會掉到畫冊下方）。本機 900／1000／1100px 實測通過。
+- 評估「直接在管家裡點餐」：可行，待店主同意後實作（詳見完整紀錄第 27 步）。
+
 ## 2026-12-17 08:55 ・ 莊園菜單全面粗體、系統換上正式 Logo
 - 官網「莊園菜單」區：所有內文（說明、成分、描述、標籤、按鈕、搜尋框）改為 Noto Serif TC 粗體（600），品名 800；紙色底不加描邊以免糊字，加深文字顏色並加大行距。手機版（860px 以下）放大品名、成分、描述與章節按鈕的字級。已於電腦與手機（2 倍解析度）截圖確認清晰。
 - 新增 `apps-script/系統Logo替換-給Antigravity.md`：預約系統頁首與第一冊封面的熊貓頭換成正式 Logo（使用官網上的圖檔），本機實測電腦與手機顯示正常。
