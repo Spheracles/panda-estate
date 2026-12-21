@@ -9,6 +9,11 @@
 - 莊園預約系統（Google Apps Script，官網內嵌）：https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec
 - 舊版莊園訂購單：https://script.google.com/macros/s/AKfycbyZ5w8V6ns2Ytmq96_t2FRlh6Q8CVMMHOxc3N7QtRk7NxgUG4miMS4LDydUSuYuCkHSOg/exec
 
+## 2026-12-21 23:10 ・ 放大閱讀翻書、系統菜單書改為無捲軸翻頁書
+- 官網：菜單畫冊的放大閱讀模式換頁時加入翻頁動畫（以書邊為軸翻過、陰影與光澤），並預載前後頁；關閉放大後畫冊自動翻到同一頁。
+- `apps-script/book-flip.html`／`book-flip-複製用.txt` 升級為 v2：系統菜單書框內不再有捲軸，品項過多時自動分頁並顯示頁碼；保留真實翻頁動畫；新增「放大閱讀」全畫面模式（自動縮放到一整頁可完整閱讀，可翻頁、Esc 結束）。
+- `apps-script/系統翻書效果-給Antigravity.md` 改寫為 v2 安裝說明（含移除第一版的步驟）。
+
 ## 2026-12-21 21:50 ・ 菜單畫冊移到預約系統旁、真實翻書效果
 - 官網：「菜單畫冊」從頁尾移到「訂位與點餐」區，與預約系統（世界美酒典藏）左右並列；系統變窄後訂購單自動排到下方。手機與窄螢幕改為畫冊在上、系統在下。
 - 官網：菜單畫冊改為翻頁書（闔起的封面、左右兩頁、以書脊為軸的翻頁動畫與陰影；點頁、按鈕、方向鍵、章節選單、手機滑動皆可翻頁；放大閱讀沿用高解析檢視）。手機一次一頁。
