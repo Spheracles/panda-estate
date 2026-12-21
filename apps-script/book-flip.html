@@ -1,4 +1,4 @@
-<!-- 熊貓：線上典藏 v4（整頁不捲動、舒適字級、兩頁式翻書、放大閱讀、火漆封蠟彈出式訂購單）｜貼在 Index.html 的 </body> 正上方 -->
+<!-- 熊貓：線上典藏 v5（整頁不捲動、舒適字級、兩頁式翻書、放大閱讀、火漆封蠟彈出式訂購單、手機版訂購單）｜貼在 Index.html 的 </body> 正上方 -->
 <style>
   /* pages never scroll: long lists are split into extra book pages */
   .book-spread.pf-on{min-height:0!important;grid-template-rows:minmax(0,1fr)}
@@ -122,7 +122,24 @@
   .pf-seal-fab:hover{transform:rotate(-6deg) scale(1.08)}
   .pf-seal-fab img{width:100%;height:100%;object-fit:contain}
   .pf-seal-fab b{position:absolute;top:-4px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#f0d595;color:#1d1206;font-size:12px;line-height:20px;text-align:center;padding:0 5px}
-  @media (max-width:640px){html.pf-ord .order-panel{width:100vw;height:100dvh;max-height:100dvh!important;top:0;left:0;transform:none;border-radius:0}}
+  .pf-ord-cart{display:none;align-items:center;gap:6px;border:1px solid rgba(157,114,34,.6);background:#173a2b;color:#f6e7c4;border-radius:999px;height:38px;padding:0 12px;font-size:.86rem;font-weight:700;cursor:pointer;flex:none;white-space:nowrap}
+  html.pf-ord .pf-ord-cart{display:inline-flex}
+  .pf-ord-cart i{font-style:normal;min-width:20px;height:20px;line-height:20px;border-radius:10px;background:#f0d595;color:#1d1206;text-align:center;font-size:.78rem;padding:0 5px}
+  html.pf-ord .order-panel .panel-title-bar{gap:8px}
+  html.pf-ord .order-panel .pf-ord-cart{margin-left:auto}
+  html.pf-ord .order-panel .pf-ord-cart + .pf-ord-x{margin-left:0}
+  @media (max-width:640px){
+    html.pf-ord .order-panel{width:100vw;height:100dvh;max-height:100dvh!important;top:0;left:0;transform:none;border-radius:0;border:0;padding:0 14px calc(18px + env(safe-area-inset-bottom))!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+    html.pf-ord .order-panel .panel-title-bar{position:sticky;top:0;z-index:5;margin:0 -14px 12px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:#fcf7ea;box-shadow:0 6px 14px -8px rgba(60,40,10,.35)}
+    html.pf-ord .order-panel .panel-title{font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;display:flex;align-items:center}
+    html.pf-ord .order-panel .panel-seal{display:none}
+    html.pf-ord .pf-ord-seal{width:34px;height:34px;margin-right:4px;flex:none}
+    html.pf-ord .pf-ord-x{width:40px;height:40px}
+    html.pf-ord .pf-ord-cart{height:40px;padding:0 10px}
+    html.pf-ord .order-panel input,html.pf-ord .order-panel select,html.pf-ord .order-panel textarea{font-size:16px!important}
+    html.pf-ord .order-panel button{min-height:40px}
+  }
+  html.pf-ord body{overflow:hidden}
   @media (prefers-reduced-motion: reduce){.pf-leaf{transition:none}}
 </style>
 <script>
@@ -310,6 +327,8 @@
   function cartChanged() {
     var info = cartInfo(); tell(info);
     var b = document.querySelector('.pf-seal-fab b'); if (b) { b.textContent = info.n; b.style.display = info.n ? '' : 'none' }
+    var oc = document.querySelector('.pf-ord-cart');
+    if (oc) { oc.querySelector('i').textContent = info.n; oc.querySelector('span').textContent = 'NT$' + info.total.toLocaleString('en-US') }
   }
   function setupV3() {
     document.documentElement.classList.add('pf-fit');
@@ -324,6 +343,10 @@
       var bar = panel.querySelector('.panel-title-bar') || panel;
       var title = bar.querySelector('.panel-title');
       if (title && !title.querySelector('.pf-ord-seal')) { var im = document.createElement('img'); im.className = 'pf-ord-seal'; im.src = SEAL; im.alt = ''; title.insertBefore(im, title.firstChild) }
+      var oc = document.createElement('button'); oc.type = 'button'; oc.className = 'pf-ord-cart'; oc.setAttribute('aria-label', '查看購物車');
+      oc.innerHTML = '🛒 <i>0</i> <span>NT$0</span>';
+      oc.addEventListener('click', function () { var t = $('cartList'); if (!t) return; var bar2 = panel.querySelector('.panel-title-bar'); var off = bar2 ? bar2.offsetHeight + 8 : 0; panel.scrollTo({ top: Math.max(0, t.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop - off - 40), behavior: 'smooth' }) });
+      bar.appendChild(oc);
       var x = document.createElement('button'); x.type = 'button'; x.className = 'pf-ord-x'; x.setAttribute('aria-label', '關閉訂購單'); x.textContent = '✕';
       x.addEventListener('click', function () { setOrder(false) });
       bar.appendChild(x);

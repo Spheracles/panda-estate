@@ -9,6 +9,13 @@
 - 莊園預約系統（Google Apps Script，官網內嵌）：https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec
 - 舊版莊園訂購單：https://script.google.com/macros/s/AKfycbyZ5w8V6ns2Ytmq96_t2FRlh6Q8CVMMHOxc3N7QtRk7NxgUG4miMS4LDydUSuYuCkHSOg/exec
 
+## 2026-12-22 01:50 ・ 手機版套用近期更新並調整操作
+
+- 官網（手機）：菜單畫冊的「跳頁」與「放大閱讀」按鈕加大到 44px，好按。
+- 官網（手機）：放大閱讀可左右滑動翻頁（未放大時），工具列只留「‹ 頁名 › ✕」，頁名不再被截斷；縮放改用雙指或雙擊。
+- 官網（手機）：瀏覽菜單畫冊與預約系統時，熊貓管家自動縮小、不顯示對話泡泡，避免擋住書頁與按鈕。
+- 預約系統 線上典藏 v5（需 Antigravity 套用）：手機版訂購單標題列固定在上方，新增購物車按鈕（份數與金額，點一下捲到購物車清單）；輸入框 16px 避免 iPhone 自動放大。
+
 ## 2026-12-22 02:10 ・ 菜單畫冊放大閱讀：翻頁更自然
 
 - 放大閱讀（電腦版）改為固定的兩頁式書本：封面單獨時停在書脊右側，翻開時封面沿書脊翻過去、整本書同時滑到中間；闔上時反向。
