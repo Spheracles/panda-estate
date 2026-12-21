@@ -9,6 +9,12 @@
 - 莊園預約系統（Google Apps Script，官網內嵌）：https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec
 - 舊版莊園訂購單：https://script.google.com/macros/s/AKfycbyZ5w8V6ns2Ytmq96_t2FRlh6Q8CVMMHOxc3N7QtRk7NxgUG4miMS4LDydUSuYuCkHSOg/exec
 
+## 2026-12-22 02:05 ・ 「訂位與點餐」搬到本週樂章與莊園菜單之間
+
+- 整個「訂位與點餐」區塊（火漆封蠟、菜單畫冊、莊園預約系統）移到「本週樂章」下方、「莊園菜單」上方。
+- 頁首導覽改成依頁面順序：今夜樂章、訂位與點餐、菜單畫冊、菜單、場次；手機導覽同步調整。
+- 電腦與手機實測：區塊順序正確、導覽點擊會跳到正確位置、無橫向捲動與錯誤。
+
 ## 2026-12-22 01:50 ・ 手機版套用近期更新並調整操作
 
 - 官網（手機）：菜單畫冊的「跳頁」與「放大閱讀」按鈕加大到 44px，好按。

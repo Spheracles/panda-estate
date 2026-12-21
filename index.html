@@ -507,11 +507,11 @@ body.sysmax{overflow:hidden}body.sysmax #butler,body.sysmax #bchat{display:none!
   <div class="wrap hbar">
     <a class="brand" href="#top"><img src="img/logo/panda-estate-logo-256.webp" alt="熊貓的釀酒莊園 Logo"><span><b>熊貓的釀酒莊園</b><small>THE PANDA ESTATE</small></span></a>
     <nav class="main" aria-label="主選單">
-      <a href="#music">今夜樂章</a><a href="#menu">菜單</a><a href="#reserve">線上訂位</a><a href="#order">線上點餐</a><a href="#book">菜單畫冊</a>
+      <a href="#music">今夜樂章</a><a href="#order">訂位與點餐</a><a href="#book">菜單畫冊</a><a href="#menu">菜單</a><a href="#reserve">場次</a>
     </nav>
     <a class="cartbtn" href="#order" aria-label="查看點餐清單">點餐清單 <span id="cartCount">0</span></a>
   </div>
-  <div class="mnav"><a href="#music">今夜樂章</a><a href="#menu">菜單</a><a href="#reserve">訂位</a><a href="#order">點餐</a><a href="#book">畫冊</a></div>
+  <div class="mnav"><a href="#music">今夜樂章</a><a href="#order">點餐</a><a href="#book">畫冊</a><a href="#menu">菜單</a><a href="#reserve">場次</a></div>
 </header>
 
 <div class="hero" id="top">
@@ -543,55 +543,6 @@ body.sysmax{overflow:hidden}body.sysmax #butler,body.sysmax #bchat{display:none!
     <div class="shead"><h2>本週樂章</h2><div class="orn">Music of the Week</div><p>每一天，莊園都換上不同的聲音：週末前的週五是搖擺爵士，週六是盛裝的洛可可舞會，週日與週一用輕音樂放鬆。點選任一天，即可試聽當天的風格。網頁上的音樂為即時生成的氛圍示範，店內則由樂手與精選曲目演出。</p></div>
     <div class="week" id="week"></div>
     <div class="styles" id="styles"></div>
-  </div>
-</section>
-
-<section id="menu">
-  <div class="wrap">
-    <div class="shead"><h2>莊園菜單</h2><div class="orn">The Grand Cellar &amp; The Grand Table</div><p>第一冊是世界美酒典藏，第二冊是歐陸佳餚盛宴。依章節挑選，按下「加入」即可放進點餐清單。</p></div>
-    <div class="vols" role="group" aria-label="選擇酒單冊別">
-      <button aria-pressed="true" data-vol="1">第一冊｜世界美酒典藏</button>
-      <button aria-pressed="false" data-vol="2">第二冊｜歐陸佳餚盛宴</button>
-    </div>
-    <div id="vol1">
-      <div class="tools"><input id="q" type="search" placeholder="搜尋酒名、基酒或風味，例如：Negroni、蜂蜜、Mezcal" aria-label="搜尋酒單"></div>
-      <div class="chips" id="chapters" role="group" aria-label="章節"></div>
-      <div class="chips flav" id="flavors" role="group" aria-label="風味"></div>
-      <div id="list"></div>
-          </div>
-    <div id="vol2" hidden>
-      <p class="quote">「在這裡，餐點是樂譜，美酒是旋律，而每位來訪的客人，都能為自己的夜晚譜寫一段獨有的樂章。」</p>
-      <div class="tools"><input id="q2" type="search" placeholder="搜尋餐點或食材，例如：牛排、松露、提拉米蘇" aria-label="搜尋餐點"></div>
-      <div class="chips" id="chapters2" role="group" aria-label="餐點章節"></div>
-      <div id="list2"></div>
-      <div class="sec" id="pairing"><h3 class="ptitle">世界美酒餐搭指南</h3><div class="en" style="color:#9a7428;font-size:18px">The Art of Food &amp; Spirits Pairing</div><div class="pgrid" id="pgrid"></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="reserve">
-  <div class="wrap">
-    <div class="shead"><h2>訂位與場次</h2><div class="orn">Reservations</div><p>莊園每日開放三個場次。選擇日期與場次，就能看到當天的音樂，再填寫訂位資料，可以只訂位，也可以同時預點酒與餐點。</p></div>
-    <div class="rgrid">
-      <div class="card">
-        <div class="f2">
-          <div class="fld"><label for="rDate">想來的日期</label><input id="rDate" type="date"></div>
-          <div class="fld"><label>當天樂章</label><div id="rMusic" style="min-height:46px;display:flex;align-items:center;color:var(--gold2);font-weight:600"></div></div>
-        </div>
-        <div class="sessions" id="sessions"></div>
-        <a class="btn gold" href="#checkout" data-open-sys style="width:100%;margin-top:18px">下一步：前往預約系統</a>
-      </div>
-      <div class="aside">
-        <h3>訂位須知</h3>
-        <dl>
-          <dt>午茶場</dt><dd>14:30 入座</dd>
-          <dt>晚宴場</dt><dd>18:30 入座</dd>
-          <dt>酒廊場</dt><dd>22:00 入座</dd>
-          <dt>預約方式</dt><dd>在本頁的莊園預約系統選擇日期、場次與人數，送出即完成</dd>
-          <dt>特殊需求</dt><dd>慶生蠟燭、過敏食材、熟度、侍酒師推薦搭酒，可寫在備註</dd>
-        </dl>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -643,6 +594,55 @@ body.sysmax{overflow:hidden}body.sysmax #butler,body.sysmax #bchat{display:none!
     </div>
     <p class="sysalt">系統沒有出現？<a href="https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec" target="_blank" rel="noopener">點這裡在新分頁開啟</a></p>
   </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="shead"><h2>莊園菜單</h2><div class="orn">The Grand Cellar &amp; The Grand Table</div><p>第一冊是世界美酒典藏，第二冊是歐陸佳餚盛宴。依章節挑選，按下「加入」即可放進點餐清單。</p></div>
+    <div class="vols" role="group" aria-label="選擇酒單冊別">
+      <button aria-pressed="true" data-vol="1">第一冊｜世界美酒典藏</button>
+      <button aria-pressed="false" data-vol="2">第二冊｜歐陸佳餚盛宴</button>
+    </div>
+    <div id="vol1">
+      <div class="tools"><input id="q" type="search" placeholder="搜尋酒名、基酒或風味，例如：Negroni、蜂蜜、Mezcal" aria-label="搜尋酒單"></div>
+      <div class="chips" id="chapters" role="group" aria-label="章節"></div>
+      <div class="chips flav" id="flavors" role="group" aria-label="風味"></div>
+      <div id="list"></div>
+          </div>
+    <div id="vol2" hidden>
+      <p class="quote">「在這裡，餐點是樂譜，美酒是旋律，而每位來訪的客人，都能為自己的夜晚譜寫一段獨有的樂章。」</p>
+      <div class="tools"><input id="q2" type="search" placeholder="搜尋餐點或食材，例如：牛排、松露、提拉米蘇" aria-label="搜尋餐點"></div>
+      <div class="chips" id="chapters2" role="group" aria-label="餐點章節"></div>
+      <div id="list2"></div>
+      <div class="sec" id="pairing"><h3 class="ptitle">世界美酒餐搭指南</h3><div class="en" style="color:#9a7428;font-size:18px">The Art of Food &amp; Spirits Pairing</div><div class="pgrid" id="pgrid"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="reserve">
+  <div class="wrap">
+    <div class="shead"><h2>訂位與場次</h2><div class="orn">Reservations</div><p>莊園每日開放三個場次。選擇日期與場次，就能看到當天的音樂，再填寫訂位資料，可以只訂位，也可以同時預點酒與餐點。</p></div>
+    <div class="rgrid">
+      <div class="card">
+        <div class="f2">
+          <div class="fld"><label for="rDate">想來的日期</label><input id="rDate" type="date"></div>
+          <div class="fld"><label>當天樂章</label><div id="rMusic" style="min-height:46px;display:flex;align-items:center;color:var(--gold2);font-weight:600"></div></div>
+        </div>
+        <div class="sessions" id="sessions"></div>
+        <a class="btn gold" href="#checkout" data-open-sys style="width:100%;margin-top:18px">下一步：前往預約系統</a>
+      </div>
+      <div class="aside">
+        <h3>訂位須知</h3>
+        <dl>
+          <dt>午茶場</dt><dd>14:30 入座</dd>
+          <dt>晚宴場</dt><dd>18:30 入座</dd>
+          <dt>酒廊場</dt><dd>22:00 入座</dd>
+          <dt>預約方式</dt><dd>在本頁的莊園預約系統選擇日期、場次與人數，送出即完成</dd>
+          <dt>特殊需求</dt><dd>慶生蠟燭、過敏食材、熟度、侍酒師推薦搭酒，可寫在備註</dd>
+        </dl>
+      </div>
+    </div>
   </div>
 </section>
 
