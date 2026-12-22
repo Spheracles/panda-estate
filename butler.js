@@ -360,7 +360,7 @@
   function botSay(o) {
     if (typeof o === 'string') o = { text: o };
     let h = esc(o.text);
-    if (o.items) h += o.items.map(x => `<div class="opt"><span>${esc(x.zh)}<em>NT$ ${x.price.toLocaleString()}</em></span><button type="button" data-badd="${esc(x.id)}">加入</button></div>`).join('');
+    if (o.items) h += o.items.map(x => `<div class="opt"><span>${esc(x.zh)}<em>NT$ ${x.price.toLocaleString()}</em></span>${x.out ? '<span>目前售完</span>' : `<button type="button" data-badd="${esc(x.id)}">加入</button>`}</div>`).join('');
     if (o.go) h += '<div>' + o.go.map(([label, act]) => `<button type="button" class="go" data-bgo="${esc(act)}">${esc(label)}</button>`).join('') + '</div>';
     add('b', h);
     if (o.act) play(o.act);
@@ -494,13 +494,13 @@
       const td = today();
       return { text: td ? `今天是「${td.name}」，演奏${td.s.zh}。\n${td.s.desc}\n${td.s.pair}` : '每天的音樂都不同，有爵士、巴洛克與洛可可、輕音樂。', act: 'conduct', go: [['看本週樂章', 'go:music']], then: 'go:music' };
     }
-    if (has('下午茶', '午茶', '三層')) return { text: '皇家三層架下午茶，雙人 NT$1,280，氣泡酒版 NT$1,680。最適合 14:30 的午茶場。', act: 'toast', items: P ? P.ITEMS.filter(x => x.sec === 'tea') : null, then: 'ch2:tea' };
+    if (has('下午茶', '午茶', '三層')) return { text: '莊園的皇家三層架下午茶，最適合 14:30 的午茶場。目前供應與價格如下：', act: 'toast', items: P ? P.ITEMS.filter(x => x.sec === 'tea') : null, then: 'ch2:tea' };
     if (has('套餐', '月光', '狂想', '交響', '愛之夢')) return { text: '五款音樂主題套餐，從序曲、主樂章到終曲，一套就是一首曲子。', act: 'present', items: P ? P.ITEMS.filter(x => x.sec === 'set').slice(0, 5) : null, then: 'ch2:set' };
     if (has('甜點', '蛋糕', '提拉米蘇', '布蕾')) return { text: '終曲與安可，莊園的甜點：', act: 'present', items: P ? P.ITEMS.filter(x => x.sec === 'dessert' && x.note.includes('★')) : null, then: 'ch2:dessert' };
     if (has('深夜', '宵夜', '酒廊')) return { text: '22:00 後的深夜酒廊，有適合配酒的小點：', act: 'toast', items: P ? pick(P.ITEMS.filter(x => x.sec === 'late'), 4) : null, then: 'ch2:late' };
     if (has('招牌', '必點', '推薦菜', '主廚')) return { text: '主廚推薦的莊園招牌料理：', act: 'present', items: P ? pick(P.ITEMS.filter(x => x.sec === 'sig'), 4) : null, then: 'ch2:sig' };
     if (has('分享', '兩個人', '雙人', '拼盤')) return { text: '兩人分享的室內樂餐盤：', act: 'present', items: P ? P.ITEMS.filter(x => x.sec === 'share') : null, then: 'ch2:share' };
-    if (has('吃', '餐點', '食物', '料理', '主餐', '肚子', '餓')) return { text: '第二冊《歐陸佳餚盛宴》有 102 道料理。先為您推薦幾道：', act: 'present', items: P ? pick(P.ITEMS.filter(x => x.food && x.note && x.note.includes('★')), 4) : null, then: 'vol:2' };
+    if (has('吃', '餐點', '食物', '料理', '主餐', '肚子', '餓')) return { text: '第二冊《歐陸佳餚盛宴》有 ' + (P ? P.ITEMS.filter(x => x.food).length : 102) + ' 道料理。先為您推薦幾道：', act: 'present', items: P ? pick(P.ITEMS.filter(x => x.food && x.note && x.note.includes('★')), 4) : null, then: 'vol:2' };
     if (has('畫冊', '紙本', '原始菜單', '翻閱')) return { text: '兩冊紙本菜單都在菜單畫冊，就在預約系統旁邊，可以像真的書一樣一頁頁翻，按「放大閱讀」看細節。', act: 'read', go: [['看菜單畫冊', 'go:book']], then: 'go:book' };
     // drinks by flavor
     const fl = Object.keys(FLAV).find(f => FLAV[f].some(w => s.includes(w)));
