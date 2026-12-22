@@ -9,6 +9,17 @@
 - 莊園預約系統（Google Apps Script，官網內嵌）：https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec
 - 舊版莊園訂購單：https://script.google.com/macros/s/AKfycbyZ5w8V6ns2Ytmq96_t2FRlh6Q8CVMMHOxc3N7QtRk7NxgUG4miMS4LDydUSuYuCkHSOg/exec
 
+## 2026-12-22 13:54 ・ 官網與後台、Google 試算表同步
+
+- 新增 `estate-sync.js`：打開官網時、之後每 5 分鐘，以及切回官網分頁時，讀取莊園後台公開的菜單資料。後台改的品名、說明、售價、售完、上下架、新商品、新分類和限時優惠，官網會跟著更新。
+- 售完的品項改標「目前售完」；後台新增、但線上典藏訂購頁還沒有的餐點，按鈕改為「線上商店訂購」。
+- 帶入預約系統的清單仍使用原本的品名，後台改名不影響訂購。
+- 讀不到後台時，依序沿用上次成功的資料和 `data.js`、`data2.js` 內建菜單。
+- 只讀取公開欄位，不含成本、庫存數量、營收與客人資料。
+- 頁尾快速連結新增「線上商店」。
+- 熊貓管家的下午茶價格與料理數量改為讀取目前菜單。
+- 需先更新 Apps Script 的 `Estate`；更新前官網會顯示內建菜單。
+
 ## 2026-12-22 13:55 ・ 加入莊園介紹影片、移除頁尾後台連結
 
 - 「本週樂章」與「訂位與點餐」之間新增「歡迎光臨」區塊，放 30 秒莊園介紹影片（video/welcome-1080.mp4、手機用 welcome-720.mp4、封面 welcome-poster.jpg）。

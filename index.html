@@ -145,6 +145,11 @@ input[type=range]{accent-color:var(--gold);width:110px}
 .item .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
 .price{font-weight:800;color:var(--wine);font-size:17px}
 .price small{font-weight:400;font-size:12px;color:#8b7552;margin-left:4px}
+a.add{display:inline-flex;align-items:center;text-decoration:none}
+.soldout{font-size:14px;color:#7a2331;border:1px solid #c9a0a0;border-radius:4px;padding:8px 12px;background:#fbeee9}
+.epromo{display:grid;gap:8px;max-width:760px;margin:0 auto 20px}
+.epromo a{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:12px 16px;border:1px solid #b8862f;border-radius:6px;background:#fff6df;color:#3d2e1c;text-decoration:none}
+.epromo b{color:#7a2331;font-size:17px}.epromo span{font-size:14px}
 .add{min-height:40px;border:1px solid var(--green2);background:var(--green2);color:var(--gold2);border-radius:4px;padding:4px 14px;font-size:14px}
 .add:hover{background:var(--wine);border-color:var(--wine)}
 .ftags{display:flex;gap:4px;flex-wrap:wrap}
@@ -672,7 +677,7 @@ body.sysmax{overflow:hidden}body.sysmax #butler,body.sysmax #bchat{display:none!
     <div class="fgrid">
       <div><img src="img/logo/panda-estate-logo-512.webp" alt="熊貓的釀酒莊園 Logo" style="width:150px;height:auto;display:block;margin-bottom:6px"><h4>熊貓的釀酒莊園</h4><div class="en" style="font-size:17px">The Panda Estate</div><p>讓每一杯酒，成為今晚的目的地。</p></div>
       <div><h4>每日場次</h4><p>午茶 14:30 ｜ 晚宴 18:30 ｜ 酒廊 22:00<br>每天換上不同的音樂</p></div>
-      <div><h4>快速連結</h4><p><a href="#reserve">線上訂位</a> · <a href="#order">線上點餐</a> · <a href="#book">菜單畫冊</a> · <a href="https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec" target="_blank" rel="noopener">莊園預約系統</a></p></div>
+      <div><h4>快速連結</h4><p><a href="#reserve">線上訂位</a> · <a href="#order">線上點餐</a> · <a href="#book">菜單畫冊</a> · <a href="https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec" target="_blank" rel="noopener">莊園預約系統</a> · <a href="https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec?page=shop" target="_blank" rel="noopener">線上商店</a></p></div>
     </div>
     <div class="warn">禁止酒駕 ｜ 飲酒過量，有害健康 ｜ 未滿 18 歲請勿飲酒</div>
   </div>
@@ -804,6 +809,8 @@ const CH={signature:'招牌雞尾酒',whisky:'威士忌',clear:'伏特加・柯�
 const DEF={signature:420,whisky:380,clear:360,gin:360,cane:380,agave:400,wine:340,north:380,anise:360,stout:380};
 const FLAV=[['清爽','蘇打|通寧|Tonic|氣泡|汽水|嗨棒|高球|Highball|Spritz|Collins|檸檬|萊姆'],['花果','莓|花香|接骨木|紫羅蘭|玫瑰|薰衣草|果|Cassis|蘋果|梨|鳳梨|百香|石榴|柳橙|柑橘|椰'],['木質','熟成|波旁|古典|桶|Aged|Añejo|木|Reposado'],['煙燻','泥煤|煙|Mezcal|Smoky'],['苦甜','Campari|苦|Amaro|內格羅尼|Negroni|Suze'],['辛香','薑|香料|胡椒|黑麥|辛|Rye|肉豆蔻|Ginger'],['奶香','奶|冰淇淋|椰子|蛋|煉乳|Flip|Cream']];
 const ITEMS=[];
+const addBtn=x=>x.out?'<span class="soldout">目前售完</span>':x.isNew&&x.food?`<a class="add" href="${ORDER_URL}?page=shop" target="_blank" rel="noopener" aria-label="到線上商店訂購 ${x.zh}">線上商店訂購</a>`:`<button class="add" data-add="${x.id}" aria-label="加入 ${x.zh}">加入</button>`;
+const secImg=(s,d)=>s.page?`img/${d}/p${pad(s.page)}.jpg`:/^https:\/\/[^"<>]+$/.test(s.img||'')?s.img:'img/logo/panda-estate-logo-512.webp';
 SECTIONS.forEach(s=>s.items.forEach((it,i)=>{const [zh,en,ing,note,price]=it;const txt=zh+en+ing+(note||'');
   ITEMS.push({id:s.id+'-'+i,sec:s.id,ch:s.ch,zh,en,ing,note:(note||'').split('｜')[0],tags:(note||'').includes('｜')?note.split('｜')[1]:'',price,flav:FLAV.filter(f=>new RegExp(f[1],'i').test(txt)).map(f=>f[0]).slice(0,3)})}));
 const byId=Object.fromEntries(ITEMS.map(x=>[x.id,x]));
@@ -815,15 +822,15 @@ function renderMenu(){
   SECTIONS.forEach(s=>{if(fCh!=='all'&&s.ch!==fCh)return;
     const its=ITEMS.filter(x=>x.sec===s.id&&(!fFlav||x.flav.includes(fFlav))&&(!q||(x.zh+x.en+x.ing+x.note+s.zh+s.en).toLowerCase().includes(q)));
     if(!its.length)return;n+=its.length;
-    h+=`<div class="sec"><div class="banner"><img loading="lazy" src="img/ch/p${pad(s.page)}.jpg" alt=""><div><h3>${s.zh}</h3><span class="en">${s.en}</span></div></div><p class="intro">${s.desc}</p>${s.brands?`<p class="brands">代表酒款：${s.brands}</p>`:''}<div class="grid">`+
-    its.map(x=>`<article class="item"><h4>${x.zh}</h4><div class="en">${x.en}</div><div class="ing">${x.ing}</div>${x.note?`<div class="note">${x.note}</div>`:''}<div class="ftags">${(x.tags?x.tags.split(/[・|｜]/):x.flav).map(t=>`<span>${t.trim()}</span>`).join('')}</div><div class="foot"><span class="price">NT$ ${x.price}</span><button class="add" data-add="${x.id}" aria-label="加入 ${x.zh}">加入</button></div></article>`).join('')+`</div></div>`});
+    h+=`<div class="sec"><div class="banner"><img loading="lazy" src="${secImg(s,'ch')}" alt=""><div><h3>${s.zh}</h3><span class="en">${s.en}</span></div></div><p class="intro">${s.desc}</p>${s.brands?`<p class="brands">代表酒款：${s.brands}</p>`:''}<div class="grid">`+
+    its.map(x=>`<article class="item"><h4>${x.zh}</h4><div class="en">${x.en}</div><div class="ing">${x.ing}</div>${x.note?`<div class="note">${x.note}</div>`:''}<div class="ftags">${(x.tags?x.tags.split(/[・|｜]/):x.flav).map(t=>`<span>${t.trim()}</span>`).join('')}</div><div class="foot"><span class="price">NT$ ${x.price}</span>${addBtn(x)}</div></article>`).join('')+`</div></div>`});
   $('#list').innerHTML=n?h:'<div class="empty">找不到符合的酒款，換個關鍵字或風味試試。</div>';
 }
 $('#chapters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fCh=b.dataset.ch;$('#chapters').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderMenu()});
 $('#flavors').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fFlav=fFlav===b.dataset.f?'':b.dataset.f;$('#flavors').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===fFlav));renderMenu()});
 $('#q').addEventListener('input',e=>{fQ=e.target.value;renderMenu()});
 const CH2={sig:'招牌料理',bites:'佐酒小食',cold:'冷盤前菜',soup:'湯品沙拉',light:'精品輕食',pasta:'義大利麵與燉飯',main:'主餐與排餐',share:'雙人分享',dessert:'甜點',tea:'英式下午茶',set:'音樂主題套餐',late:'深夜酒廊限定'};
-SECTIONS2.forEach(s=>s.items.forEach((it,i)=>{const [zh,en,ing,note,price]=it;ITEMS.push({id:'f-'+s.id+'-'+i,sec:s.id,ch:s.ch,zh,en,ing,note,price,food:1})}));
+SECTIONS2.forEach(s=>s.items.forEach((it,i)=>{const [zh,en,ing,note,price]=it;ITEMS.push({id:'f-'+s.id+'-'+i,sec:s.id,ch:s.ch,sys:zh,zh,en,ing,note,price,food:1})}));
 ITEMS.forEach(x=>byId[x.id]=x);
 let fCh2='all',fQ2='';
 $('#chapters2').innerHTML=`<button aria-pressed="true" data-ch="all">全部</button>`+Object.entries(CH2).map(([k,v])=>`<button aria-pressed="false" data-ch="${k}">${v}</button>`).join('');
@@ -832,8 +839,8 @@ function renderMenu2(){
   SECTIONS2.forEach(s=>{if(fCh2!=='all'&&s.ch!==fCh2)return;
     const its=ITEMS.filter(x=>x.food&&x.sec===s.id&&(!q||(x.zh+x.en+x.ing+x.note+s.zh+s.en).toLowerCase().includes(q)));
     if(!its.length)return;n+=its.length;
-    h+=`<div class="sec"><div class="fsec"><img loading="lazy" src="img/dish/p${pad(s.page)}.jpg" alt=""><div><h3>${s.zh}</h3><div class="en">${s.en}</div><p>${s.desc}</p></div></div>${s.pair?`<p class="pair">推薦搭酒：${s.pair}</p>`:'<div style="height:12px"></div>'}<div class="grid">`+
-    its.map(x=>`<article class="item"><h4>${x.zh}</h4><div class="en">${x.en}</div><div class="ing">${x.ing.split('｜').join('<br>')}</div>${x.note?`<div class="note${x.note.startsWith('★')?' star':''}">${x.note}</div>`:''}<div class="foot"><span class="price">NT$ ${x.price.toLocaleString()}</span><button class="add" data-add="${x.id}" aria-label="加入 ${x.zh}">加入</button></div></article>`).join('')+`</div></div>`});
+    h+=`<div class="sec"><div class="fsec"><img loading="lazy" src="${secImg(s,'dish')}" alt=""><div><h3>${s.zh}</h3><div class="en">${s.en}</div><p>${s.desc}</p></div></div>${s.pair?`<p class="pair">推薦搭酒：${s.pair}</p>`:'<div style="height:12px"></div>'}<div class="grid">`+
+    its.map(x=>`<article class="item"><h4>${x.zh}</h4><div class="en">${x.en}</div><div class="ing">${x.ing.split('｜').join('<br>')}</div>${x.note?`<div class="note${x.note.startsWith('★')?' star':''}">${x.note}</div>`:''}<div class="foot"><span class="price">NT$ ${x.price.toLocaleString()}</span>${addBtn(x)}</div></article>`).join('')+`</div></div>`});
   $('#list2').innerHTML=n?h:'<div class="empty">找不到符合的餐點，換個關鍵字試試。</div>';
 }
 $('#pgrid').innerHTML=PAIRING.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
@@ -871,7 +878,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#sessions [data-
 /* embedded reservation & ordering system */
 (()=>{const f=$('#sysFrame'),ld=$('#sysLoad'),box=$('#sysBox');let on=false,sent='';
   /* 官網清單 → 預約系統：餐點以 ?pe=[[品名,份數],…] 帶入，系統端讀取後放進購物車（酒品依規定現場點） */
-  const foods=()=>Object.keys(cart).filter(k=>byId[k]&&byId[k].food).map(k=>[byId[k].zh,cart[k]]);
+  const foods=()=>Object.keys(cart).filter(k=>byId[k]&&byId[k].food&&byId[k].sys).map(k=>[byId[k].sys,cart[k]]);
   const sig=()=>JSON.stringify(foods());
   const srcFor=()=>{const it=foods(),q=new URLSearchParams();if(it.length)q.set('pe',JSON.stringify(it));const d=$('#rDate').value;if(d)q.set('pd',d);const t=q.toString();return f.dataset.src+(t?'?'+t:'')};
   const load=()=>{sent=sig();ld.classList.remove('done');f.src=srcFor();$('#sysSync').hidden=true};
@@ -1091,8 +1098,8 @@ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')zGo(-1);if(e.key==='Ar
 })();
 
 renderTonight();renderWeek();renderMenu();renderCart();renderSessions();
-window.PE={ITEMS,byId,STYLES,styleOn,DAYNAME,SESS,WD,
-  add(k){if(!byId[k])return;cart[k]=(cart[k]||0)+1;saveCart();toast('已加入：'+byId[k].zh)},
+window.PE={ITEMS,byId,FLAV,ORDER_URL,store,toast,renderMenu,renderMenu2,renderCart,saveCart,get cart(){return cart},STYLES,styleOn,DAYNAME,SESS,WD,
+  add(k){if(!byId[k])return;if(byId[k].out){toast('「'+byId[k].zh+'」目前售完');return}cart[k]=(cart[k]||0)+1;saveCart();toast('已加入：'+byId[k].zh)},
   vol(n){const b=document.querySelector('[data-vol="'+n+'"]');if(b)b.click()},
   search(q,v){this.vol(v);const i=$(v===2?'#q2':'#q');i.value=q;i.dispatchEvent(new Event('input'))},
   chapter2(k){this.vol(2);const b=document.querySelector('#chapters2 [data-ch="'+k+'"]');if(b)b.click()},
@@ -1102,5 +1109,6 @@ document.dispatchEvent(new Event('pe-ready'));
 </script>
 <script src="three.min.js"></script>
 <script src="butler.js"></script>
+<script src="estate-sync.js"></script>
 </body>
 </html>
