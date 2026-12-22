@@ -9,6 +9,11 @@
 - 莊園預約系統（Google Apps Script，官網內嵌）：https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec
 - 舊版莊園訂購單：https://script.google.com/macros/s/AKfycbyZ5w8V6ns2Ytmq96_t2FRlh6Q8CVMMHOxc3N7QtRk7NxgUG4miMS4LDydUSuYuCkHSOg/exec
 
+## 2026-12-22 08:20 ・ 頁尾加上「莊園後台」入口
+
+- 頁尾最下方加一個低調的「🔒 莊園後台」連結，連到私人後台（Claude 私人頁面）；訪客看得到入口，只有莊園主人登入 Claude 後才打得開。
+- 後台頁面與資料本身不放進 GitHub，維持私人。
+
 ## 2026-12-22 02:05 ・ 「訂位與點餐」搬到本週樂章與莊園菜單之間
 
 - 整個「訂位與點餐」區塊（火漆封蠟、菜單畫冊、莊園預約系統）移到「本週樂章」下方、「莊園菜單」上方。
