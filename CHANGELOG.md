@@ -9,6 +9,13 @@
 - 莊園預約系統（Google Apps Script，官網內嵌）：https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec
 - 舊版莊園訂購單：https://script.google.com/macros/s/AKfycbyZ5w8V6ns2Ytmq96_t2FRlh6Q8CVMMHOxc3N7QtRk7NxgUG4miMS4LDydUSuYuCkHSOg/exec
 
+## 2026-12-22 13:55 ・ 加入莊園介紹影片、移除頁尾後台連結
+
+- 「本週樂章」與「訂位與點餐」之間新增「歡迎光臨」區塊，放 30 秒莊園介紹影片（video/welcome-1080.mp4、手機用 welcome-720.mp4、封面 welcome-poster.jpg）。
+- 影片捲到畫面中時自動靜音播放，捲走時暫停；按「🔊 開啟聲音」即可聽聲音；有播放控制列。手機上熊貓管家會縮小讓位。
+- 原檔 1080p 約 51 MB，壓成網頁用 1080p 約 15 MB、720p 約 7 MB，畫質目視無明顯差異。
+- 移除頁尾最下方的「🔒 莊園後台」連結。
+
 ## 2026-12-22 08:20 ・ 頁尾加上「莊園後台」入口
 
 - 頁尾最下方加一個低調的「🔒 莊園後台」連結，連到私人後台（Claude 私人頁面）；訪客看得到入口，只有莊園主人登入 Claude 後才打得開。

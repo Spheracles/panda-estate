@@ -89,6 +89,13 @@ input[type=range]{accent-color:var(--gold);width:110px}
 
 /* music week */
 #music{background:radial-gradient(ellipse at top,var(--green3),var(--green) 70%)}
+#film{background:linear-gradient(180deg,var(--green) 0%,#06110c 100%)}
+.filmbox{position:relative;max-width:min(1080px,calc((100vh - 230px) * 16 / 9 + 20px));margin:0 auto;padding:10px;border:1px solid rgba(212,173,91,.7);border-radius:14px;background:linear-gradient(145deg,#1b120a,#0a0604);box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(240,213,149,.15)}
+.filmbox video{display:block;width:100%;aspect-ratio:16/9;height:auto;border-radius:8px;background:#000 center/cover no-repeat}
+.filmsnd{position:absolute;right:22px;bottom:70px;z-index:2;display:none;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--gold);background:rgba(6,17,12,.82);color:var(--gold2);font:inherit;font-size:15px;cursor:pointer;touch-action:manipulation}
+.filmbox.muted .filmsnd{display:inline-flex}
+.filmcap{text-align:center;margin:14px 0 0;color:var(--mute);font-size:14px}
+@media(max-width:600px){.filmbox{margin:0 -6px;padding:6px;border-radius:10px}.filmsnd{right:14px;bottom:58px;font-size:14px;padding:6px 12px}}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 @media(max-width:900px){.week{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
 .day{background:var(--green2);border:1px solid rgba(212,173,91,.3);border-radius:6px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:150px;color:var(--text)}
@@ -344,7 +351,6 @@ th,td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(212,173,91,.
 th{color:var(--gold);font-weight:600;white-space:nowrap}
 
 footer{background:#06110c;border-top:2px solid var(--gold);padding:40px 0 30px;color:var(--mute);font-size:14px}
-footer .staff{margin:14px 0 0;text-align:center;font-size:12px;letter-spacing:.08em}footer .staff a{color:rgba(212,173,91,.55);text-decoration:none;padding:8px 10px;display:inline-block}footer .staff a:hover,footer .staff a:focus-visible{color:var(--gold2);text-decoration:underline}
 .fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 @media(max-width:760px){.fgrid{grid-template-columns:minmax(0,1fr)}}
 footer h4{color:var(--gold2);font-size:17px;margin:0 0 8px}
@@ -547,6 +553,20 @@ body.sysmax{overflow:hidden}body.sysmax #butler,body.sysmax #bchat{display:none!
   </div>
 </section>
 
+<section id="film">
+  <div class="wrap">
+    <div class="shead"><h2>歡迎光臨</h2><div class="orn">Welcome to The Panda Estate</div><p>跟著熊貓管家，用三十秒逛一圈莊園：酒窖、每晚的樂章、招牌料理與三個場次。</p></div>
+    <div class="filmbox muted" id="filmBox">
+      <video id="film-v" controls playsinline muted preload="metadata" poster="video/welcome-poster.jpg" aria-label="熊貓的釀酒莊園介紹影片">
+        <source src="video/welcome-720.mp4" type="video/mp4" media="(max-width: 900px)">
+        <source src="video/welcome-1080.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="filmsnd" id="filmSnd">🔊 開啟聲音</button>
+    </div>
+    <p class="filmcap">影片進入畫面時會靜音播放，按「開啟聲音」即可聆聽。</p>
+  </div>
+</section>
+
 <section id="order">
   <div class="wrap">
     <div class="shead"><h2>訂位與點餐</h2><div class="orn" style="color:var(--gold2)">Reserve &amp; Order</div><p>莊園預約系統就在下方，直接選日期、場次、人數並點餐，不必另開分頁。<span class="dkonly">想操作得更寬敞，可以按「全螢幕操作」。</span></p></div>
@@ -655,7 +675,6 @@ body.sysmax{overflow:hidden}body.sysmax #butler,body.sysmax #bchat{display:none!
       <div><h4>快速連結</h4><p><a href="#reserve">線上訂位</a> · <a href="#order">線上點餐</a> · <a href="#book">菜單畫冊</a> · <a href="https://script.google.com/macros/s/AKfycbwRWKNyYKoLiGnnGHKerymYLDntGnXeAmHvf2SaC1WSMOeyd78_C2ROkL8ETVvRw7IE/exec" target="_blank" rel="noopener">莊園預約系統</a></p></div>
     </div>
     <div class="warn">禁止酒駕 ｜ 飲酒過量，有害健康 ｜ 未滿 18 歲請勿飲酒</div>
-    <p class="staff"><a href="https://claude.ai/code/artifact/2d12ac2b-bc45-4a8c-905d-e880486db3ef" target="_blank" rel="noopener nofollow" title="僅限莊園管理者登入">🔒 莊園後台</a></p>
   </div>
 </footer>
 
@@ -984,9 +1003,21 @@ const zGo=d=>{const now=Date.now();if(now-zBusy<760)return;zBusy=now;
 $('#dPrev').addEventListener('click',()=>zGo(-1));$('#dNext').addEventListener('click',()=>zGo(1));
 dlg.addEventListener('close',()=>{if(window.peFbGoto)peFbGoto(cur)});$('#dClose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')zGo(-1);if(e.key==='ArrowRight')zGo(1);if(e.key==='+'||e.key==='=')zTo(Z.s*1.4);if(e.key==='-')zTo(Z.s/1.4);if(e.key==='0')zFit()});
+/* welcome film: plays muted while on screen, pauses when scrolled away; one tap turns the sound on */
+(()=>{const v=document.getElementById('film-v'),box=document.getElementById('filmBox'),snd=document.getElementById('filmSnd');if(!v)return;
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let userPaused=false,auto=false;
+  const sync=()=>box.classList.toggle('muted',v.muted);
+  v.addEventListener('volumechange',sync);
+  v.addEventListener('pause',()=>{if(!auto)userPaused=true;auto=false});
+  v.addEventListener('play',()=>{userPaused=false});
+  snd.addEventListener('click',()=>{v.muted=false;if(v.volume===0)v.volume=1;if(v.paused)v.play().catch(()=>{});sync()});
+  if(!RM&&'IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(en=>{
+    if(en.isIntersecting&&en.intersectionRatio>=.5){if(v.paused&&!userPaused&&!v.ended)v.play().catch(()=>{})}
+    else if(!v.paused){auto=true;v.pause()}}),{threshold:[0,.5]}).observe(v);
+  sync()})();
 /* phones: the butler steps aside (smaller, no speech bubble) while the menu book and the booking system are on screen */
-(()=>{const g=document.querySelector('.ordgrid');if(!g||!('IntersectionObserver' in window))return;
-  new IntersectionObserver(es=>es.forEach(en=>document.body.classList.toggle('pe-quiet',en.isIntersecting)),{threshold:0,rootMargin:'-20% 0px -20% 0px'}).observe(g)})();
+(()=>{const gs=[...document.querySelectorAll('.ordgrid,#filmBox')];if(!gs.length||!('IntersectionObserver' in window))return;const on=new Set();
+  const io=new IntersectionObserver(es=>{es.forEach(en=>en.isIntersecting?on.add(en.target):on.delete(en.target));document.body.classList.toggle('pe-quiet',on.size>0)},{threshold:0,rootMargin:'-20% 0px -20% 0px'});gs.forEach(g=>io.observe(g))})();
 /* ---------- flipbook (菜單畫冊) ---------- */
 (()=>{const fb=$('#fb');if(!fb)return;
   const VOLS=[{a:0,n:45},{a:45,n:20}];
